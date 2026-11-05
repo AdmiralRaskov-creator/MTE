@@ -1,0 +1,1355 @@
+{
+ "a1-1": {
+  "id": "a1-1",
+  "level": "A1",
+  "seconds": 8.77,
+  "words": 15,
+  "wpm": 113,
+  "target_wpm": 108,
+  "speeds": {
+   "bf_emma": 0.833
+  },
+  "units": [
+   {
+    "v": "bf_emma",
+    "text": "Hello, I'm Anna.",
+    "ps": "həlˈQ, ˌIm ˈanə."
+   },
+   {
+    "v": "bf_emma",
+    "text": "My English class is on Mondays.",
+    "ps": "mˌI ˈɪŋɡlɪʃ klˈɑːs ɪz ˌɒn mˈʌndAz."
+   },
+   {
+    "v": "bf_emma",
+    "text": "It starts at half past nine.",
+    "ps": "ˌɪt stˈɑːts at hˈɑːf pˈɑːst nˈIn."
+   }
+  ]
+ },
+ "a1-2": {
+  "id": "a1-2",
+  "level": "A1",
+  "seconds": 10.12,
+  "words": 17,
+  "wpm": 109,
+  "target_wpm": 108,
+  "speeds": {
+   "af_bella": 0.868,
+   "am_michael": 0.88
+  },
+  "units": [
+   {
+    "v": "am_michael",
+    "text": "Excuse me.",
+    "ps": "ɪkskjˈuz mˌi."
+   },
+   {
+    "v": "am_michael",
+    "text": "How much is the chocolate cake?",
+    "ps": "hˌW mˈʌʧ ɪz ðə ʧˈɑkᵊlət kˈAk?"
+   },
+   {
+    "v": "af_bella",
+    "text": "The chocolate cake?",
+    "ps": "ðə ʧˈɑkᵊlət kˈAk?"
+   },
+   {
+    "v": "af_bella",
+    "text": "It's three dollars and fifty cents.",
+    "ps": "ˌɪts θɹˈi dˈɑləɹz ænd fˈɪfti sˈɛnts."
+   }
+  ]
+ },
+ "a1-3": {
+  "id": "a1-3",
+  "level": "A1",
+  "seconds": 8.38,
+  "words": 13,
+  "wpm": 103,
+  "target_wpm": 108,
+  "speeds": {
+   "af_heart": 0.88,
+   "am_puck": 0.88
+  },
+  "units": [
+   {
+    "v": "am_puck",
+    "text": "Good morning.",
+    "ps": "ɡˈʊd mˈɔɹnɪŋ."
+   },
+   {
+    "v": "am_puck",
+    "text": "What's your last name, please?",
+    "ps": "wˌʌts jʊɹ lˈæst nˈAm, plˈiz?"
+   },
+   {
+    "v": "af_heart",
+    "text": "It's Hale.",
+    "ps": "ˌɪts hˈAl."
+   },
+   {
+    "v": "af_heart",
+    "text": "[H](/ˈAʧ/), [A](/ˈA/), [L](/ˈɛl/), [E](/ˈi/).",
+    "ps": "ˈAʧ, ˈA, ˈɛl, ˈi"
+   }
+  ]
+ },
+ "a1-4": {
+  "id": "a1-4",
+  "level": "A1",
+  "seconds": 7.38,
+  "words": 12,
+  "wpm": 109,
+  "target_wpm": 108,
+  "speeds": {
+   "bm_george": 0.84
+  },
+  "units": [
+   {
+    "v": "bm_george",
+    "text": "My birthday party is on Saturday, the twelfth of May.",
+    "ps": "mˌI bˈɜːθdA pˈɑːti ɪz ˌɒn sˈatədA, ðə twˈɛlfθ ɒv mˈA."
+   },
+   {
+    "v": "bm_george",
+    "text": "Please come!",
+    "ps": "plˈiːz kˈʌm!"
+   }
+  ]
+ },
+ "a1-5": {
+  "id": "a1-5",
+  "level": "A1",
+  "seconds": 14.95,
+  "words": 28,
+  "wpm": 119,
+  "target_wpm": 108,
+  "speeds": {
+   "af_sarah": 0.72
+  },
+  "units": [
+   {
+    "v": "af_sarah",
+    "text": "This is a photo of my family.",
+    "ps": "ðˌɪs ɪz ɐ fˈOTO ʌv mI fˈæmᵊli."
+   },
+   {
+    "v": "af_sarah",
+    "text": "My mother is a teacher, and my father is a taxi driver.",
+    "ps": "mˌI mˈʌðəɹ ɪz ɐ tˈiʧəɹ, ænd mI fˈɑðəɹ ɪz ɐ tˈæksi dɹˈIvəɹ."
+   },
+   {
+    "v": "af_sarah",
+    "text": "And this is my sister, Emma.",
+    "ps": "ˌænd ðɪs ɪz mI sˈɪstəɹ, ˈɛmə."
+   },
+   {
+    "v": "af_sarah",
+    "text": "She's a nurse.",
+    "ps": "ʃˌiz ɐ nˈɜɹs."
+   }
+  ]
+ },
+ "a1-6": {
+  "id": "a1-6",
+  "level": "A1",
+  "seconds": 10.98,
+  "words": 16,
+  "wpm": 94,
+  "target_wpm": 108,
+  "speeds": {
+   "bf_isabella": 0.88,
+   "bm_fable": 0.88
+  },
+  "units": [
+   {
+    "v": "bm_fable",
+    "text": "Excuse me.",
+    "ps": "ɪkskjˈuːz mˌiː."
+   },
+   {
+    "v": "bm_fable",
+    "text": "Where is the bank?",
+    "ps": "wˌɛː ɪz ðə bˈaŋk?"
+   },
+   {
+    "v": "bf_isabella",
+    "text": "The bank?",
+    "ps": "ðə bˈaŋk?"
+   },
+   {
+    "v": "bf_isabella",
+    "text": "It's next to the supermarket, opposite the park.",
+    "ps": "ˌɪts nˈɛkst tə ðə sˈuːpəmˌɑːkɪt, ˈɒpəzɪt ðə pˈɑːk."
+   }
+  ]
+ },
+ "a2-1": {
+  "id": "a2-1",
+  "level": "A2",
+  "seconds": 22.52,
+  "words": 46,
+  "wpm": 127,
+  "target_wpm": 128,
+  "speeds": {
+   "bf_emma": 0.846,
+   "bm_george": 0.95
+  },
+  "units": [
+   {
+    "v": "bf_emma",
+    "text": "Hello.",
+    "ps": "həlˈQ."
+   },
+   {
+    "v": "bf_emma",
+    "text": "A ticket to Oxford, please.",
+    "ps": "ɐ tˈɪkɪt tʊ ˈɒksfəd, plˈiːz."
+   },
+   {
+    "v": "bf_emma",
+    "text": "When's the next train?",
+    "ps": "wˌɛnz ðə nˈɛkst tɹˈAn?"
+   },
+   {
+    "v": "bm_george",
+    "text": "There's one at ten fifteen, but it's a slow train.",
+    "ps": "ðˌɛːz wˈʌn at tˈɛn fˌɪftˈiːn, bˌʌt ɪts ɐ slˈQ tɹˈAn."
+   },
+   {
+    "v": "bm_george",
+    "text": "It stops at every station.",
+    "ps": "ˌɪt stˈɒps at ˈɛvəɹi stˈAʃᵊn."
+   },
+   {
+    "v": "bm_george",
+    "text": "The fast train leaves at ten forty and gets to Oxford at eleven thirty.",
+    "ps": "ðə fˈɑːst tɹˈAn lˈiːvz at tˈɛn fˈɔːti and ɡɛts tʊ ˈɒksfəd at ɪlˈɛvᵊn θˈɜːti."
+   },
+   {
+    "v": "bf_emma",
+    "text": "OK, I'll take the fast one, please.",
+    "ps": "ˌQkˈA, ˌIl tˈAk ðə fˈɑːst wˈʌn, plˈiːz."
+   }
+  ]
+ },
+ "a2-2": {
+  "id": "a2-2",
+  "level": "A2",
+  "seconds": 18.22,
+  "words": 30,
+  "wpm": 103,
+  "target_wpm": 128,
+  "speeds": {
+   "bf_emma": 0.95,
+   "bm_fable": 0.95
+  },
+  "units": [
+   {
+    "v": "bm_fable",
+    "text": "Hi.",
+    "ps": "hˈI."
+   },
+   {
+    "v": "bm_fable",
+    "text": "How much are the apples?",
+    "ps": "hˌW mˈʌʧ ɑː ði ˈapᵊlz?"
+   },
+   {
+    "v": "bf_emma",
+    "text": "They're two pounds a kilo.",
+    "ps": "ðˌɛː tˈuː pˈWndz ɐ kˈiːlQ."
+   },
+   {
+    "v": "bf_emma",
+    "text": "And the oranges are one pound fifty a kilo.",
+    "ps": "ˌand ði ˈɒɹɪnʤɪz ɑː wˈʌn pˈWnd fˈɪfti ɐ kˈiːlQ."
+   },
+   {
+    "v": "bm_fable",
+    "text": "OK.",
+    "ps": "ˌQkˈA."
+   },
+   {
+    "v": "bm_fable",
+    "text": "Two kilos of apples, please.",
+    "ps": "tˈuː kˈiːlQz ɒv ˈapᵊlz, plˈiːz."
+   },
+   {
+    "v": "bm_fable",
+    "text": "No oranges today, thanks.",
+    "ps": "nˈQ ˈɒɹɪnʤɪz tədˈA, θˈaŋks."
+   }
+  ]
+ },
+ "a2-3": {
+  "id": "a2-3",
+  "level": "A2",
+  "seconds": 19.76,
+  "words": 40,
+  "wpm": 127,
+  "target_wpm": 128,
+  "speeds": {
+   "af_heart": 0.95,
+   "am_puck": 0.95
+  },
+  "units": [
+   {
+    "v": "af_heart",
+    "text": "Hi, Mark!",
+    "ps": "hˈI, mˈɑɹk!"
+   },
+   {
+    "v": "af_heart",
+    "text": "Are we still meeting on Thursday?",
+    "ps": "ˌɑɹ wi stˈɪl mˈiTɪŋ ˌɔn θˈɜɹzdˌA?"
+   },
+   {
+    "v": "am_puck",
+    "text": "Oh, sorry.",
+    "ps": "ˈO, sˈɔɹi."
+   },
+   {
+    "v": "am_puck",
+    "text": "I can't on Thursday.",
+    "ps": "ˌI kˈænt ˌɔn θˈɜɹzdˌA."
+   },
+   {
+    "v": "am_puck",
+    "text": "I have to work late.",
+    "ps": "ˌI hæv tə wˈɜɹk lˈAt."
+   },
+   {
+    "v": "am_puck",
+    "text": "What about Friday?",
+    "ps": "wˌʌt əbˈWt fɹˈIdˌA?"
+   },
+   {
+    "v": "af_heart",
+    "text": "Friday is difficult for me.",
+    "ps": "fɹˈIdˌA ɪz dˈɪfəkəlt fɔɹ mˌi."
+   },
+   {
+    "v": "af_heart",
+    "text": "Can we meet on Saturday morning?",
+    "ps": "kˌæn wi mˈit ˌɔn sˈæTəɹdˌA mˈɔɹnɪŋ?"
+   },
+   {
+    "v": "am_puck",
+    "text": "Saturday morning is perfect.",
+    "ps": "sˈæTəɹdˌA mˈɔɹnɪŋ ɪz pˈɜɹfəkt."
+   },
+   {
+    "v": "am_puck",
+    "text": "See you then!",
+    "ps": "sˈi ju ðˈɛn!"
+   }
+  ]
+ },
+ "a2-4": {
+  "id": "a2-4",
+  "level": "A2",
+  "seconds": 15.39,
+  "words": 32,
+  "wpm": 132,
+  "target_wpm": 128,
+  "speeds": {
+   "bf_isabella": 0.72,
+   "bm_george": 0.738
+  },
+  "units": [
+   {
+    "v": "bm_george",
+    "text": "Excuse me.",
+    "ps": "ɪkskjˈuːz mˌiː."
+   },
+   {
+    "v": "bm_george",
+    "text": "How do I get to the post office?",
+    "ps": "hˌW dˈuː ˌI ɡɛt tə ðə pˈQst ˈɒfɪs?"
+   },
+   {
+    "v": "bf_isabella",
+    "text": "Go straight on, then take the second street on the left.",
+    "ps": "ɡˌQ stɹˈAt ˌɒn, ðˈɛn tˈAk ðə sˈɛkᵊnd stɹˈiːt ˌɒn ðə lˈɛft."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "The post office is on the right, just after the bank.",
+    "ps": "ðə pˈQst ˈɒfɪs ɪz ˌɒn ðə ɹˈIt, ʤˈʌst ˈɑːftə ðə bˈaŋk."
+   }
+  ]
+ },
+ "a2-5": {
+  "id": "a2-5",
+  "level": "A2",
+  "seconds": 18.74,
+  "words": 39,
+  "wpm": 130,
+  "target_wpm": 128,
+  "speeds": {
+   "af_sarah": 0.72
+  },
+  "units": [
+   {
+    "v": "af_sarah",
+    "text": "Hi Tom, it's Lisa.",
+    "ps": "hˈI tˈɑm, ɪts lˈisə."
+   },
+   {
+    "v": "af_sarah",
+    "text": "I'm calling about the movie tonight.",
+    "ps": "ˌIm kˈɔlɪŋ əbˈWt ðə mˈuvi tənˈIt."
+   },
+   {
+    "v": "af_sarah",
+    "text": "It starts at eight, so let's meet at the café at seven thirty.",
+    "ps": "ˌɪt stˈɑɹts æt ˈAt, sˌO lˈɛts mˈit æt ðə kæfˈA æt sˈɛvən θˈɜɹTi."
+   },
+   {
+    "v": "af_sarah",
+    "text": "Oh, and can you bring my umbrella?",
+    "ps": "ˈO, ænd kæn ju bɹˈɪŋ mI ˌʌmbɹˈɛlə?"
+   },
+   {
+    "v": "af_sarah",
+    "text": "I left it in your car.",
+    "ps": "ˌI lˈɛft ɪt ɪn jʊɹ kˈɑɹ."
+   },
+   {
+    "v": "af_sarah",
+    "text": "See you later!",
+    "ps": "sˈi ju lˈATəɹ!"
+   }
+  ]
+ },
+ "a2-6": {
+  "id": "a2-6",
+  "level": "A2",
+  "seconds": 14.45,
+  "words": 30,
+  "wpm": 132,
+  "target_wpm": 128,
+  "speeds": {
+   "af_bella": 0.72,
+   "am_fenrir": 0.72
+  },
+  "units": [
+   {
+    "v": "am_fenrir",
+    "text": "Hi, Sarah!",
+    "ps": "hˈI, sˈɛɹə!"
+   },
+   {
+    "v": "am_fenrir",
+    "text": "How's the weather in Chicago today?",
+    "ps": "hˌWz ðə wˈɛðəɹ ɪn ʃɪkˈɑɡO tədˈA?"
+   },
+   {
+    "v": "af_bella",
+    "text": "Well, this morning it was sunny and warm, but now it's cloudy and quite cold.",
+    "ps": "wˈɛl, ðɪs mˈɔɹnɪŋ ɪt wʌz sˈʌni ænd wˈɔɹm, bˌʌt nˈW ɪts klˈWdi ænd kwˈIt kˈOld."
+   },
+   {
+    "v": "af_bella",
+    "text": "I think it's going to rain tonight.",
+    "ps": "ˌI θˈɪŋk ɪts ɡˈOɪŋ tə ɹˈAn tənˈIt."
+   }
+  ]
+ },
+ "b1-1": {
+  "id": "b1-1",
+  "level": "B1",
+  "seconds": 26.29,
+  "words": 65,
+  "wpm": 153,
+  "target_wpm": 150,
+  "speeds": {
+   "bf_emma": 0.965
+  },
+  "units": [
+   {
+    "v": "bf_emma",
+    "text": "Attention, please.",
+    "ps": "ətˈɛnʃᵊn, plˈiːz."
+   },
+   {
+    "v": "bf_emma",
+    "text": "This is an announcement for passengers travelling to Manchester.",
+    "ps": "ðˌɪs ɪz ɐn ənˈWnsmᵊnt fɔː pˈasɪnʤəz tɹˈavlɪŋ tə mˈanʧɪstə."
+   },
+   {
+    "v": "bf_emma",
+    "text": "The twelve fifteen service to Manchester Piccadilly will now depart from platform six, not platform two as shown on the departure board.",
+    "ps": "ðə twˈɛlv fˌɪftˈiːn sˈɜːvɪs tə mˈanʧɪstə pˌɪkədˈɪli wɪl nˈW dɪpˈɑːt fɹɒm plˈatfɔːm sˈɪks, nˌɒt plˈatfɔːm tˈuː az ʃˈQn ˌɒn ðə dɪpˈɑːʧə bˈɔːd."
+   },
+   {
+    "v": "bf_emma",
+    "text": "This train is running approximately twenty minutes late because of a signal problem near Birmingham.",
+    "ps": "ðˌɪs tɹˈAn ɪz ɹˈʌnɪŋ əpɹˈɒksɪmətli twˈɛnti mˈɪnɪts lˈAt bɪkˈɒz ɒv ɐ sˈɪɡnᵊl pɹˈɒbləm nˌɪə bˈɜːmɪŋəm."
+   },
+   {
+    "v": "bf_emma",
+    "text": "Passengers for Stockport should change at Crewe and take the connecting service.",
+    "ps": "pˈasɪnʤəz fɔː stˈɒkpɔːt ʃˌʊd ʧˈAnʤ at kɹˈuː and tˈAk ðə kənˈɛktɪŋ sˈɜːvɪs."
+   },
+   {
+    "v": "bf_emma",
+    "text": "We apologise for any inconvenience.",
+    "ps": "wˌiː əpˈɒləʤIz fɔː ˈɛni ˌɪnkənvˈiːnɪəns."
+   }
+  ]
+ },
+ "b1-2": {
+  "id": "b1-2",
+  "level": "B1",
+  "seconds": 35.8,
+  "words": 90,
+  "wpm": 154,
+  "target_wpm": 150,
+  "speeds": {
+   "af_heart": 0.762,
+   "am_michael": 0.85
+  },
+  "units": [
+   {
+    "v": "af_heart",
+    "text": "So, how was your trip to Lisbon?",
+    "ps": "sˌO, hˌW wʌz jʊɹ tɹˈɪp tə lˈɪzbən?"
+   },
+   {
+    "v": "am_michael",
+    "text": "Really good, thanks.",
+    "ps": "ɹˈiᵊli ɡˈʊd, θˈæŋks."
+   },
+   {
+    "v": "am_michael",
+    "text": "The weather was great and the food was amazing.",
+    "ps": "ðə wˈɛðəɹ wʌz ɡɹˈAt ænd ðə fˈud wʌz əmˈAzɪŋ."
+   },
+   {
+    "v": "am_michael",
+    "text": "The only problem was the hotel.",
+    "ps": "ði ˈOnli pɹˈɑbləm wʌz ðə hOtˈɛl."
+   },
+   {
+    "v": "am_michael",
+    "text": "It looked lovely in the photos, but it was really noisy at night because it was right above a bar.",
+    "ps": "ˌɪt lˈʊkt lˈʌvli ɪn ðə fˈOTOz, bˌʌt ɪt wʌz ɹˈiᵊli nˈYzi æt nˈIt bəkˈʌz ɪt wʌz ɹˈIt əbˈʌv ɐ bˈɑɹ."
+   },
+   {
+    "v": "am_michael",
+    "text": "We hardly slept for the first two nights.",
+    "ps": "wˌi hˈɑɹdli slˈɛpt fɔɹ ðə fˈɜɹst tˈu nˈIts."
+   },
+   {
+    "v": "af_heart",
+    "text": "Oh no!",
+    "ps": "ˈO nˈO!"
+   },
+   {
+    "v": "af_heart",
+    "text": "Did you complain?",
+    "ps": "dˈɪd ju kəmplˈAn?"
+   },
+   {
+    "v": "am_michael",
+    "text": "We did, and they moved us to a quieter room on the third night, which was nice of them.",
+    "ps": "wˌi dˈɪd, ænd ðA mˈuvd ˌʌs tə ɐ kwˈIəTəɹ ɹˈum ˌɔn ðə θˈɜɹd nˈIt, wˌɪʧ wʌz nˈIs ʌv ðˌɛm."
+   },
+   {
+    "v": "am_michael",
+    "text": "But next time I'll read the reviews more carefully before I book anything.",
+    "ps": "bˌʌt nˈɛkst tˈIm ˌIl ɹˈid ðə ɹəvjˈuz mˈɔɹ kˈɛɹfᵊli bəfˈɔɹ ˌI bˈʊk ˈɛniθˌɪŋ."
+   }
+  ]
+ },
+ "b1-3": {
+  "id": "b1-3",
+  "level": "B1",
+  "seconds": 26.51,
+  "words": 65,
+  "wpm": 152,
+  "target_wpm": 150,
+  "speeds": {
+   "bm_george": 0.952
+  },
+  "units": [
+   {
+    "v": "bm_george",
+    "text": "Hi Sarah, it's David from the office.",
+    "ps": "hˈI sˈɛːɹə, ɪts dˈAvɪd fɹɒm ði ˈɒfɪs."
+   },
+   {
+    "v": "bm_george",
+    "text": "I'm afraid there's a change of plan for tomorrow.",
+    "ps": "ˌIm əfɹˈAd ðɛːz ɐ ʧˈAnʤ ɒv plˈan fɔː tʊmˈɒɹQ."
+   },
+   {
+    "v": "bm_george",
+    "text": "The meeting with the clients was supposed to be at ten, but they've asked to move it to the afternoon, so it'll be at two o'clock instead.",
+    "ps": "ðə mˈiːtɪŋ wɪð ðə klˈIənts wɒz səpˈQzd tə biː at tˈɛn, bˌʌt ðAv ˈɑːskt tə mˈuːv ɪt tə ði ˌɑːftənˈuːn, sˌQ ˈɪtᵊl biː at tˈuː əklˈɒk ɪnstˈɛd."
+   },
+   {
+    "v": "bm_george",
+    "text": "Could you send them the updated report before lunch?",
+    "ps": "kˌʊd juː sˈɛnd ðˌɛm ði ˌʌpdˈAtɪd ɹɪpˈɔːt bɪfˈɔː lˈʌnʧ?"
+   },
+   {
+    "v": "bm_george",
+    "text": "Don't worry about printing copies.",
+    "ps": "dˈQnt wˈʌɹi əbˈWt pɹˈɪntɪŋ kˈɒpiz."
+   },
+   {
+    "v": "bm_george",
+    "text": "I'll do that myself.",
+    "ps": "ˌIl dˈuː ðˈat mIsˈɛlf."
+   },
+   {
+    "v": "bm_george",
+    "text": "Thanks, see you tomorrow.",
+    "ps": "θˈaŋks, sˈiː juː tʊmˈɒɹQ."
+   }
+  ]
+ },
+ "b1-4": {
+  "id": "b1-4",
+  "level": "B1",
+  "seconds": 34.76,
+  "words": 83,
+  "wpm": 147,
+  "target_wpm": 150,
+  "speeds": {
+   "af_bella": 0.729
+  },
+  "units": [
+   {
+    "v": "af_bella",
+    "text": "When I was nineteen, I spent a summer working on a farm in New Zealand.",
+    "ps": "wˌɛn ˌI wʌz nˌIntˈin, ˌI spˈɛnt ɐ sˈʌməɹ wˈɜɹkɪŋ ˌɔn ɐ fˈɑɹm ɪn nˈu zˈilənd."
+   },
+   {
+    "v": "af_bella",
+    "text": "I'd never done any physical work before, and the first week was really hard.",
+    "ps": "ˌId nˈɛvəɹ dˈʌn ˈɛni fˈɪzəkᵊl wˈɜɹk bəfˈɔɹ, ænd ðə fˈɜɹst wˈik wʌz ɹˈiᵊli hˈɑɹd."
+   },
+   {
+    "v": "af_bella",
+    "text": "I was tired all the time, and honestly, I wanted to go home.",
+    "ps": "ˌI wʌz tˈIəɹd ˈɔl ðə tˈIm, ænd ˈɑnəstli, ˌI wˈɑntᵻd tə ɡˌO hˈOm."
+   },
+   {
+    "v": "af_bella",
+    "text": "But slowly I got [used](/jˈust/) to it, and I made some great friends.",
+    "ps": "bˌʌt slˈOli ˌI ɡɑt jˈust tʊ ɪt, ænd ˌI mˌAd sˌʌm ɡɹˈAt fɹˈɛndz."
+   },
+   {
+    "v": "af_bella",
+    "text": "By the end of the summer, I didn't want to leave.",
+    "ps": "bˌI ði ˈɛnd ʌv ðə sˈʌməɹ, ˌI dˈɪdᵊnt wˈɑnt tə lˈiv."
+   },
+   {
+    "v": "af_bella",
+    "text": "I think that experience taught me that most difficult things get easier if you just keep going.",
+    "ps": "ˌI θˈɪŋk ðæt ɪkspˈɪɹiəns tˈɔt mˌi ðæt mˈOst dˈɪfəkəlt θˈɪŋz ɡɛt ˈiziəɹ ɪf ju ʤˈʌst kˈip ɡˈOɪŋ."
+   }
+  ]
+ },
+ "b2-1": {
+  "id": "b2-1",
+  "level": "B2",
+  "seconds": 46.8,
+  "words": 131,
+  "wpm": 171,
+  "target_wpm": 166,
+  "speeds": {
+   "bf_emma": 0.846,
+   "bm_george": 1.012
+  },
+  "units": [
+   {
+    "v": "bm_george",
+    "text": "Today we're talking about sleep with Doctor Helen Ward.",
+    "ps": "tədˈA wɪə tˈɔːkɪŋ əbˈWt slˈiːp wɪð dˈɒktə hˈɛlɪn wˈɔːd."
+   },
+   {
+    "v": "bm_george",
+    "text": "Helen, we often hear that everyone needs eight hours a night.",
+    "ps": "hˈɛlɪn, wiː ˈɒfᵊn hˈɪə ðat ˈɛvɹɪwʌn nˈiːdz ˈAt ˈWəz ɐ nˈIt."
+   },
+   {
+    "v": "bm_george",
+    "text": "Is that actually true?",
+    "ps": "ˌɪz ðˈat ˈakʧʊəli tɹˈuː?"
+   },
+   {
+    "v": "bf_emma",
+    "text": "Well, it's a useful guideline, but it's a bit of a myth that there's one magic number.",
+    "ps": "wˈɛl, ɪts ɐ jˈuːsfʊl ɡˈIdlIn, bˌʌt ɪts ɐ bˈɪt ɒv ɐ mˈɪθ ðat ðɛːz wˈʌn mˈaʤɪk nˈʌmbə."
+   },
+   {
+    "v": "bf_emma",
+    "text": "Most adults need somewhere between seven and nine hours, and that varies quite a lot from person to person.",
+    "ps": "mˈQst ˈadʌlts nˈiːd sˈʌmwɛː bɪtwˈiːn sˈɛvᵊn and nˈIn ˈWəz, and ðat vˈɛːɹiz kwˈIt ɐ lˈɒt fɹɒm pˈɜːsᵊn tə pˈɜːsᵊn."
+   },
+   {
+    "v": "bf_emma",
+    "text": "What matters just as much is consistency.",
+    "ps": "wˌɒt mˈatəz ʤˈʌst az mˈʌʧ ɪz kənsˈɪstᵊnsi."
+   },
+   {
+    "v": "bf_emma",
+    "text": "If you sleep six hours during the week and then ten hours at the weekend, your body clock never really settles.",
+    "ps": "ˌɪf juː slˈiːp sˈɪks ˈWəz djˈʊəɹɪŋ ðə wˈiːk and ðˈɛn tˈɛn ˈWəz at ðə wˌiːkˈɛnd, jɔː bˈɒdi klˈɒk nˈɛvə ɹˈɪəli sˈɛtᵊlz."
+   },
+   {
+    "v": "bm_george",
+    "text": "So catching up at the weekend doesn't work?",
+    "ps": "sˌQ kˈaʧɪŋ ˌʌp at ðə wˌiːkˈɛnd dˈʌzᵊnt wˈɜːk?"
+   },
+   {
+    "v": "bf_emma",
+    "text": "It helps a little, but it's not a real solution.",
+    "ps": "ˌɪt hˈɛlps ɐ lˈɪtᵊl, bˌʌt ɪts nˌɒt ɐ ɹˈɪəl səlˈuːʃᵊn."
+   },
+   {
+    "v": "bf_emma",
+    "text": "It's a bit like skipping meals all week and then having an enormous lunch on Sunday.",
+    "ps": "ˌɪts ɐ bˈɪt lˈIk skˈɪpɪŋ mˈiːlz ˈɔːl wˈiːk and ðˈɛn hˈavɪŋ ɐn ɪnˈɔːməs lˈʌnʧ ˌɒn sˈʌndA."
+   },
+   {
+    "v": "bf_emma",
+    "text": "You're not really making up for what you missed.",
+    "ps": "jˌɔː nˌɒt ɹˈɪəli mˈAkɪŋ ˌʌp fɔː wˌɒt juː mˈɪst."
+   }
+  ]
+ },
+ "b2-2": {
+  "id": "b2-2",
+  "level": "B2",
+  "seconds": 49.46,
+  "words": 138,
+  "wpm": 170,
+  "target_wpm": 166,
+  "speeds": {
+   "af_heart": 0.884,
+   "am_michael": 0.985
+  },
+  "units": [
+   {
+    "v": "am_michael",
+    "text": "Have you heard?",
+    "ps": "hˌæv ju hˈɜɹd?"
+   },
+   {
+    "v": "am_michael",
+    "text": "Management wants everyone back in the office three days a week from next month.",
+    "ps": "mˈænɪʤmənt wˈɑnts ˈɛvɹiwən bˈæk ɪn ði ˈɔfəs θɹˈi dˈAz ɐ wˈik fɹʌm nˈɛkst mˈʌnθ."
+   },
+   {
+    "v": "af_heart",
+    "text": "Yeah, I saw the email.",
+    "ps": "jˈɛə, ˌI sˈɔ ði ˈimˌAl."
+   },
+   {
+    "v": "af_heart",
+    "text": "Honestly, I'm not as against it as I thought I'd be.",
+    "ps": "ˈɑnəstli, ˌIm nˌɑt æz əɡˈɛnst ɪt æz ˌI θˈɔt ˌId bˈi."
+   },
+   {
+    "v": "af_heart",
+    "text": "I miss bouncing ideas off people, and some meetings just work better face to face.",
+    "ps": "ˌI mˈɪs bˈWnsɪŋ Idˈiəz ˈɔf pˈipᵊl, ænd sˌʌm mˈiTɪŋz ʤˈʌst wˈɜɹk bˈɛTəɹ fˈAs tə fˈAs."
+   },
+   {
+    "v": "am_michael",
+    "text": "Sure, but three days?",
+    "ps": "ʃˈʊɹ, bˌʌt θɹˈi dˈAz?"
+   },
+   {
+    "v": "am_michael",
+    "text": "My commute is over an hour each way.",
+    "ps": "mˌI kəmjˈut ɪz ˈOvəɹ ɐn ˈWəɹ ˈiʧ wˈA."
+   },
+   {
+    "v": "am_michael",
+    "text": "That's basically an extra working day every week, and nobody's paying me for it.",
+    "ps": "ðˈæts bˈAsəkᵊli ɐn ˈɛkstɹə wˈɜɹkɪŋ dˈA ˈɛvəɹi wˈik, ænd nˈObˌɑdiz pˈAɪŋ mˌi fɔɹ ɪt."
+   },
+   {
+    "v": "af_heart",
+    "text": "That's fair.",
+    "ps": "ðˈæts fˈɛɹ."
+   },
+   {
+    "v": "af_heart",
+    "text": "I suppose it would make more sense if each team could choose its own days.",
+    "ps": "ˌI səpˈOz ɪt wʊd mˌAk mˈɔɹ sˈɛns ɪf ˈiʧ tˈim kʊd ʧˈuz ɪts ˈOn dˈAz."
+   },
+   {
+    "v": "af_heart",
+    "text": "Then at least the office days would actually be useful, instead of everyone sitting on video calls at their desks.",
+    "ps": "ðˈɛn æt lˈist ði ˈɔfəs dˈAz wʊd ˈækʧəwəli bi jˈusfᵊl, ɪnstˈɛd ʌv ˈɛvɹiwən sˈɪTɪŋ ˌɔn vˈɪdiO kˈɔlz æt ðɛɹ dˈɛsks."
+   },
+   {
+    "v": "am_michael",
+    "text": "Exactly.",
+    "ps": "ɪɡzˈæktli."
+   },
+   {
+    "v": "am_michael",
+    "text": "And what really gets me is that nobody has explained why.",
+    "ps": "ˌænd wˌʌt ɹˈiᵊli ɡɛts mˌi ɪz ðæt nˈObˌɑdi hæz ɪksplˈAnd wˌI."
+   },
+   {
+    "v": "am_michael",
+    "text": "It feels like they made the rule first, and they'll think of a reason later.",
+    "ps": "ˌɪt fˈilz lˈIk ðA mˌAd ðə ɹˈul fˈɜɹst, ænd ðAl θˈɪŋk ʌv ɐ ɹˈizᵊn lˈATəɹ."
+   }
+  ]
+ },
+ "b2-3": {
+  "id": "b2-3",
+  "level": "B2",
+  "seconds": 53.45,
+  "words": 144,
+  "wpm": 164,
+  "target_wpm": 166,
+  "speeds": {
+   "bm_fable": 1.03
+  },
+  "units": [
+   {
+    "v": "bm_fable",
+    "text": "Let me start with a simple question.",
+    "ps": "lˈɛt mˌiː stˈɑːt wɪð ɐ sˈɪmpᵊl kwˈɛsʧᵊn."
+   },
+   {
+    "v": "bm_fable",
+    "text": "Why do so many cities still build more roads to solve their traffic problems?",
+    "ps": "wˌI dˈuː sˌQ mˈɛni sˈɪtiz stˈɪl bˈɪld mˈɔː ɹˈQdz tə sˈɒlv ðɛː tɹˈafɪk pɹˈɒbləmz?"
+   },
+   {
+    "v": "bm_fable",
+    "text": "It seems logical.",
+    "ps": "ˌɪt sˈiːmz lˈɒʤɪkᵊl."
+   },
+   {
+    "v": "bm_fable",
+    "text": "More lanes should mean more space for cars, and therefore less traffic.",
+    "ps": "mˈɔː lˈAnz ʃˌʊd mˈiːn mˈɔː spˈAs fɔː kˈɑːz, and ðˈɛːfɔː lˈɛs tɹˈafɪk."
+   },
+   {
+    "v": "bm_fable",
+    "text": "However, research over the last fifty years shows something rather surprising.",
+    "ps": "hWˈɛvə, ɹɪsˈɜːʧ ˈQvə ðə lˈɑːst fˈɪfti jˈɪəz ʃˈQz sˈʌmθɪŋ ɹˈɑːðə səpɹˈIzɪŋ."
+   },
+   {
+    "v": "bm_fable",
+    "text": "When a city adds new lanes, traffic usually improves for a while, but within a few years it's just as bad as before.",
+    "ps": "wˌɛn ɐ sˈɪti ˈadz njˈuː lˈAnz, tɹˈafɪk jˈuːʒʊəli ɪmpɹˈuːvz fɔː ɐ wˌIl, bˌʌt wɪðˈɪn ɐ fjˈuː jˈɪəz ɪts ʤˈʌst az bˈad az bɪfˈɔː."
+   },
+   {
+    "v": "bm_fable",
+    "text": "This is known as induced demand.",
+    "ps": "ðˌɪs ɪz nˈQn az ɪndjˈuːst dɪmˈɑːnd."
+   },
+   {
+    "v": "bm_fable",
+    "text": "Basically, when driving becomes easier, people drive more.",
+    "ps": "bˈAsɪkli, wˌɛn dɹˈIvɪŋ bɪkˈʌmz ˈiːzɪə, pˈiːpᵊl dɹˈIv mˈɔː."
+   },
+   {
+    "v": "bm_fable",
+    "text": "They make trips they wouldn't have made before, or they take the car instead of the bus.",
+    "ps": "ðˌA mˌAk tɹˈɪps ðA wˈʊdᵊnt hav mˌAd bɪfˈɔː, ɔː ðA tˈAk ðə kˈɑː ɪnstˈɛd ɒv ðə bˈʌs."
+   },
+   {
+    "v": "bm_fable",
+    "text": "So the new space simply fills up again.",
+    "ps": "sˌQ ðə njˈuː spˈAs sˈɪmpli fˈɪlz ˌʌp əɡˈɛn."
+   },
+   {
+    "v": "bm_fable",
+    "text": "Now, this doesn't mean that new roads are never useful.",
+    "ps": "nˈW, ðɪs dˈʌzᵊnt mˈiːn ðat njˈuː ɹˈQdz ɑː nˈɛvə jˈuːsfʊl."
+   },
+   {
+    "v": "bm_fable",
+    "text": "But it does suggest that if a city really wants less traffic, it needs to make the alternatives, like public transport and cycling, more attractive.",
+    "ps": "bˌʌt ɪt dˈʌz səʤˈɛst ðat ɪf ɐ sˈɪti ɹˈɪəli wˈɒnts lˈɛs tɹˈafɪk, ɪt nˈiːdz tə mˌAk ði ɔːltˈɜːnətɪvz, lˈIk pˈʌblɪk tɹˈɑːnspɔːt and sˈIklɪŋ, mˈɔː ətɹˈaktɪv."
+   }
+  ]
+ },
+ "c1-1": {
+  "id": "c1-1",
+  "level": "C1",
+  "seconds": 44.2,
+  "words": 132,
+  "wpm": 182,
+  "target_wpm": 181,
+  "speeds": {
+   "bf_emma": 0.985
+  },
+  "units": [
+   {
+    "v": "bf_emma",
+    "text": "Now, the standard account you'll find in most textbooks is that the printing press democratised knowledge almost overnight: that once books became cheap, literacy spread and ideas flowed freely.",
+    "ps": "nˈW, ðə stˈandəd əkˈWnt juːl fˈInd ɪn mˈQst tˈɛkstbʊks ɪz ðat ðə pɹˈɪntɪŋ pɹˈɛs dɪmˈɒkɹətIzd nˈɒlɪʤ ˈɔːlmQst ˌQvənˈIt: ðˈat wˈʌns bˈʊks bɪkˈAm ʧˈiːp, lˈɪtəɹəsi spɹˈɛd and Idˈɪəz flˈQd fɹˈiːli."
+   },
+   {
+    "v": "bf_emma",
+    "text": "It's a tidy story, and it isn't entirely wrong.",
+    "ps": "ˌɪts ɐ tˈIdi stˈɔːɹi, and ɪt ˈɪzᵊnt ɪntˈIəli ɹˈɒŋ."
+   },
+   {
+    "v": "bf_emma",
+    "text": "But it does gloss over a few inconvenient details.",
+    "ps": "bˌʌt ɪt dˈʌz ɡlˈɒs ˈQvə ɐ fjˈuː ˌɪnkənvˈiːnɪənt dˈiːtAlz."
+   },
+   {
+    "v": "bf_emma",
+    "text": "For one thing, for the first several decades, presses mostly churned out the same religious and legal texts that had always circulated.",
+    "ps": "fˌɔː wˈʌn θˈɪŋ, fɔː ðə fˈɜːst sˈɛvəɹəl dˈɛkAdz, pɹˈɛsɪz mˈQstli ʧˈɜːnd ˈWt ðə sˈAm ɹɪlˈɪʤəs and lˈiːɡᵊl tˈɛksts ðat had ˈɔːlwAz sˈɜːkjʊlAtɪd."
+   },
+   {
+    "v": "bf_emma",
+    "text": "The novelty was in volume, not in variety.",
+    "ps": "ðə nˈɒvlti wɒz ɪn vˈɒljuːm, nˌɒt ɪn vəɹˈIɪti."
+   },
+   {
+    "v": "bf_emma",
+    "text": "And literacy rates, where we can actually measure them, crept upward over generations rather than leaping forward.",
+    "ps": "ˌand lˈɪtəɹəsi ɹˈAts, wˌɛː wiː kan ˈakʧʊəli mˈɛʒə ðˌɛm, kɹˈɛpt ˈʌpwəd ˈQvə ʤˌɛnəɹˈAʃᵊnz ɹˈɑːðə ðən lˈiːpɪŋ fˈɔːwəd."
+   },
+   {
+    "v": "bf_emma",
+    "text": "So if we want to call it a revolution, I'd suggest it was a slow-burning one.",
+    "ps": "sˌQ ɪf wiː wˈɒnt tə kˈɔːl ɪt ɐ ɹˌɛvəljˈuːʃᵊn, ˌId səʤˈɛst ɪt wɒz ɐ slˌQbˈɜːnɪŋ wˈʌn."
+   },
+   {
+    "v": "bf_emma",
+    "text": "And the more interesting question, to my mind, isn't what the press made possible, but who got to decide what was printed.",
+    "ps": "ˌand ðə mˈɔː ˈɪntɹɪstɪŋ kwˈɛsʧᵊn, tə mI mˈInd, ˈɪzᵊnt wˌɒt ðə pɹˈɛs mˌAd pˈɒsɪbᵊl, bˌʌt hˌuː ɡɒt tə dɪsˈId wˌɒt wɒz pɹˈɪntɪd."
+   }
+  ]
+ },
+ "c1-2": {
+  "id": "c1-2",
+  "level": "C1",
+  "seconds": 55.84,
+  "words": 169,
+  "wpm": 184,
+  "target_wpm": 181,
+  "speeds": {
+   "af_heart": 0.936,
+   "am_michael": 1.043
+  },
+  "units": [
+   {
+    "v": "am_michael",
+    "text": "So you spent ten years in corporate law, and then you walked away to open a bakery.",
+    "ps": "sˌO ju spˈɛnt tˈɛn jˈɪɹz ɪn kˈɔɹpəɹət lˈɔ, ænd ðˈɛn ju wˈɔkt əwˈA tʊ ˈOpᵊn ɐ bˈAkəɹi."
+   },
+   {
+    "v": "am_michael",
+    "text": "A lot of people would say that's living the dream.",
+    "ps": "ɐ lˈɑt ʌv pˈipᵊl wʊd sˈA ðæts lˈɪvɪŋ ðə dɹˈim."
+   },
+   {
+    "v": "am_michael",
+    "text": "Was it?",
+    "ps": "wˌʌz ɪt?"
+   },
+   {
+    "v": "af_heart",
+    "text": "Well, I mean, the first year was anything but.",
+    "ps": "wˈɛl, ˌI mˈin, ðə fˈɜɹst jˈɪɹ wʌz ˈɛniθˌɪŋ bˌʌt."
+   },
+   {
+    "v": "af_heart",
+    "text": "I'd romanticized it, I think.",
+    "ps": "ˌId ɹOmˈæntəsˌIzd ɪt, ˌI θˈɪŋk."
+   },
+   {
+    "v": "af_heart",
+    "text": "I pictured myself kneading dough while the sun came up, and the reality was spreadsheets, a broken oven, and a landlord who wouldn't return my calls.",
+    "ps": "ˌI pˈɪkʧəɹd mIsˈɛlf nˈidɪŋ dˈO wˌIl ðə sˈʌn kˈAm ˌʌp, ænd ðə ɹiˈæləTi wʌz spɹˈɛdʃˌits, ɐ bɹˈOkən ˈʌvᵊn, ænd ɐ lˈændlˌɔɹd hˌu wˈʊdᵊnt ɹətˈɜɹn mI kˈɔlz."
+   },
+   {
+    "v": "af_heart",
+    "text": "There were weeks when I seriously wondered whether I'd made a terrible mistake.",
+    "ps": "ðˌɛɹ wɜɹ wˈiks wˌɛn ˌI sˈɪɹiəsli wˈʌndəɹd wˈɛðəɹ ˌId mˌAd ɐ tˈɛɹəbᵊl məstˈAk."
+   },
+   {
+    "v": "am_michael",
+    "text": "But you stuck with it.",
+    "ps": "bˌʌt ju stˈʌk wɪð ɪt."
+   },
+   {
+    "v": "af_heart",
+    "text": "I did.",
+    "ps": "ˌI dˈɪd."
+   },
+   {
+    "v": "af_heart",
+    "text": "Partly out of sheer stubbornness, if I'm honest.",
+    "ps": "pˈɑɹtli ˈWt ʌv ʃˈɪɹ stˈʌbəɹnnəs, ɪf ˌIm ˈɑnəst."
+   },
+   {
+    "v": "af_heart",
+    "text": "I'd told everyone I was doing this, and I wasn't about to go back with my tail between my legs.",
+    "ps": "ˌId tˈOld ˈɛvɹiwən ˌI wʌz dˈuɪŋ ðˈɪs, ænd ˌI wˈʌzᵊnt əbˈWt tə ɡˌO bˈæk wɪð mI tˈAl bətwˈin mI lˈɛɡz."
+   },
+   {
+    "v": "af_heart",
+    "text": "But somewhere in the second year, things clicked.",
+    "ps": "bˌʌt sˈʌmhwˌɛɹ ɪn ðə sˈɛkənd jˈɪɹ, θˈɪŋz klˈɪkt."
+   },
+   {
+    "v": "af_heart",
+    "text": "We found our regulars, the oven got replaced, and I realized that the skills from law, negotiating, reading the small print, were actually what kept the business afloat.",
+    "ps": "wˌi fˈWnd ˌWəɹ ɹˈɛɡjələɹz, ði ˈʌvᵊn ɡɑt ɹəplˈAst, ænd ˌI ɹˈiəlˌIzd ðæt ðə skˈɪlz fɹʌm lˈɔ, nᵻɡˈOʃɪˌATɪŋ, ɹˈidɪŋ ðə smˈɔl pɹˈɪnt, wɜɹ ˈækʧəwəli wˌʌt kˈɛpt ðə bˈɪznəs əflˈOt."
+   },
+   {
+    "v": "af_heart",
+    "text": "So no, it wasn't a dream.",
+    "ps": "sˌO nˈO, ɪt wˈʌzᵊnt ɐ dɹˈim."
+   },
+   {
+    "v": "af_heart",
+    "text": "It was a job.",
+    "ps": "ˌɪt wʌz ɐ ʤˈɑb."
+   },
+   {
+    "v": "af_heart",
+    "text": "Just one I happen to love.",
+    "ps": "ʤˈʌst wˈʌn ˌI hˈæpən tə lˈʌv."
+   }
+  ]
+ },
+ "c1-3": {
+  "id": "c1-3",
+  "level": "C1",
+  "seconds": 40.26,
+  "words": 120,
+  "wpm": 182,
+  "target_wpm": 181,
+  "speeds": {
+   "bf_isabella": 0.966,
+   "bm_lewis": 1.06
+  },
+  "units": [
+   {
+    "v": "bf_isabella",
+    "text": "Right, before we wrap up: the Henderson proposal.",
+    "ps": "ɹˈIt, bɪfˈɔː wiː ɹˈap ˌʌp: ðə hˈɛndəsən pɹəpˈQzᵊl."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "I've had a look, and there's some really strong thinking in there.",
+    "ps": "ˌIv had ɐ lˈʊk, and ðɛːz sˌʌm ɹˈɪəli stɹˈɒŋ θˈɪŋkɪŋ ɪn ðˈɛː."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "I'm just wondering whether the client will have the patience to get to it.",
+    "ps": "ˌIm ʤˈʌst wˈʌndəɹɪŋ wˈɛðə ðə klˈIənt wɪl hav ðə pˈAʃᵊns tə ɡɛt tʊ ɪt."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "The executive summary is, what, six pages?",
+    "ps": "ði ɪɡzˈɛkjʊtɪv sˈʌməɹi ɪz, wˌɒt, sˈɪks pˈAʤɪz?"
+   },
+   {
+    "v": "bm_lewis",
+    "text": "Seven, actually.",
+    "ps": "sˈɛvᵊn, ˈakʧʊəli."
+   },
+   {
+    "v": "bm_lewis",
+    "text": "I wanted to make sure all the context was there.",
+    "ps": "ˌI wˈɒntɪd tə mˌAk ʃˈʊə ˈɔːl ðə kˈɒntɛkst wɒz ðˈɛː."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "Mm.",
+    "ps": "m."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "Context is good.",
+    "ps": "kˈɒntɛkst ɪz ɡˈʊd."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "I suppose my worry is that people at their level tend to read the first page and make up their minds.",
+    "ps": "ˌI səpˈQz mI wˈʌɹi ɪz ðat pˈiːpᵊl at ðɛː lˈɛvᵊl tˈɛnd tə ɹˈiːd ðə fˈɜːst pˈAʤ and mˌAk ˌʌp ðɛː mˈIndz."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "If the headline figures were up front, the rest could do the persuading.",
+    "ps": "ˌɪf ðə hˈɛdlIn fˈɪɡəz wɜː ˌʌp fɹˈʌnt, ðə ɹˈɛst kʊd dˈuː ðə pəswˈAdɪŋ."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "Anyway, have a think.",
+    "ps": "ˈɛnɪwA, hav ɐ θˈɪŋk."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "I'm not saying tear it up.",
+    "ps": "ˌIm nˌɒt sˈAɪŋ tˈɪə ɪt ˌʌp."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "Just try to see it through their eyes.",
+    "ps": "ʤˈʌst tɹˈI tə sˈiː ɪt θɹuː ðɛː ˈIz."
+   },
+   {
+    "v": "bf_isabella",
+    "text": "Could I have a revised version by Thursday?",
+    "ps": "kˌʊd ˌI hav ɐ ɹɪvˈIzd vˈɜːʃᵊn bI θˈɜːzdA?"
+   },
+   {
+    "v": "bm_lewis",
+    "text": "Sure.",
+    "ps": "ʃˈʊə."
+   },
+   {
+    "v": "bm_lewis",
+    "text": "Thursday's fine.",
+    "ps": "θˈɜːzdAz fˈIn."
+   }
+  ]
+ },
+ "c2-1": {
+  "id": "c2-1",
+  "level": "C2",
+  "seconds": 32.19,
+  "words": 105,
+  "wpm": 201,
+  "target_wpm": 196,
+  "speeds": {
+   "bf_emma": 1.115,
+   "bm_george": 1.334
+  },
+  "units": [
+   {
+    "v": "bf_emma",
+    "text": "So how did the big family reunion go?",
+    "ps": "sˌQ hˌW dˈɪd ðə bˈɪɡ fˈamɪli ɹiːjˈuːnɪən ɡˌQ?"
+   },
+   {
+    "v": "bf_emma",
+    "text": "Did your uncle behave himself?",
+    "ps": "dˈɪd jɔː ˈʌŋkᵊl bɪhˈAv hɪmsˈɛlf?"
+   },
+   {
+    "v": "bm_george",
+    "text": "Oh, flawlessly.",
+    "ps": "ˈQ, flˈɔːləsli."
+   },
+   {
+    "v": "bm_george",
+    "text": "He only brought up politics twice before the starters, and after that he kept it to one argument per course.",
+    "ps": "hˌiː ˈQnli bɹˈɔːt ˌʌp pˈɒlɪtɪks twˈIs bɪfˈɔː ðə stˈɑːtəz, and ˈɑːftə ðat hiː kˈɛpt ɪt tə wˈʌn ˈɑːɡjʊmᵊnt pɜː kˈɔːs."
+   },
+   {
+    "v": "bm_george",
+    "text": "Honestly, by his standards, it was a diplomatic triumph.",
+    "ps": "ˈɒnɪstli, bI hɪz stˈandədz, ɪt wɒz ɐ dˌɪpləmˈatɪk tɹˈIʌmf."
+   },
+   {
+    "v": "bf_emma",
+    "text": "And your cousin's new boyfriend?",
+    "ps": "ˌand jɔː kˈʌzᵊnz njˈuː bˈYfɹɛnd?"
+   },
+   {
+    "v": "bf_emma",
+    "text": "The one who does crypto?",
+    "ps": "ðə wˈʌn hˌuː dˈʌz kɹˈɪptQ?"
+   },
+   {
+    "v": "bm_george",
+    "text": "Spent forty minutes explaining to my grandmother why she should move her pension into something called a meme coin.",
+    "ps": "spˈɛnt fˈɔːti mˈɪnɪts ɛksplˈAnɪŋ tə mI ɡɹˈandmˌʌðə wˌI ʃiː ʃˌʊd mˈuːv hɜː pˈɛnʃᵊn ˈɪntuː sˈʌmθɪŋ kˈɔːld ɐ mˈiːm kˈYn."
+   },
+   {
+    "v": "bm_george",
+    "text": "She nodded the whole way through, then asked him if he'd like some more potatoes.",
+    "ps": "ʃˌiː nˈɒdɪd ðə hˈQl wˈA θɹˈuː, ðˈɛn ˈɑːskt hˌɪm ɪf hiːd lˈIk sˌʌm mˈɔː pətˈAtQz."
+   },
+   {
+    "v": "bm_george",
+    "text": "I've never been prouder of anyone.",
+    "ps": "ˌIv nˈɛvə biːn pɹˈWdə ɒv ˈɛnɪwʌn."
+   },
+   {
+    "v": "bf_emma",
+    "text": "Sounds like the potatoes did the heavy lifting.",
+    "ps": "sˈWndz lˈIk ðə pətˈAtQz dˈɪd ðə hˈɛvi lˈɪftɪŋ."
+   },
+   {
+    "v": "bm_george",
+    "text": "Don't they always.",
+    "ps": "dˈQnt ðA ˈɔːlwAz."
+   }
+  ]
+ },
+ "c2-2": {
+  "id": "c2-2",
+  "level": "C2",
+  "seconds": 47.39,
+  "words": 154,
+  "wpm": 198,
+  "target_wpm": 196,
+  "speeds": {
+   "am_michael": 1.226
+  },
+  "units": [
+   {
+    "v": "am_michael",
+    "text": "There's a peculiar kind of nostalgia that attaches itself to technologies just as they're being superseded.",
+    "ps": "ðˌɛɹz ɐ pəkjˈuljəɹ kˈInd ʌv nəstˈælʤə ðæt ətˈæʧᵻz ɪtsˈɛlf tə tɛknˈɑləʤiz ʤˈʌst æz ðɛɹ bˈiɪŋ sˌupəɹsˈidᵻd."
+   },
+   {
+    "v": "am_michael",
+    "text": "We didn't romanticize the typewriter while it was the only game in town; we did it once the word processor had made it quaint.",
+    "ps": "wˌi dˈɪdᵊnt ɹOmˈæntəsˌIz ðə tˈIpɹˌITəɹ wˌIl ɪt wʌz ði ˈOnli ɡˈAm ɪn tˈWn; wi dˈɪd ɪt wˈʌns ðə wˈɜɹd pɹˈɑsˌɛsəɹ hæd mˌAd ɪt kwˈAnt."
+   },
+   {
+    "v": "am_michael",
+    "text": "And I'd argue we're now doing the same with the paper map, praising its serendipity, its tactile charm, the way it supposedly made us more attentive to our surroundings.",
+    "ps": "ˌænd ˌId ˈɑɹɡju wɪɹ nˈW dˈuɪŋ ðə sˈAm wɪð ðə pˈApəɹ mˈæp, pɹˈAzɪŋ ɪts sˌɛɹəndˈɪpəTi, ɪts tˈæktᵊl ʧˈɑɹm, ðə wˈA ɪt səpˈOzədli mˌAd ˌʌs mˈɔɹ ətˈɛntɪv tʊ ˌWəɹ səɹˈWndɪŋz."
+   },
+   {
+    "v": "am_michael",
+    "text": "Some of that is true.",
+    "ps": "sˌʌm ʌv ðˈæt ɪz tɹˈu."
+   },
+   {
+    "v": "am_michael",
+    "text": "But a good deal of it is, frankly, retrospective flattery.",
+    "ps": "bˌʌt ɐ ɡˈʊd dˈil ʌv ɪt ɪz, fɹˈæŋkli, ɹˌɛtɹəspˈɛktɪv flˈæTəɹi."
+   },
+   {
+    "v": "am_michael",
+    "text": "Most people who used paper maps used them badly, got lost regularly, and would not have described the experience as enriching at the time.",
+    "ps": "mˈOst pˈipᵊl hˌu jˈuzd pˈApəɹ mˈæps jˈuzd ðˌɛm bˈædli, ɡɑt lˈɔst ɹˈɛɡjələɹli, ænd wʊd nˌɑt hæv dəskɹˈIbd ði ɪkspˈɪɹiəns æz ɛnɹˈɪʧɪŋ æt ðə tˈIm."
+   },
+   {
+    "v": "am_michael",
+    "text": "None of which is to say that the navigation app on your phone is an unalloyed good.",
+    "ps": "nˈʌn ʌv wˌɪʧ ɪz tə sˈA ðæt ðə nˌævəɡˈAʃən ˈæp ˌɔn jʊɹ fˈOn ɪz ɐn ˌʌnəlˈYd ɡˈʊd."
+   },
+   {
+    "v": "am_michael",
+    "text": "It plainly isn't.",
+    "ps": "ˌɪt plˈAnli ˈɪzᵊnt."
+   },
+   {
+    "v": "am_michael",
+    "text": "But if we're going to criticize it, we should do so on its own terms, not by comparing it with a past that never quite existed.",
+    "ps": "bˌʌt ɪf wɪɹ ɡˈOɪŋ tə kɹˈɪTəsˌIz ɪt, wi ʃˌʊd dˈu sˌO ˌɔn ɪts ˈOn tˈɜɹmz, nˌɑt bI kəmpˈɛɹɪŋ ɪt wɪð ɐ pˈæst ðæt nˈɛvəɹ kwˈIt ɪɡzˈɪstᵻd."
+   }
+  ]
+ },
+ "c2-3": {
+  "id": "c2-3",
+  "level": "C2",
+  "seconds": 42.29,
+  "words": 136,
+  "wpm": 197,
+  "target_wpm": 196,
+  "speeds": {
+   "af_bella": 1.171,
+   "bm_fable": 1.231
+  },
+  "units": [
+   {
+    "v": "af_bella",
+    "text": "Your study was widely reported as proving that coffee makes you live longer.",
+    "ps": "jˌʊɹ stˈʌdi wʌz wˈIdli ɹəpˈɔɹTᵻd æz pɹˈuvɪŋ ðæt kˈɔfi mˌAks ju lˈIv lˈɔŋɡəɹ."
+   },
+   {
+    "v": "af_bella",
+    "text": "Was that a fair summary?",
+    "ps": "wˌʌz ðæt ɐ fˈɛɹ sˈʌməɹi?"
+   },
+   {
+    "v": "bm_fable",
+    "text": "Well, it was a summary.",
+    "ps": "wˈɛl, ɪt wɒz ɐ sˈʌməɹi."
+   },
+   {
+    "v": "bm_fable",
+    "text": "Whether it was fair is another matter.",
+    "ps": "wˈɛðə ɪt wɒz fˈɛː ɪz ənˈʌðə mˈatə."
+   },
+   {
+    "v": "bm_fable",
+    "text": "What we actually found was an association: people who drank a moderate amount of coffee had slightly lower mortality over the period we looked at.",
+    "ps": "wˌɒt wiː ˈakʧʊəli fˈWnd wɒz ɐn əsˌQsɪˈAʃᵊn: pˈiːpᵊl hˌuː dɹˈaŋk ɐ mˈɒdəɹət əmˈWnt ɒv kˈɒfi had slˈItli lˈQə mɔːtˈalɪti ˈQvə ðə pˈɪəɹɪəd wiː lˈʊkt at."
+   },
+   {
+    "v": "bm_fable",
+    "text": "Now, that's interesting, but coffee drinkers differ from non-drinkers in all sorts of ways we can't fully account for.",
+    "ps": "nˈW, ðˈats ˈɪntɹɪstɪŋ, bˌʌt kˈɒfi dɹˈɪŋkəz dˈɪfə fɹɒm nɒndɹˈɪŋkəz ɪn ˈɔːl sˈɔːts ɒv wˈAz wiː kˈɑːnt fˈʊli əkˈWnt fɔː."
+   },
+   {
+    "v": "bm_fable",
+    "text": "So the headline, coffee is the secret to a long life, rather put the cart before the horse.",
+    "ps": "sˌQ ðə hˈɛdlIn, kˈɒfi ɪz ðə sˈiːkɹɪt tə ɐ lˈɒŋ lˈIf, ɹˈɑːðə pˌʊt ðə kˈɑːt bɪfˈɔː ðə hˈɔːs."
+   },
+   {
+    "v": "bm_fable",
+    "text": "I'm not complaining, exactly.",
+    "ps": "ˌIm nˌɒt kəmplˈAnɪŋ, ɪɡzˈaktli."
+   },
+   {
+    "v": "bm_fable",
+    "text": "It got people reading about the work.",
+    "ps": "ˌɪt ɡɒt pˈiːpᵊl ɹˈiːdɪŋ əbˈWt ðə wˈɜːk."
+   },
+   {
+    "v": "bm_fable",
+    "text": "But I did get rather a lot of emails asking whether eight cups a day would be even better.",
+    "ps": "bˌʌt ˌI dˈɪd ɡɛt ɹˈɑːðə ɐ lˈɒt ɒv ˈiːmAlz ˈaskɪŋ wˈɛðə ˈAt kˈʌps ɐ dˈA wʊd biː ˈiːvᵊn bˈɛtə."
+   },
+   {
+    "v": "af_bella",
+    "text": "And would it?",
+    "ps": "ˌænd wʊd ɪt?"
+   },
+   {
+    "v": "bm_fable",
+    "text": "I'd hesitate to recommend it to anyone who values their sleep.",
+    "ps": "ˌId hˈɛzɪtAt tə ɹˌɛkəmˈɛnd ɪt tʊ ˈɛnɪwʌn hˌuː vˈaljuːz ðɛː slˈiːp."
+   }
+  ]
+ },
+ "sound-check": {
+  "id": "sound-check",
+  "level": "B1",
+  "seconds": 10.06,
+  "words": 23,
+  "wpm": 149,
+  "target_wpm": 150,
+  "speeds": {
+   "af_heart": 0.72
+  },
+  "units": [
+   {
+    "v": "af_heart",
+    "text": "This is a sound check.",
+    "ps": "ðˌɪs ɪz ɐ sˈWnd ʧˈɛk."
+   },
+   {
+    "v": "af_heart",
+    "text": "If you can hear this clearly, set the volume to a comfortable level, and you're ready to begin.",
+    "ps": "ˌɪf ju kæn hˈɪɹ ðɪs klˈɪɹli, sˈɛt ðə vˈɑljˌum tə ɐ kˈʌmfəɹTəbᵊl lˈɛvᵊl, ænd jʊɹ ɹˈɛdi tə bəɡˈɪn."
+   }
+  ]
+ }
+}

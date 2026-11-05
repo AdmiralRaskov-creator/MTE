@@ -1,0 +1,960 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Test de listening A1–C2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una sola columna tipo "cabina de escucha". La escala MCER se dibuja como un
+   medidor segmentado (VU) que acompaña todo el test y reaparece en el resultado. */
+:root {
+  --bg: #eef3f4;
+  --surface: #ffffff;
+  --ink: #12212b;
+  --muted: #566a75;
+  --line: #d2dde2;
+  --signal: #0a6b78;
+  --signal-ink: #ffffff;
+  --signal-soft: #d9eef0;
+  --good: #1d7845;
+  --good-soft: #e0f2e7;
+  --bad: #b2342c;
+  --bad-soft: #f8e3e1;
+  --mark: #fde7a8;
+  --mark-ink: #12212b;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 14px;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.4rem;
+  --step-3: 1.9rem;
+  --step-4: 2.6rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1418; --surface: #141e24; --ink: #e5edf0; --muted: #94a7b1; --line: #263540;
+    --signal: #4cc0cc; --signal-ink: #062126; --signal-soft: #123a40;
+    --good: #5fcf8c; --good-soft: #143322; --bad: #f08a80; --bad-soft: #3a1b18;
+    --mark: #5a4a12; --mark-ink: #fff6d6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1418; --surface: #141e24; --ink: #e5edf0; --muted: #94a7b1; --line: #263540;
+  --signal: #4cc0cc; --signal-ink: #062126; --signal-soft: #123a40;
+  --good: #5fcf8c; --good-soft: #143322; --bad: #f08a80; --bad-soft: #3a1b18;
+  --mark: #5a4a12; --mark-ink: #fff6d6;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-block: 20px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: var(--step-1); font-weight: 700; }
+p { margin: 0; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.muted { color: var(--muted); }
+.small { font-size: var(--step--1); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.stack-lg { display: flex; flex-direction: column; gap: 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+a { color: var(--signal); }
+
+/* ---------- top bar ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+.brand svg { flex: none; }
+.brand rect { fill: var(--signal); }
+
+/* ---------- buttons ---------- */
+button { font: inherit; color: inherit; }
+.btn {
+  appearance: none;
+  border: 1.5px solid var(--signal);
+  background: var(--signal);
+  color: var(--signal-ink);
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; filter: none; }
+.btn.ghost { background: transparent; color: var(--signal); }
+.btn.quiet { background: transparent; border-color: var(--line); color: var(--ink); font-weight: 400; }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: var(--surface); }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------- intro ---------- */
+.lead { font-size: var(--step-1); max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.fact { background: var(--surface); padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fact b { font-family: var(--font-display); font-size: var(--step-2); font-weight: 800; }
+.fact span { font-size: var(--step--1); color: var(--muted); }
+@media (max-width: 560px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 10px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: 10px; align-items: baseline; }
+.steps li::before { content: counter(s); font-family: var(--font-mono); font-size: var(--step--1); color: var(--signal); border: 1.5px solid var(--signal); border-radius: 50%; width: 1.7rem; height: 1.7rem; display: inline-grid; place-items: center; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.soundcheck { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+/* ---------- CEFR meter ---------- */
+.meter { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.seg { display: flex; flex-direction: column; gap: 6px; align-items: stretch; min-width: 0; }
+.seg i { display: block; height: 10px; border-radius: 3px; background: var(--line); }
+.seg span { font-family: var(--font-mono); font-size: 0.78rem; text-align: center; color: var(--muted); }
+.seg.done i { background: var(--signal); }
+.seg.now i { background: repeating-linear-gradient(90deg, var(--signal) 0 6px, transparent 6px 9px); }
+.seg.now span { color: var(--ink); font-weight: 500; }
+.seg.skip i { background: transparent; border: 1px dashed var(--line); }
+
+/* ---------- question card ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 22px; }
+@media (max-width: 480px) { .card { padding: 16px; } }
+.situation { display: flex; flex-direction: column; gap: 4px; }
+.situation p { font-size: var(--step-1); }
+.player { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; border-radius: 12px; background: var(--signal-soft); }
+.play {
+  width: 64px; height: 64px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--signal); color: var(--signal-ink); display: grid; place-items: center;
+}
+.play:disabled { opacity: 0.35; cursor: not-allowed; }
+.play svg { width: 26px; height: 26px; fill: currentColor; }
+.ptrack { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pbar { height: 8px; border-radius: 4px; background: var(--surface); overflow: hidden; }
+.pbar > div { height: 100%; width: 0%; background: var(--signal); transition: width 0.25s linear; }
+.pmeta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: var(--step--1); }
+.tokens { display: inline-flex; gap: 5px; align-items: center; }
+.tokens i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--signal); display: inline-block; }
+.tokens i.on { background: var(--signal); }
+.q { border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.q legend { font-weight: 700; font-size: var(--step-1); padding: 0; margin-bottom: 10px; }
+.q legend .qn { font-family: var(--font-mono); font-weight: 500; color: var(--muted); font-size: var(--step--1); margin-right: 6px; }
+.opt {
+  display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 10px; align-items: start; text-align: left;
+  width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface);
+  cursor: pointer; line-height: 1.4; min-height: 48px;
+}
+.opt .lt { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); padding-top: 1px; }
+.opt:hover { border-color: var(--signal); }
+.opt[aria-checked="true"] { border-color: var(--signal); background: var(--signal-soft); }
+.opt[aria-checked="true"] .lt { color: var(--signal); font-weight: 500; }
+.opt.idk { border-style: dashed; color: var(--muted); }
+.opt.idk[aria-checked="true"] { color: var(--ink); }
+.cardfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.notice { font-size: var(--step--1); color: var(--muted); }
+.err { color: var(--bad); font-size: var(--step--1); }
+
+/* ---------- break ---------- */
+.breakcard { display: flex; flex-direction: column; gap: 14px; }
+.levelcode { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em; line-height: 0.9; }
+
+/* ---------- results ---------- */
+.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; }
+.hero .levelcode { font-size: clamp(4.5rem, 18vw, 7.5rem); color: var(--signal); }
+@media (max-width: 480px) { .hero { grid-template-columns: 1fr; gap: 8px; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-mono); font-size: 0.8rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+.chip.top { border-color: var(--signal); color: var(--signal); font-weight: 500; }
+.ruler { position: relative; padding: 4px 0 0; }
+.ruler svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.ruler .band { fill: var(--signal-soft); }
+.ruler .axis { stroke: var(--line); stroke-width: 2; }
+.ruler .tick { stroke: var(--muted); stroke-width: 1; }
+.ruler .lab { fill: var(--muted); font-family: var(--font-mono); font-size: 13px; }
+.ruler .lab.cur { fill: var(--ink); font-weight: 500; }
+.ruler .err { fill: var(--signal); opacity: 0.22; }
+.ruler .dot { fill: var(--signal); stroke: var(--surface); stroke-width: 3; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; min-width: 60px; }
+.bar > div { height: 100%; background: var(--signal); }
+.tablewrap { overflow-x: auto; }
+.verdict { font-family: var(--font-mono); font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.verdict.up { background: var(--good-soft); color: var(--good); }
+.verdict.down { background: var(--bad-soft); color: var(--bad); }
+.verdict.mid { background: var(--signal-soft); color: var(--signal); }
+.tips { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px; }
+details.rev { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+details.rev > summary { cursor: pointer; padding: 14px 16px; display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; list-style: none; }
+details.rev > summary::-webkit-details-marker { display: none; }
+details.rev > summary .t { font-weight: 700; }
+details.rev[open] > summary { border-bottom: 1px solid var(--line); }
+.revbody { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.revbody audio { width: 100%; }
+.transcript { font-size: 0.97rem; line-height: 1.6; display: flex; flex-direction: column; gap: 6px; background: var(--bg); border-radius: 10px; padding: 12px 14px; }
+.transcript b { font-family: var(--font-mono); font-weight: 500; font-size: 0.78rem; color: var(--muted); margin-right: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+mark { background: var(--mark); color: var(--mark-ink); padding: 0 2px; border-radius: 3px; }
+.ans { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: 6px; font-size: 0.97rem; }
+.ans.ok { color: var(--good); }
+.ans.ko { color: var(--bad); }
+.why { font-size: 0.95rem; border-left: 3px solid var(--signal); padding-left: 12px; }
+.score { font-family: var(--font-mono); font-size: 0.8rem; padding: 2px 8px; border-radius: 6px; }
+.score.all { background: var(--good-soft); color: var(--good); }
+.score.some { background: var(--bad-soft); color: var(--bad); }
+.confirm { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 12px; border-radius: 12px; border: 1px solid var(--bad); background: var(--bad-soft); }
+details.how > summary { cursor: pointer; font-weight: 700; }
+details.how[open] > summary { margin-bottom: 10px; }
+.hist { display: flex; flex-direction: column; gap: 6px; }
+.hist div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+hr.sep { border: none; border-top: 1px solid var(--line); margin: 0; width: 100%; }
+@media (prefers-reduced-motion: reduce) { .pbar > div { transition: none; } }
+</style>
+
+<div class="wrap" id="app" aria-live="polite"></div>
+
+<script id="bank" type="application/json">{"version":"2026-11-05","levels":{"A1":{"wpm":109,"minSec":7,"maxSec":15},"A2":{"wpm":125,"minSec":14,"maxSec":23},"B1":{"wpm":151,"minSec":26,"maxSec":36},"B2":{"wpm":168,"minSec":47,"maxSec":53},"C1":{"wpm":183,"minSec":40,"maxSec":56},"C2":{"wpm":198,"minSec":32,"maxSec":47}},"clips":[{"id":"a1-1","level":"A1","context":"Anna habla de su clase de inglés.","seconds":8.77,"turns":[{"spk":"Anna","text":"Hello, I'm Anna. My English class is on Mondays. It starts at half past nine."}],"questions":[{"q":"¿A qué hora empieza la clase de Anna?","opts":["8:30","9:00","9:30","10:30"],"ans":2,"skill":"detalle","key":"half past nine","why":"«Half past nine» significa «las nueve y media» (9:30): «half past» + hora = «y media». No es «media hora antes de las nueve», que sería 8:30.","ordered":true}]},{"id":"a1-2","level":"A1","context":"Un cliente pregunta un precio en una cafetería.","seconds":10.12,"turns":[{"spk":"Cliente","text":"Excuse me. How much is the chocolate cake?"},{"spk":"Camarera","text":"The chocolate cake? It's three dollars and fifty cents."}],"questions":[{"q":"¿Cuánto cuesta la tarta de chocolate?","opts":["$3.15","$3.50","$13.15","$13.50"],"ans":1,"skill":"detalle","key":"three dollars and fifty cents","why":"Dice «three dollars and fifty cents» = 3,50 $. Dos pares que se confunden mucho: «fifty» (50, acento al principio: FIF-ty) frente a «fifteen» (15, acento al final: fif-TEEN), y «three» (3) frente a «thirteen» (13).","ordered":true}]},{"id":"a1-3","level":"A1","context":"En una recepción, una mujer deletrea su apellido.","seconds":8.38,"turns":[{"spk":"Recepcionista","text":"Good morning. What's your last name, please?"},{"spk":"Mujer","text":"It's Hale. H, A, L, E."}],"questions":[{"q":"¿Cómo se escribe su apellido?","opts":["HALE","HELE","HELI","HALI"],"ans":0,"skill":"detalle","key":"H, A, L, E","why":"En inglés la letra A se pronuncia /ei/ y la E se pronuncia /i:/, como nuestra «i». Por eso lo que suena «ei» es una A y lo que suena «i» es una E: H-A-L-E. Es una de las confusiones más típicas de los hispanohablantes al deletrear.","ordered":false}]},{"id":"a1-4","level":"A1","context":"Un chico invita a sus amigos a su cumpleaños.","seconds":7.38,"turns":[{"spk":"Chico","text":"My birthday party is on Saturday, the twelfth of May. Please come!"}],"questions":[{"q":"¿Cuándo es la fiesta?","opts":["Sábado 12 de mayo","Sábado 20 de mayo","Domingo 12 de mayo","Sábado 12 de marzo"],"ans":0,"skill":"detalle","key":"Saturday, the twelfth of May","why":"«Saturday» = sábado (domingo es «Sunday»). «The twelfth» = el 12 (el 20 sería «the twentieth»). «May» = mayo (marzo es «March»).","ordered":false}]},{"id":"a1-5","level":"A1","context":"Una mujer enseña una foto de su familia.","seconds":14.95,"turns":[{"spk":"Mujer","text":"This is a photo of my family. My mother is a teacher, and my father is a taxi driver. And this is my sister, Emma. She's a nurse."}],"questions":[{"q":"¿En qué trabaja Emma?","opts":["Es profesora","Es enfermera","Es taxista","Es médica"],"ans":1,"skill":"detalle","key":"She's a nurse","why":"«Nurse» = enfermera. «Teacher» (profesora) es la madre y «taxi driver» (taxista) es el padre: hay que seguir de quién se habla en cada frase. Médica sería «doctor».","ordered":false}]},{"id":"a1-6","level":"A1","context":"Un hombre pregunta por un lugar en la calle.","seconds":10.98,"turns":[{"spk":"Hombre","text":"Excuse me. Where is the bank?"},{"spk":"Mujer","text":"The bank? It's next to the supermarket, opposite the park."}],"questions":[{"q":"¿Dónde está el banco?","opts":["Al lado del supermercado, enfrente del parque","Al lado del parque, enfrente del supermercado","Detrás del supermercado, cerca del parque","Dentro del supermercado"],"ans":0,"skill":"detalle","key":"next to the supermarket, opposite the park","why":"«Next to» = al lado de; «opposite» = enfrente de. El banco está al lado del supermercado y enfrente del parque.","ordered":false}]},{"id":"a2-1","level":"A2","context":"Una mujer compra un billete de tren.","seconds":22.52,"turns":[{"spk":"Mujer","text":"Hello. A ticket to Oxford, please. When's the next train?"},{"spk":"Empleado","text":"There's one at ten fifteen, but it's a slow train. It stops at every station. The fast train leaves at ten forty and gets to Oxford at eleven thirty."},{"spk":"Mujer","text":"OK, I'll take the fast one, please."}],"questions":[{"q":"¿A qué hora sale el tren que elige la mujer?","opts":["10:15","10:40","11:30","11:40"],"ans":1,"skill":"detalle","key":"The fast train leaves at ten forty","why":"Elige «the fast one» (el rápido), que sale «at ten forty» (10:40). Las 10:15 es el tren lento y las 11:30 es la hora de llegada («gets to Oxford»), no la de salida.","ordered":true}]},{"id":"a2-2","level":"A2","context":"Un hombre compra fruta en un mercado.","seconds":18.22,"turns":[{"spk":"Hombre","text":"Hi. How much are the apples?"},{"spk":"Vendedora","text":"They're two pounds a kilo. And the oranges are one pound fifty a kilo."},{"spk":"Hombre","text":"OK. Two kilos of apples, please. No oranges today, thanks."}],"questions":[{"q":"¿Cuánto paga el hombre en total?","opts":["£2.00","£3.50","£4.00","£5.50"],"ans":2,"skill":"detalle","key":"Two kilos of apples","why":"Las manzanas cuestan «two pounds a kilo» (2 £ el kilo) y pide «two kilos»: 2 × 2 = 4 £. No compra naranjas («No oranges today»), así que 3,50 £ y 5,50 £ no encajan.","ordered":true}]},{"id":"a2-3","level":"A2","context":"Dos amigos intentan quedar por teléfono.","seconds":19.76,"turns":[{"spk":"Mujer","text":"Hi, Mark! Are we still meeting on Thursday?"},{"spk":"Mark","text":"Oh, sorry. I can't on Thursday. I have to work late. What about Friday?"},{"spk":"Mujer","text":"Friday is difficult for me. Can we meet on Saturday morning?"},{"spk":"Mark","text":"Saturday morning is perfect. See you then!"}],"questions":[{"q":"¿Cuándo van a quedar finalmente?","opts":["El jueves","El viernes","El sábado por la mañana","El sábado por la tarde"],"ans":2,"skill":"detalle","key":"Saturday morning is perfect","why":"El jueves Mark trabaja hasta tarde y el viernes a ella no le va bien. Al final confirman «Saturday morning» (sábado por la mañana). En este tipo de diálogos la respuesta suele estar en lo que se confirma al final.","ordered":true}]},{"id":"a2-4","level":"A2","context":"Un turista pregunta cómo llegar a un sitio.","seconds":15.39,"turns":[{"spk":"Turista","text":"Excuse me. How do I get to the post office?"},{"spk":"Mujer","text":"Go straight on, then take the second street on the left. The post office is on the right, just after the bank."}],"questions":[{"q":"¿Cómo se llega a la oficina de correos?","opts":["Segunda calle a la izquierda; está a la derecha, justo después del banco","Segunda calle a la derecha; está a la izquierda, justo antes del banco","Primera calle a la izquierda; está a la derecha, al lado del banco","Segunda calle a la izquierda; está a la izquierda, enfrente del banco"],"ans":0,"skill":"detalle","key":"take the second street on the left","why":"«Take the second street on the left» = la segunda calle a la izquierda. «On the right, just after the bank» = a la derecha, justo después del banco. Hay que retener dos datos seguidos: la dirección y la posición.","ordered":false}]},{"id":"a2-5","level":"A2","context":"Lisa deja un mensaje de voz a Tom.","seconds":18.74,"turns":[{"spk":"Lisa","text":"Hi Tom, it's Lisa. I'm calling about the movie tonight. It starts at eight, so let's meet at the café at seven thirty. Oh, and can you bring my umbrella? I left it in your car. See you later!"}],"questions":[{"q":"¿Qué le pide Lisa a Tom?","opts":["Que compre las entradas","Que le lleve su paraguas","Que pase a recogerla en coche","Que llegue al cine a las ocho"],"ans":1,"skill":"global","key":"can you bring my umbrella?","why":"«Can you bring my umbrella?» = ¿puedes traerme el paraguas? Menciona el coche («I left it in your car») y las ocho («It starts at eight»), pero no le pide nada de eso: quedan en la cafetería a las siete y media.","ordered":false}]},{"id":"a2-6","level":"A2","context":"Dos amigos hablan del tiempo por teléfono.","seconds":14.45,"turns":[{"spk":"Hombre","text":"Hi, Sarah! How's the weather in Chicago today?"},{"spk":"Sarah","text":"Well, this morning it was sunny and warm, but now it's cloudy and quite cold. I think it's going to rain tonight."}],"questions":[{"q":"¿Qué tiempo hace en Chicago en este momento?","opts":["Soleado y templado","Nublado y bastante frío","Está lloviendo","Nublado pero caluroso"],"ans":1,"skill":"detalle","key":"now it's cloudy and quite cold","why":"Hay que fijarse en los tiempos verbales: «this morning it was sunny» (pasado), «now it's cloudy and quite cold» (ahora) y «it's going to rain» (futuro). En este momento está nublado y hace bastante frío.","ordered":false}]},{"id":"b1-1","level":"B1","context":"Aviso por megafonía en una estación de tren británica.","seconds":26.29,"turns":[{"spk":"Megafonía","text":"Attention, please. This is an announcement for passengers travelling to Manchester. The twelve fifteen service to Manchester Piccadilly will now depart from platform six, not platform two as shown on the departure board. This train is running approximately twenty minutes late because of a signal problem near Birmingham. Passengers for Stockport should change at Crewe and take the connecting service. We apologise for any inconvenience."}],"questions":[{"q":"¿De qué andén saldrá el tren a Manchester?","opts":["Andén 2","Andén 6","Andén 12","Andén 15"],"ans":1,"skill":"detalle","key":"will now depart from platform six, not platform two","why":"«Will now depart from platform six, not platform two» = ahora saldrá del andén 6, no del 2. El 12 y el 15 vienen de la hora del tren («the twelve fifteen service» = el tren de las 12:15).","ordered":true},{"q":"¿Qué deben hacer los pasajeros que van a Stockport?","opts":["Cambiar de tren en Crewe","Cambiar de tren en Birmingham","Esperar en el andén 2","Esperar al siguiente tren directo"],"ans":0,"skill":"detalle","key":"Passengers for Stockport should change at Crewe","why":"«Passengers for Stockport should change at Crewe and take the connecting service» = deben hacer transbordo en Crewe y tomar el tren de enlace. Birmingham solo aparece como el lugar del problema de señalización.","ordered":false}]},{"id":"b1-2","level":"B1","context":"Dos amigos hablan de un viaje a Lisboa.","seconds":35.8,"turns":[{"spk":"Mujer","text":"So, how was your trip to Lisbon?"},{"spk":"Hombre","text":"Really good, thanks. The weather was great and the food was amazing. The only problem was the hotel. It looked lovely in the photos, but it was really noisy at night because it was right above a bar. We hardly slept for the first two nights."},{"spk":"Mujer","text":"Oh no! Did you complain?"},{"spk":"Hombre","text":"We did, and they moved us to a quieter room on the third night, which was nice of them. But next time I'll read the reviews more carefully before I book anything."}],"questions":[{"q":"¿Cuál fue el principal problema del viaje?","opts":["El tiempo","La comida","El ruido por la noche en el hotel","El trato del personal del hotel"],"ans":2,"skill":"global","key":"it was really noisy at night","why":"«The only problem was the hotel… it was really noisy at night because it was right above a bar». El tiempo y la comida fueron buenos, y el personal los ayudó: los cambiaron de habitación («which was nice of them»).","ordered":false},{"q":"¿Qué hará la próxima vez?","opts":["Buscar un hotel lejos de los bares","Leer con más atención las opiniones antes de reservar","Quejarse desde la primera noche","Fijarse mejor en las fotos del hotel"],"ans":1,"skill":"detalle","key":"next time I'll read the reviews more carefully","why":"«Next time I'll read the reviews more carefully before I book anything». «Reviews» = opiniones o reseñas. Las fotos y la queja aparecen en el audio, pero no son lo que dice que hará.","ordered":false}]},{"id":"b1-3","level":"B1","context":"David deja un mensaje de voz a su compañera Sarah.","seconds":26.51,"turns":[{"spk":"David","text":"Hi Sarah, it's David from the office. I'm afraid there's a change of plan for tomorrow. The meeting with the clients was supposed to be at ten, but they've asked to move it to the afternoon, so it'll be at two o'clock instead. Could you send them the updated report before lunch? Don't worry about printing copies. I'll do that myself. Thanks, see you tomorrow."}],"questions":[{"q":"¿Qué tiene que hacer Sarah?","opts":["Imprimir copias del informe","Enviar el informe actualizado antes de comer","Llamar a los clientes para cambiar la hora","Estar en la oficina a las diez"],"ans":1,"skill":"detalle","key":"Could you send them the updated report before lunch?","why":"La petición es «Could you send them the updated report before lunch?». Las copias las imprime él («I'll do that myself»), la reunión ya no es a las diez sino a las dos, y fueron los clientes quienes pidieron el cambio.","ordered":false}]},{"id":"b1-4","level":"B1","context":"Una mujer recuerda una experiencia de su juventud.","seconds":34.76,"turns":[{"spk":"Mujer","text":"When I was nineteen, I spent a summer working on a farm in New Zealand. I'd never done any physical work before, and the first week was really hard. I was tired all the time, and honestly, I wanted to go home. But slowly I got used to it, and I made some great friends. By the end of the summer, I didn't want to leave. I think that experience taught me that most difficult things get easier if you just keep going."}],"questions":[{"q":"¿Cuál es la idea principal de lo que cuenta?","opts":["Trabajar en una granja es más duro de lo que parece","Nueva Zelanda es un buen lugar para hacer amigos","Las cosas difíciles se vuelven más fáciles si no te rindes","Es mejor no viajar solo cuando eres joven"],"ans":2,"skill":"global","key":"most difficult things get easier if you just keep going","why":"La conclusión llega al final: «most difficult things get easier if you just keep going». Las otras opciones recogen detalles que se mencionan (la granja, los amigos), pero no son el mensaje principal.","ordered":false}]},{"id":"b2-1","level":"B2","context":"Entrevista de radio con una especialista en sueño.","seconds":46.8,"turns":[{"spk":"Presentador","text":"Today we're talking about sleep with Dr Helen Ward. Helen, we often hear that everyone needs eight hours a night. Is that actually true?"},{"spk":"Dra. Ward","text":"Well, it's a useful guideline, but it's a bit of a myth that there's one magic number. Most adults need somewhere between seven and nine hours, and that varies quite a lot from person to person. What matters just as much is consistency. If you sleep six hours during the week and then ten hours at the weekend, your body clock never really settles."},{"spk":"Presentador","text":"So catching up at the weekend doesn't work?"},{"spk":"Dra. Ward","text":"It helps a little, but it's not a real solution. It's a bit like skipping meals all week and then having an enormous lunch on Sunday. You're not really making up for what you missed."}],"questions":[{"q":"Según la doctora, ¿qué es tan importante como el número de horas?","opts":["Dormir exactamente ocho horas","Mantener un horario de sueño regular","Dormir más el fin de semana","No comer mucho antes de acostarse"],"ans":1,"skill":"detalle","key":"What matters just as much is consistency","why":"«What matters just as much is consistency» = lo que importa igual es la regularidad. Lo ilustra con el caso de dormir seis horas entre semana y diez el fin de semana. Las «ocho horas» las presenta como un mito.","ordered":false},{"q":"¿Para qué usa la doctora el ejemplo de las comidas?","opts":["Para explicar que la dieta influye en el sueño","Para mostrar que dormir mucho el fin de semana no compensa lo perdido","Para recomendar comidas ligeras los domingos","Para decir que el cuerpo necesita más descanso el fin de semana"],"ans":1,"skill":"implicito","key":"You're not really making up for what you missed","why":"Es una analogía: saltarse comidas toda la semana y darse un atracón el domingo no compensa, igual que dormir de más el fin de semana. «Making up for» = compensar. En B2 se pide entender para qué sirve un ejemplo, no solo de qué habla.","ordered":false}]},{"id":"b2-2","level":"B2","context":"Dos compañeros comentan una nueva norma de su empresa.","seconds":49.46,"turns":[{"spk":"Hombre","text":"Have you heard? Management wants everyone back in the office three days a week from next month."},{"spk":"Mujer","text":"Yeah, I saw the email. Honestly, I'm not as against it as I thought I'd be. I miss bouncing ideas off people, and some meetings just work better face to face."},{"spk":"Hombre","text":"Sure, but three days? My commute is over an hour each way. That's basically an extra working day every week, and nobody's paying me for it."},{"spk":"Mujer","text":"That's fair. I suppose it would make more sense if each team could choose its own days. Then at least the office days would actually be useful, instead of everyone sitting on video calls at their desks."},{"spk":"Hombre","text":"Exactly. And what really gets me is that nobody has explained why. It feels like they made the rule first, and they'll think of a reason later."}],"questions":[{"q":"¿Qué actitud tiene la mujer ante la nueva norma?","opts":["Está totalmente en contra porque prefiere trabajar desde casa","No le parece tan mal, aunque cree que podría organizarse mejor","Le entusiasma y le gustaría ir a la oficina todos los días","Le da igual porque vive cerca de la oficina"],"ans":1,"skill":"actitud","key":"I'm not as against it as I thought I'd be","why":"«I'm not as against it as I thought I'd be» = no estoy tan en contra como pensaba. Echa de menos trabajar cara a cara, pero propone que cada equipo elija sus días: una actitud matizada, ni entusiasmo ni rechazo.","ordered":false},{"q":"¿Qué es lo que más le molesta al hombre?","opts":["Perder tanto tiempo en el transporte","Que nadie haya explicado el motivo de la decisión","Tener que hacer videollamadas desde la oficina","Que le hayan bajado el sueldo"],"ans":1,"skill":"actitud","key":"what really gets me is that nobody has explained why","why":"Se queja del trayecto, pero marca lo peor con «what really gets me is…» (lo que de verdad me saca de quicio es…): «nobody has explained why». Detectar estos marcadores de énfasis es clave en B2. Tampoco dice que le bajen el sueldo, sino que nadie le paga ese tiempo extra.","ordered":false}]},{"id":"b2-3","level":"B2","context":"Fragmento de una charla sobre el tráfico en las ciudades.","seconds":53.45,"turns":[{"spk":"Conferenciante","text":"Let me start with a simple question. Why do so many cities still build more roads to solve their traffic problems? It seems logical. More lanes should mean more space for cars, and therefore less traffic. However, research over the last fifty years shows something rather surprising. When a city adds new lanes, traffic usually improves for a while, but within a few years it's just as bad as before. This is known as induced demand. Basically, when driving becomes easier, people drive more. They make trips they wouldn't have made before, or they take the car instead of the bus. So the new space simply fills up again. Now, this doesn't mean that new roads are never useful. But it does suggest that if a city really wants less traffic, it needs to make the alternatives, like public transport and cycling, more attractive."}],"questions":[{"q":"¿Cuál es la idea principal de la charla?","opts":["Las ciudades deberían dejar de construir carreteras por completo","Ampliar las carreteras no suele reducir el tráfico a largo plazo","El transporte público es más barato que construir carreteras","El tráfico ha empeorado mucho en los últimos cincuenta años"],"ans":1,"skill":"global","key":"within a few years it's just as bad as before","why":"La idea central: al añadir carriles el tráfico mejora un tiempo, pero «within a few years it's just as bad as before». La opción de dejar de construir carreteras es demasiado extrema: el propio orador dice «this doesn't mean that new roads are never useful».","ordered":false},{"q":"Según la charla, ¿por qué se produce la «demanda inducida»?","opts":["Porque la población de las ciudades crece muy deprisa","Porque, cuando conducir resulta más fácil, la gente usa más el coche","Porque las obras de las carreteras duran muchos años","Porque hay menos autobuses cuando se construyen más carriles"],"ans":1,"skill":"detalle","key":"when driving becomes easier, people drive more","why":"«When driving becomes easier, people drive more»: hacen viajes que antes no hacían o eligen el coche en vez del autobús. El autobús aparece en el audio, pero no se dice que haya menos.","ordered":false}]},{"id":"c1-1","level":"C1","context":"Fragmento de una clase universitaria de historia.","seconds":44.2,"turns":[{"spk":"Profesora","text":"Now, the standard account you'll find in most textbooks is that the printing press democratised knowledge almost overnight: that once books became cheap, literacy spread and ideas flowed freely. It's a tidy story, and it isn't entirely wrong. But it does gloss over a few inconvenient details. For one thing, for the first several decades, presses mostly churned out the same religious and legal texts that had always circulated. The novelty was in volume, not in variety. And literacy rates, where we can actually measure them, crept upward over generations rather than leaping forward. So if we want to call it a revolution, I'd suggest it was a slow-burning one. And the more interesting question, to my mind, isn't what the press made possible, but who got to decide what was printed."}],"questions":[{"q":"¿Qué opina la profesora de la explicación habitual de los libros de texto?","opts":["Que es completamente falsa y debería abandonarse","Que no es del todo errónea, pero simplifica demasiado","Que exagera la importancia de los textos religiosos","Que es la mejor explicación de la que disponemos"],"ans":1,"skill":"actitud","key":"It's a tidy story, and it isn't entirely wrong. But it does gloss over a few inconvenient details.","why":"«It's a tidy story, and it isn't entirely wrong. But it does gloss over…»: una historia demasiado ordenada, que no es falsa pero pasa por alto datos incómodos («gloss over» = pasar por encima). Es una valoración matizada, típica del registro académico de C1.","ordered":false},{"q":"Según la profesora, ¿qué pregunta merece más atención?","opts":["Por qué la alfabetización creció tan deprisa","Quién decidía qué se imprimía","Qué géneros nuevos aparecieron gracias a la imprenta","Cuánto costaban los libros en los primeros años"],"ans":1,"skill":"global","key":"who got to decide what was printed","why":"La estructura «the more interesting question isn't X, but Y» pone el foco en Y: «who got to decide what was printed». La opción sobre la alfabetización contradice el audio: creció despacio («crept upward»), no deprisa.","ordered":false}]},{"id":"c1-2","level":"C1","context":"Pódcast: entrevista a una exabogada que abrió una panadería.","seconds":55.84,"turns":[{"spk":"Presentador","text":"So you spent ten years in corporate law, and then you walked away to open a bakery. A lot of people would say that's living the dream. Was it?"},{"spk":"Invitada","text":"Well, I mean, the first year was anything but. I'd romanticized it, I think. I pictured myself kneading dough while the sun came up, and the reality was spreadsheets, a broken oven, and a landlord who wouldn't return my calls. There were weeks when I seriously wondered whether I'd made a terrible mistake."},{"spk":"Presentador","text":"But you stuck with it."},{"spk":"Invitada","text":"I did. Partly out of sheer stubbornness, if I'm honest. I'd told everyone I was doing this, and I wasn't about to go back with my tail between my legs. But somewhere in the second year, things clicked. We found our regulars, the oven got replaced, and I realized that the skills from law, negotiating, reading the small print, were actually what kept the business afloat. So no, it wasn't a dream. It was a job. Just one I happen to love."}],"questions":[{"q":"¿Por qué no abandonó durante el primer año?","opts":["Porque el negocio ya daba beneficios","En parte por orgullo: no quería volver admitiendo un fracaso","Porque el casero le ofreció mejores condiciones","Porque sus clientes habituales la animaron a seguir"],"ans":1,"skill":"implicito","key":"I wasn't about to go back with my tail between my legs","why":"«Sheer stubbornness» (pura cabezonería) y «go back with my tail between my legs» (volver con el rabo entre las piernas, es decir, humillada) indican orgullo. Los clientes habituales llegan después, en el segundo año, y el casero ni siquiera le devolvía las llamadas.","ordered":false},{"q":"¿Cómo resume al final la experiencia?","opts":["Como el sueño que siempre había imaginado","Como un error del que en parte se arrepiente","Como un trabajo de verdad, con sus dificultades, que le encanta","Como una etapa temporal antes de volver al derecho"],"ans":2,"skill":"actitud","key":"it wasn't a dream. It was a job. Just one I happen to love.","why":"«It wasn't a dream. It was a job. Just one I happen to love»: corrige la idea romántica del presentador sin renegar de su decisión. Hay que integrar todo el discurso: dificultades reales y, a la vez, satisfacción.","ordered":false}]},{"id":"c1-3","level":"C1","context":"Final de una reunión de trabajo entre una jefa y un empleado.","seconds":40.26,"turns":[{"spk":"Jefa","text":"Right, before we wrap up: the Henderson proposal. I've had a look, and there's some really strong thinking in there. I'm just wondering whether the client will have the patience to get to it. The executive summary is, what, six pages?"},{"spk":"Empleado","text":"Seven, actually. I wanted to make sure all the context was there."},{"spk":"Jefa","text":"Mm. Context is good. I suppose my worry is that people at their level tend to read the first page and make up their minds. If the headline figures were up front, the rest could do the persuading. Anyway, have a think. I'm not saying tear it up. Just try to see it through their eyes. Could I have a revised version by Thursday?"},{"spk":"Empleado","text":"Sure. Thursday's fine."}],"questions":[{"q":"¿Qué le está pidiendo realmente la jefa?","opts":["Que rehaga la propuesta desde cero porque no es buena","Que acorte el resumen y ponga lo más importante al principio","Que añada todavía más contexto al resumen","Que retrase la entrega porque el cliente no tiene prisa"],"ans":1,"skill":"implicito","key":"If the headline figures were up front, the rest could do the persuading","why":"Nunca dice «acórtalo», pero lo da a entender: duda de que el cliente tenga paciencia para siete páginas, dice que a ese nivel se lee la primera página y se decide, y sugiere poner las cifras clave «up front» (al principio). «I'm not saying tear it up» descarta rehacerlo desde cero.","ordered":false},{"q":"¿Cómo transmite la jefa su crítica?","opts":["De forma directa y bastante dura","De forma indirecta y diplomática, suavizando el mensaje","Con ironía, burlándose del trabajo del empleado","No hace ninguna crítica: solo pide una versión para el jueves"],"ans":1,"skill":"actitud","key":"I'm just wondering whether","why":"Empieza con un elogio («some really strong thinking»), usa atenuadores («I'm just wondering», «I suppose my worry is», «Just try to…») y formula la crítica como sugerencia. Reconocer este registro diplomático es una destreza de nivel C1.","ordered":false}]},{"id":"c2-1","level":"C2","context":"Dos amigos comentan una reunión familiar.","seconds":32.19,"turns":[{"spk":"Mujer","text":"So how did the big family reunion go? Did your uncle behave himself?"},{"spk":"Hombre","text":"Oh, flawlessly. He only brought up politics twice before the starters, and after that he kept it to one argument per course. Honestly, by his standards, it was a diplomatic triumph."},{"spk":"Mujer","text":"And your cousin's new boyfriend? The one who does crypto?"},{"spk":"Hombre","text":"Spent forty minutes explaining to my grandmother why she should move her pension into something called a meme coin. She nodded the whole way through, then asked him if he'd like some more potatoes. I've never been prouder of anyone."},{"spk":"Mujer","text":"Sounds like the potatoes did the heavy lifting."},{"spk":"Hombre","text":"Don't they always."}],"questions":[{"q":"¿Cómo se comportó realmente el tío?","opts":["De forma impecable: no habló de política en toda la comida","Fue bastante polémico, aunque menos de lo que suele ser","Tan mal que tuvieron que pedirle que se marchara","Bien con todos, salvo con el novio de la prima"],"ans":1,"skill":"implicito","key":"by his standards, it was a diplomatic triumph","why":"«Oh, flawlessly» es ironía: sacó la política dos veces antes del primer plato y tuvo «una discusión por plato». «By his standards, it was a diplomatic triumph» = para lo que es él, fue un éxito diplomático. Se portó mal, pero mejor que de costumbre.","ordered":false},{"q":"¿Por qué dice que nunca ha estado tan orgulloso de su abuela?","opts":["Porque decidió invertir su pensión con inteligencia","Porque esquivó la conversación con elegancia, sin entrar al trapo","Porque había cocinado ella sola toda la comida","Porque entendió perfectamente cómo funcionan las criptomonedas"],"ans":1,"skill":"implicito","key":"then asked him if he'd like some more potatoes","why":"La abuela escuchó cuarenta minutos asintiendo y luego le ofreció más patatas: una forma educada de ignorar la propuesta por completo. «The potatoes did the heavy lifting» (las patatas hicieron el trabajo duro) remata la broma: fueron las patatas las que zanjaron la conversación.","ordered":false}]},{"id":"c2-2","level":"C2","context":"Fragmento de un ensayo radiofónico sobre tecnología y nostalgia.","seconds":47.39,"turns":[{"spk":"Locutor","text":"There's a peculiar kind of nostalgia that attaches itself to technologies just as they're being superseded. We didn't romanticize the typewriter while it was the only game in town; we did it once the word processor had made it quaint. And I'd argue we're now doing the same with the paper map, praising its serendipity, its tactile charm, the way it supposedly made us more attentive to our surroundings. Some of that is true. But a good deal of it is, frankly, retrospective flattery. Most people who used paper maps used them badly, got lost regularly, and would not have described the experience as enriching at the time. None of which is to say that the navigation app on your phone is an unalloyed good. It plainly isn't. But if we're going to criticize it, we should do so on its own terms, not by comparing it with a past that never quite existed."}],"questions":[{"q":"¿Cuál es la tesis central del locutor?","opts":["Los mapas de papel nos hacían más atentos y deberíamos recuperarlos","Las aplicaciones de navegación son claramente mejores y no merecen críticas","Idealizamos las tecnologías cuando están desapareciendo, y eso distorsiona cómo juzgamos las nuevas","La nostalgia por la máquina de escribir fue un fenómeno exagerado"],"ans":2,"skill":"global","key":"a peculiar kind of nostalgia that attaches itself to technologies just as they're being superseded","why":"La tesis aparece al principio y se cierra al final: sentimos nostalgia por las tecnologías justo cuando se quedan obsoletas («superseded»), y criticamos lo nuevo comparándolo con «a past that never quite existed». La máquina de escribir y el mapa son solo ejemplos.","ordered":false},{"q":"¿Qué actitud tiene hacia las aplicaciones de navegación?","opts":["Las defiende sin ninguna reserva","Reconoce que tienen defectos, pero pide criticarlas con argumentos justos","Cree que han destruido nuestra capacidad de orientarnos","No opina sobre ellas: solo habla de los mapas de papel"],"ans":1,"skill":"actitud","key":"None of which is to say that the navigation app on your phone is an unalloyed good. It plainly isn't.","why":"«None of which is to say that… is an unalloyed good. It plainly isn't» = eso no significa que sean algo totalmente bueno; claramente no lo son. Pero pide criticarlas «on its own terms» (por lo que realmente son). Una concesión seguida de una matización: estructura argumentativa típica de C2.","ordered":false}]},{"id":"c2-3","level":"C2","context":"Entrevista a un investigador sobre cómo se informó de su estudio.","seconds":42.29,"turns":[{"spk":"Presentadora","text":"Your study was widely reported as proving that coffee makes you live longer. Was that a fair summary?"},{"spk":"Investigador","text":"Well, it was a summary. Whether it was fair is another matter. What we actually found was an association: people who drank a moderate amount of coffee had slightly lower mortality over the period we looked at. Now, that's interesting, but coffee drinkers differ from non-drinkers in all sorts of ways we can't fully account for. So the headline, coffee is the secret to a long life, rather put the cart before the horse. I'm not complaining, exactly. It got people reading about the work. But I did get rather a lot of emails asking whether eight cups a day would be even better."},{"spk":"Presentadora","text":"And would it?"},{"spk":"Investigador","text":"I'd hesitate to recommend it to anyone who values their sleep."}],"questions":[{"q":"¿Qué piensa el investigador de cómo se informó sobre su estudio?","opts":["Que fue un resumen fiel de sus conclusiones","Que se exageró: se presentó una asociación como si fuera una causa","Que los periodistas ignoraron sus datos a propósito","Que dañó gravemente su reputación profesional"],"ans":1,"skill":"implicito","key":"it was a summary. Whether it was fair is another matter.","why":"«It was a summary. Whether it was fair is another matter» es una crítica velada. Su estudio encontró una asociación, no una causa, y el titular «put the cart before the horse» (empezó la casa por el tejado): dio por demostrado lo que no lo estaba.","ordered":false},{"q":"¿Qué actitud tiene ante toda esa cobertura mediática?","opts":["Está indignado y piensa pedir una rectificación","Sentimientos encontrados: le molesta la exageración, pero reconoce que dio visibilidad a su trabajo","Está encantado, porque los titulares resumían bien sus resultados","Le es indiferente, porque nadie leyó realmente el estudio"],"ans":1,"skill":"actitud","key":"I'm not complaining, exactly. It got people reading about the work.","why":"«I'm not complaining, exactly. It got people reading about the work»: matiza su crítica y reconoce un efecto positivo. El cierre («I'd hesitate to recommend it to anyone who values their sleep») es un consejo irónico, no una queja airada.","ordered":false}]}]}</script>
+<script>
+(function () {
+"use strict";
+
+/* ------------------------------------------------------------------ datos */
+const BANK = JSON.parse(document.getElementById("bank").textContent);
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const NAMES = ["Pre-A1", "A1", "A2", "B1", "B2", "C1", "C2"];
+const LABEL = [
+  "Inicial",
+  "Principiante · usuario básico",
+  "Elemental · usuario básico",
+  "Intermedio · usuario independiente",
+  "Intermedio alto · usuario independiente",
+  "Avanzado · usuario competente",
+  "Maestría · usuario competente",
+];
+const CAN = [
+  "Reconoces palabras sueltas y algunos números, pero todavía no sigues frases completas aunque se hable despacio.",
+  "Entiendes palabras y frases muy básicas sobre ti, tu familia y tu entorno si se habla muy despacio y con claridad: números, precios, horas, fechas y deletreos.",
+  "Entiendes frases y expresiones frecuentes sobre temas cercanos (compras, direcciones, planes, trabajo) y captas lo esencial de mensajes y avisos breves, claros y sencillos.",
+  "Entiendes las ideas principales cuando se habla con claridad sobre temas cotidianos (trabajo, estudios, ocio), incluidos avisos, mensajes de voz y relatos breves.",
+  "Entiendes charlas y conversaciones extensas y sigues argumentos complejos si el tema te resulta conocido; captas opiniones y actitudes, no solo datos.",
+  "Entiendes discursos extensos aunque no estén bien estructurados y las relaciones entre ideas solo estén implícitas; captas registros, matices y expresiones idiomáticas.",
+  "Entiendes sin esfuerzo prácticamente cualquier inglés hablado, incluso a velocidad nativa rápida, con ironía, dobles sentidos y referencias culturales.",
+];
+const NEXT = [
+  ["Domina números del 1 al 100, horas, días, meses y el alfabeto: son la base de casi todo el listening inicial.",
+   "Escucha audios muy cortos para principiantes con transcripción: primero sin leer, luego leyendo, y otra vez sin leer.",
+   "Repite en voz alta cada frase justo después de oírla (shadowing)."],
+  ["Practica diálogos cotidianos cortos: tiendas, direcciones, citas, mensajes de voz.",
+   "Entrena los pares que más se confunden: 13/30, 15/50 y las letras A, E, I al deletrear.",
+   "Escucha cada audio dos veces: la primera para la idea general y la segunda para los datos."],
+  ["Pasa a audios de 1 a 3 minutos: avisos, entrevistas cortas y pódcasts graduados como «6 Minute English» de BBC Learning English.",
+   "Antes de escuchar, anticipa qué dato buscas (hora, lugar, motivo) y escribe la pregunta.",
+   "Acostúmbrate a las correcciones, donde suele estar la respuesta: «not X but Y», «actually», «instead»."],
+  ["Escucha entrevistas y charlas (por ejemplo, TED o TED-Ed) con subtítulos en inglés y después sin ellos.",
+   "Fíjate en los marcadores de opinión y contraste: «however», «what really… is», «I suppose», «that's fair».",
+   "Haz dictados de 20 a 30 segundos: revelan qué sonidos se te escapan en el habla encadenada."],
+  ["Pasa a contenido nativo sin adaptar: radio y pódcasts como los de BBC Radio 4 o NPR, y clases universitarias abiertas.",
+   "Después de cada audio pregúntate «¿qué quería decir realmente?»: entrena la inferencia, no solo la comprensión literal.",
+   "Varía acentos (británico, americano, australiano, irlandés) y situaciones (reuniones, debates, llamadas)."],
+  ["Busca humor e ironía: comedia, sátira y tertulias rápidas con varias personas que se interrumpen.",
+   "Ve series y películas sin subtítulos, incluidas las de registro coloquial y jerga.",
+   "Anota los atenuadores y expresiones idiomáticas que oigas («I'd hesitate to…», «not exactly…») y para qué se usan."],
+  ["Mantén la variedad: acentos regionales, audio de mala calidad (teléfono, ruido de fondo) y temas técnicos fuera de tu campo.",
+   "Si necesitas certificarlo, el siguiente paso es un examen oficial, por ejemplo C2 Proficiency o IELTS."],
+];
+const BLOCK_INFO = {
+  A1: "Frases cortas y muy lentas: horas, precios, fechas y deletreos.",
+  A2: "Diálogos breves y claros: compras, planes, direcciones y mensajes de voz.",
+  B1: "Avisos, mensajes y relatos a ritmo normal; idea principal y detalles.",
+  B2: "Entrevistas, discusiones y charlas; opiniones y para qué se dice algo.",
+  C1: "Clases, pódcasts y reuniones: matices, registro y lo que se insinúa.",
+  C2: "Conversación rápida con ironía, ensayo denso y entrevistas con dobles sentidos.",
+};
+const SKILLS = {
+  detalle: ["Datos concretos", "números, horas, lugares, instrucciones"],
+  global: ["Idea principal", "de qué trata o qué se pide"],
+  actitud: ["Opiniones y actitudes", "qué piensa y cómo lo dice quien habla"],
+  implicito: ["Lo que no se dice", "ironía, insinuaciones, expresiones idiomáticas"],
+};
+const MAX_PLAYS = 2;
+const STORE_KEY = "test-listening-mcer-v1";
+// Modelo de respuesta al ítem (3PL con azar fijo = 1/4); ver «Cómo se calcula».
+const IRT = { a: 2.4, c: 0.25, delta: -0.05 };
+
+const CLIPS = BANK.clips;
+const BY_LEVEL = {};
+LEVELS.forEach(function (l) { BY_LEVEL[l] = CLIPS.filter(function (c) { return c.level === l; }); });
+CLIPS.forEach(function (c) { c.questions.forEach(function (q, i) { q.id = c.id + "-" + (i + 1); q.b = LEVELS.indexOf(c.level) + 1; }); });
+
+/* ------------------------------------------------------------------ estado */
+function rand32() { return Math.floor(Math.random() * 4294967295) >>> 0; }
+function freshState() {
+  return { v: 1, phase: "intro", seed: rand32(), attemptId: null, levelIdx: 0, clipIdx: 0, answers: {}, plays: {},
+           startedAt: null, finishedAt: null, stopReason: null, savedId: null };
+}
+let state = freshState();
+let ui = { confirmReset: false, audioError: "", copied: "", saveStatus: "" };
+function persist() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* sin almacenamiento */ } }
+function restore() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (s && s.v === 1 && s.answers) return s;
+  } catch (e) { /* ignorar */ }
+  return null;
+}
+
+/* ------------------------------------------------------------------ utilidades */
+function el(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) {
+    const v = attrs[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k === "html") n.innerHTML = v;
+    else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  });
+  (kids || []).forEach(function (k) { if (k !== null && k !== undefined && k !== false) n.append(k.nodeType ? k : document.createTextNode(String(k))); });
+  return n;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function order(q) {
+  const idx = q.opts.map(function (_, i) { return i; });
+  if (q.ordered) return idx;
+  const r = mulberry32((state.seed ^ hash(q.id)) >>> 0);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+  return idx;
+}
+function fmtTime(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function pct(x) { return Math.round(x * 100) + " %"; }
+function fmtDate(iso) { try { return new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return iso; } }
+const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+const ICON_WAVE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="2.4" height="6" rx="1.2"/><rect x="7.2" y="5" width="2.4" height="14" rx="1.2"/><rect x="11.4" y="2" width="2.4" height="20" rx="1.2"/><rect x="15.6" y="6" width="2.4" height="12" rx="1.2"/><rect x="19.8" y="9.5" width="2.4" height="5" rx="1.2"/></svg>';
+
+/* ------------------------------------------------------------------ audio */
+const player = new Audio();
+player.preload = "auto";
+const prefetcher = new Audio();
+prefetcher.preload = "auto";
+let playingId = null;
+function audioUrl(id) { return "audio/" + id + ".mp3"; }
+function play(id, counted) {
+  if (playingId) return;
+  if (counted && (state.plays[id] || 0) >= MAX_PLAYS) return;
+  ui.audioError = "";
+  if (!player.src || player.src.indexOf(audioUrl(id)) === -1) player.src = audioUrl(id);
+  try { player.currentTime = 0; } catch (e) { /* aún sin metadatos */ }
+  playingId = id;
+  const p = player.play();
+  const ok = function () {
+    if (counted) { state.plays[id] = (state.plays[id] || 0) + 1; persist(); }
+    updatePlayer();
+  };
+  const fail = function () {
+    playingId = null;
+    ui.audioError = "No se pudo reproducir el audio. Comprueba la conexión o el volumen y vuelve a pulsar: no se ha gastado ninguna escucha.";
+    updatePlayer();
+  };
+  if (p && p.then) p.then(ok, fail); else ok();
+}
+player.addEventListener("timeupdate", updateProgress);
+player.addEventListener("ended", function () { playingId = null; updatePlayer(); });
+player.addEventListener("error", function () {
+  if (!playingId) return;
+  playingId = null;
+  ui.audioError = "No se pudo cargar el audio. Comprueba la conexión y vuelve a pulsar.";
+  updatePlayer();
+});
+function stopAudio() { try { player.pause(); } catch (e) { /* nada */ } playingId = null; }
+
+/* ------------------------------------------------------------------ puntuación */
+function sigma(x) { return 1 / (1 + Math.exp(-x)); }
+function pCorrect(theta, b) { return IRT.c + (1 - IRT.c) * sigma(IRT.a * (theta - b)); }
+function levelOf(t) { return t < 1 + IRT.delta ? 0 : Math.min(6, Math.floor(t - IRT.delta)); }
+function answeredItems() {
+  const out = [];
+  CLIPS.forEach(function (c) { c.questions.forEach(function (q) {
+    if (Object.prototype.hasOwnProperty.call(state.answers, q.id)) out.push({ q: q, clip: c, choice: state.answers[q.id], correct: state.answers[q.id] === q.ans });
+  }); });
+  return out;
+}
+function results() {
+  const items = answeredItems();
+  const grid = [], w = [];
+  let max = -Infinity;
+  for (let i = 0; i <= 800; i++) {
+    const t = -0.5 + i * 0.01;
+    let ll = (t < 0.3 || t > 7.2) ? -Infinity : 0;
+    if (ll === 0) items.forEach(function (it) { const p = pCorrect(t, it.q.b); ll += Math.log(it.correct ? p : 1 - p); });
+    grid.push(t); w.push(ll); if (ll > max) max = ll;
+  }
+  let Z = 0;
+  for (let i = 0; i < w.length; i++) { w[i] = Math.exp(w[i] - max); Z += w[i]; }
+  let mean = 0;
+  for (let i = 0; i < w.length; i++) { w[i] /= Z; mean += w[i] * grid[i]; }
+  let v = 0;
+  for (let i = 0; i < w.length; i++) v += w[i] * (grid[i] - mean) * (grid[i] - mean);
+  const probs = [0, 0, 0, 0, 0, 0, 0];
+  for (let i = 0; i < w.length; i++) probs[levelOf(grid[i])] += w[i];
+  let k = 0;
+  probs.forEach(function (p, i) { if (p > probs[k]) k = i; });
+  let j = k === 0 ? 1 : k === 6 ? 5 : (probs[k - 1] > probs[k + 1] ? k - 1 : k + 1);
+  const border = probs[k] < 0.65 && probs[j] >= 0.25;
+  const lo = k + IRT.delta;
+  const pos = k === 0 ? null : Math.max(0, Math.min(0.999, mean - lo));
+  let code = NAMES[k], sub = "", detail = "";
+  if (border && j === k + 1) {
+    code = NAMES[k] + (k > 0 ? "+" : "");
+    sub = "Frontera entre " + NAMES[k] + " y " + NAMES[j];
+    detail = "Tienes un " + NAMES[k] + " sólido y ya entiendes parte del " + NAMES[j] + ".";
+  } else if (border && j === k - 1) {
+    sub = NAMES[k] + " inicial · frontera con " + NAMES[j];
+    detail = "Acabas de entrar en " + NAMES[k] + ": lo alcanzas, pero todavía con margen estrecho.";
+  } else if (k === 0) {
+    sub = "Todavía por debajo de A1";
+    detail = "El bloque A1 te ha resultado difícil: empieza por la base.";
+  } else if (k === 6) {
+    sub = "Techo del test";
+    detail = "C2 es lo máximo que mide esta prueba.";
+  } else if (pos < 1 / 3) {
+    sub = NAMES[k] + " inicial"; detail = "Has alcanzado el " + NAMES[k] + " y estás en su tramo inicial.";
+  } else if (pos < 2 / 3) {
+    sub = NAMES[k] + " medio"; detail = "Tienes el " + NAMES[k] + " consolidado.";
+  } else {
+    code = NAMES[k] + "+"; sub = NAMES[k] + " alto"; detail = "Un " + NAMES[k] + " alto: ya rozas el " + NAMES[k + 1] + ".";
+  }
+  const perLevel = {};
+  LEVELS.forEach(function (l) { perLevel[l] = { c: 0, n: 0 }; });
+  items.forEach(function (it) { const pl = perLevel[it.clip.level]; pl.n++; if (it.correct) pl.c++; });
+  const skills = {};
+  Object.keys(SKILLS).forEach(function (s) { skills[s] = { c: 0, n: 0, exp: 0 }; });
+  items.forEach(function (it) { const s = skills[it.q.skill]; s.n++; if (it.correct) s.c++; s.exp += pCorrect(mean, it.q.b); });
+  return { theta: mean, sd: Math.sqrt(v), probs: probs, k: k, j: j, border: border, code: code, sub: sub, detail: detail,
+           perLevel: perLevel, skills: skills, items: items };
+}
+
+/* ------------------------------------------------------------------ flujo */
+function curLevel() { return LEVELS[state.levelIdx]; }
+function curClip() { return BY_LEVEL[curLevel()][state.clipIdx]; }
+function blockScore(l) {
+  let c = 0;
+  BY_LEVEL[l].forEach(function (clip) { clip.questions.forEach(function (q) { if (state.answers[q.id] === q.ans) c++; }); });
+  return c;
+}
+function start() {
+  stopAudio();
+  const seed = rand32();
+  state = freshState();
+  state.seed = seed;
+  state.phase = "test";
+  state.startedAt = new Date().toISOString();
+  state.attemptId = "t" + Date.now().toString(36) + seed.toString(36);
+  ui = { confirmReset: false, audioError: "", copied: "", saveStatus: "" };
+  persist(); render(true);
+}
+function nextClip() {
+  stopAudio();
+  const list = BY_LEVEL[curLevel()];
+  if (state.clipIdx < list.length - 1) { state.clipIdx++; persist(); render(true); return; }
+  // fin de bloque: regla de parada
+  const s = blockScore(curLevel());
+  const prev = state.levelIdx > 0 ? blockScore(LEVELS[state.levelIdx - 1]) : 6;
+  if (s <= 2) return finish("Has acertado " + s + " de 6 en " + curLevel() + ": el siguiente nivel ya no aportaría información.");
+  if (s <= 3 && prev <= 3) return finish("Dos bloques seguidos con la mitad o menos de aciertos: el test se detiene aquí.");
+  if (state.levelIdx === LEVELS.length - 1) return finish("Has completado todos los niveles.");
+  state.phase = "break"; persist(); render(true);
+}
+function continueLevel() { state.levelIdx++; state.clipIdx = 0; state.phase = "test"; persist(); render(true); }
+function finish(reason) {
+  stopAudio();
+  state.phase = "done"; state.stopReason = reason; state.finishedAt = new Date().toISOString();
+  persist(); render(true); saveAttempt();
+}
+
+/* ------------------------------------------------------------------ guardado en la cuenta (db) */
+let db = null, uid = null, owner = false, history = null, saving = false;
+function attemptDoc(r) {
+  const perLevel = {};
+  LEVELS.forEach(function (l) { if (r.perLevel[l].n) perLevel[l] = [r.perLevel[l].c, r.perLevel[l].n]; });
+  const probs = {};
+  r.probs.forEach(function (p, i) { if (p >= 0.005) probs[NAMES[i]] = Math.round(p * 1000) / 1000; });
+  return {
+    finishedAt: state.finishedAt, startedAt: state.startedAt, level: r.code, levelName: NAMES[r.k], sublevel: r.sub,
+    theta: Math.round(r.theta * 100) / 100, sd: Math.round(r.sd * 100) / 100, probs: probs, perLevel: perLevel,
+    stopReason: state.stopReason, bankVersion: BANK.version,
+    answers: r.items.map(function (it) { return { q: it.q.id, choice: it.choice, ok: it.correct, plays: state.plays[it.clip.id] || 0 }; }),
+  };
+}
+async function saveAttempt() {
+  if (!db || !uid || state.phase !== "done" || state.savedId || saving) return;
+  saving = true; ui.saveStatus = "saving"; updateSave();
+  try {
+    const r = results();
+    await db.collection("results/" + uid + "/attempts").doc(state.attemptId).set(attemptDoc(r));
+    await db.doc("results/" + uid).set({ updatedAt: state.finishedAt, lastLevel: r.code, lastAttempt: state.attemptId });
+    state.savedId = state.attemptId; persist(); ui.saveStatus = "saved";
+    loadHistory();
+  } catch (e) { ui.saveStatus = "failed"; }
+  saving = false; updateSave();
+}
+async function loadHistory() {
+  if (!db || !uid) return;
+  try {
+    const snap = await db.collection("results/" + uid + "/attempts").orderBy("finishedAt", "desc").limit(12).get();
+    history = snap.docs.map(function (d) { const x = d.data() || {}; return { id: d.id, at: x.finishedAt, level: x.level, sub: x.sublevel }; });
+    const h = document.getElementById("history");
+    if (h) h.replaceWith(historyBlock());
+  } catch (e) { /* sin historial */ }
+}
+(async function connect() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const both = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    const d = both[0], u = both[1];
+    if (u) { uid = await u.id(); owner = await u.isOwner(); }
+    if (d && uid) { db = d; loadHistory(); saveAttempt(); updateSave(); }
+  } catch (e) { /* la página funciona sin cuenta */ }
+})();
+
+/* ------------------------------------------------------------------ vistas */
+const app = document.getElementById("app");
+function topbar() {
+  return el("div", { class: "topbar" }, [
+    el("div", { class: "brand" }, [el("span", { html: ICON_WAVE.replace("<svg", '<svg width="22" height="22"') }), "Test de listening A1–C2"]),
+    el("span", { class: "eyebrow", text: "MCER · inglés" }),
+  ]);
+}
+function meter(levelIdx, phase) {
+  return el("div", { class: "meter", role: "img", "aria-label": "Progreso por niveles: bloque " + LEVELS[levelIdx] },
+    LEVELS.map(function (l, i) {
+      const cls = i < levelIdx || (i === levelIdx && phase === "break") ? "done" : i === levelIdx ? "now" : "";
+      return el("div", { class: "seg " + cls }, [el("i"), el("span", { text: l })]);
+    }));
+}
+function render(scrollTop) {
+  app.replaceChildren();
+  app.append(topbar());
+  if (state.phase === "intro") viewIntro();
+  else if (state.phase === "test") viewTest();
+  else if (state.phase === "break") viewBreak();
+  else viewDone();
+  if (scrollTop) try { window.scrollTo({ top: 0 }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function viewIntro() {
+  const saved = restore();
+  const inProgress = saved && (saved.phase === "test" || saved.phase === "break");
+  const lv = BANK.levels;
+  app.append(
+    el("section", { class: "stack-lg" }, [
+      el("div", { class: "stack" }, [
+        el("span", { class: "eyebrow", text: "Comprensión auditiva · prueba de nivel" }),
+        el("h1", { text: "¿Cuánto inglés entiendes de oído?" }),
+        el("p", { class: "lead", text: "Escucharás audios cada vez más exigentes: de frases lentas de nivel A1 a conversaciones rápidas con ironía de nivel C2. El test se detiene cuando el nivel te supera y calcula tu nivel con un modelo estadístico, indicando también cuánta seguridad tiene." }),
+      ]),
+      el("div", { class: "facts" }, [
+        el("div", { class: "fact" }, [el("b", { text: "6" }), el("span", { text: "niveles, de A1 a C2" })]),
+        el("div", { class: "fact" }, [el("b", { text: "36" }), el("span", { text: "preguntas como máximo" })]),
+        el("div", { class: "fact" }, [el("b", { text: "2" }), el("span", { text: "escuchas por audio" })]),
+        el("div", { class: "fact" }, [el("b", { text: "15–40′" }), el("span", { text: "según tu nivel" })]),
+      ]),
+      inProgress ? el("div", { class: "panel stack" }, [
+        el("h3", { text: "Tienes un test a medias" }),
+        el("p", { class: "muted", text: "Ibas por el bloque " + LEVELS[saved.levelIdx] + (saved.phase === "test" ? ", audio " + (saved.clipIdx + 1) + " de " + BY_LEVEL[LEVELS[saved.levelIdx]].length : "") + ". Tus respuestas siguen guardadas en este navegador." }),
+        el("div", { class: "row" }, [
+          el("button", { class: "btn", id: "resume", onclick: function () { state = saved; render(true); }, text: "Continuar donde lo dejé" }),
+          el("button", { class: "btn quiet", id: "restart", onclick: start, text: "Empezar de cero" }),
+        ]),
+      ]) : null,
+      el("div", { class: "stack" }, [
+        el("h2", { text: "Para que el resultado sea preciso" }),
+        el("ol", { class: "steps" }, [
+          el("li", { text: "Usa auriculares y busca un sitio tranquilo." }),
+          el("li", { text: "Lee la situación y las preguntas antes de pulsar «Escuchar»." }),
+          el("li", { text: "Cada audio se puede escuchar dos veces, como en los exámenes oficiales. Sin pausa ni subtítulos." }),
+          el("li", { text: "Si no tienes ni idea, marca «No lo sé». Adivinar mete ruido en el cálculo." }),
+          el("li", { text: "Las preguntas están en español a propósito: así se mide tu oído y no tu lectura en inglés." }),
+        ]),
+      ]),
+      el("div", { class: "panel stack" }, [
+        el("h3", { text: "Prueba de sonido" }),
+        el("div", { class: "soundcheck" }, [
+          el("button", { class: "btn ghost", id: "soundcheck", onclick: function () { play("sound-check", false); }, html: ICON_PLAY.replace("<svg", '<svg width="18" height="18" fill="currentColor"') + " Escuchar la prueba" }),
+          el("span", { class: "muted small", text: "Ajusta el volumen hasta oírla con comodidad. No cuenta para el resultado." }),
+        ]),
+        ui.audioError ? el("p", { class: "err", text: ui.audioError }) : null,
+      ]),
+      el("div", { class: "row" }, [
+        el("button", { class: "btn", id: "start", onclick: start, text: inProgress ? "Empezar un test nuevo" : "Empezar el test" }),
+        el("span", { class: "muted small", text: "Empieza en A1; los primeros bloques son rápidos." }),
+      ]),
+      historyBlock(),
+    ])
+  );
+}
+
+function historyBlock() {
+  if (!history || !history.length) return el("div", { id: "history", hidden: true });
+  return el("section", { class: "stack", id: "history" }, [
+    el("h3", { text: "Tus intentos anteriores" }),
+    el("div", { class: "hist" }, history.map(function (h) {
+      return el("div", null, [el("span", { class: "muted", text: fmtDate(h.at) }), el("span", { class: "mono", text: (h.level || "?") + (h.sub ? " · " + h.sub : "") })]);
+    })),
+  ]);
+}
+
+function viewTest() {
+  const clip = curClip();
+  const level = curLevel();
+  const list = BY_LEVEL[level];
+  const info = BANK.levels[level] || {};
+  const plays = state.plays[clip.id] || 0;
+  const allAnswered = clip.questions.every(function (q) { return Object.prototype.hasOwnProperty.call(state.answers, q.id); });
+  const firstQ = LEVELS.indexOf(level) * 6 + list.slice(0, state.clipIdx).reduce(function (n, c) { return n + c.questions.length; }, 0);
+  app.append(
+    el("section", { class: "stack" }, [
+      meter(state.levelIdx, "test"),
+      el("div", { class: "row", style: "justify-content:space-between" }, [
+        el("span", { class: "eyebrow", text: "Bloque " + level + " · audio " + (state.clipIdx + 1) + " de " + list.length }),
+        el("span", { class: "eyebrow", text: "≈ " + (info.wpm || "") + " palabras/min" }),
+      ]),
+    ]),
+    el("article", { class: "card" }, [
+      el("div", { class: "situation" }, [el("span", { class: "eyebrow", text: "Situación" }), el("p", { text: clip.context })]),
+      playerBlock(clip, plays),
+      el("div", { class: "stack-lg" }, clip.questions.map(function (q, qi) { return questionBlock(q, firstQ + qi + 1); })),
+      el("div", { class: "cardfoot" }, [
+        el("span", { class: "notice", id: "footnote", text: plays === 0 ? "Escucha el audio al menos una vez para continuar." : allAnswered ? "" : "Responde todas las preguntas de este audio." }),
+        el("button", { class: "btn", id: "next", disabled: !(plays > 0 && allAnswered), onclick: nextClip,
+          text: state.clipIdx < list.length - 1 ? "Siguiente audio" : "Terminar bloque " + level }),
+      ]),
+    ])
+  );
+  // precarga del siguiente audio
+  const nxt = list[state.clipIdx + 1] || (BY_LEVEL[LEVELS[state.levelIdx + 1]] || [])[0];
+  if (nxt) { try { prefetcher.src = audioUrl(nxt.id); } catch (e) { /* nada */ } }
+}
+
+function playerBlock(clip, plays) {
+  const left = MAX_PLAYS - plays;
+  const tokens = el("span", { class: "tokens", "aria-label": left + " escuchas restantes" }, [0, 1].map(function (i) { return el("i", { class: i < left ? "on" : "" }); }));
+  const isPlaying = playingId === clip.id;
+  return el("div", { class: "player", id: "player" }, [
+    el("button", { class: "play", id: "play", "aria-label": isPlaying ? "Reproduciendo" : "Escuchar el audio", disabled: isPlaying || left <= 0,
+      onclick: function () { play(clip.id, true); }, html: ICON_PLAY }),
+    el("div", { class: "ptrack" }, [
+      el("div", { class: "pmeta" }, [
+        el("span", { text: isPlaying ? "Reproduciendo…" : left === MAX_PLAYS ? "Escuchar (2 veces como máximo)" : left === 1 ? "Te queda 1 escucha" : "Sin escuchas restantes" }),
+        tokens,
+      ]),
+      el("div", { class: "pbar", "aria-hidden": "true" }, [el("div", { id: "pfill" })]),
+      el("div", { class: "pmeta mono" }, [el("span", { id: "ptime", text: "0:00" }), el("span", { text: fmtTime(clip.seconds) })]),
+      ui.audioError ? el("p", { class: "err", text: ui.audioError }) : null,
+    ]),
+  ]);
+}
+function updatePlayer() {
+  if (state.phase === "intro") { if (ui.audioError) render(); return; }
+  if (state.phase !== "test") return;
+  const old = document.getElementById("player");
+  if (!old) return;
+  const clip = curClip();
+  old.replaceWith(playerBlock(clip, state.plays[clip.id] || 0));
+  refreshFooter();
+  updateProgress();
+}
+function updateProgress() {
+  const fill = document.getElementById("pfill");
+  const time = document.getElementById("ptime");
+  if (!fill || !time || state.phase !== "test" || playingId !== curClip().id) return;
+  const d = player.duration || curClip().seconds || 1;
+  fill.style.width = Math.min(100, (player.currentTime / d) * 100) + "%";
+  time.textContent = fmtTime(player.currentTime);
+}
+function questionBlock(q, n) {
+  const chosen = Object.prototype.hasOwnProperty.call(state.answers, q.id) ? state.answers[q.id] : null;
+  const letters = "ABCD";
+  const fs = el("fieldset", { class: "q", role: "radiogroup", "aria-labelledby": "lg-" + q.id }, [
+    el("legend", { id: "lg-" + q.id }, [el("span", { class: "qn", text: "P" + n }), q.q]),
+  ]);
+  order(q).forEach(function (oi, pos) {
+    fs.append(el("button", { type: "button", class: "opt", role: "radio", id: "o-" + q.id + "-" + oi, "aria-checked": chosen === oi ? "true" : "false",
+      onclick: function () { choose(q, oi); } }, [el("span", { class: "lt", text: letters[pos] }), el("span", { text: q.opts[oi] })]));
+  });
+  fs.append(el("button", { type: "button", class: "opt idk", role: "radio", id: "o-" + q.id + "-idk", "aria-checked": chosen === -1 ? "true" : "false",
+    onclick: function () { choose(q, -1); } }, [el("span", { class: "lt", text: "?" }), el("span", { text: "No lo sé" })]));
+  return fs;
+}
+function choose(q, oi) {
+  state.answers[q.id] = oi; persist();
+  document.querySelectorAll('[id^="o-' + q.id + '-"]').forEach(function (b) {
+    const v = b.id.slice(("o-" + q.id + "-").length);
+    b.setAttribute("aria-checked", (v === "idk" ? -1 : Number(v)) === oi ? "true" : "false");
+  });
+  refreshFooter();
+}
+function refreshFooter() {
+  const clip = curClip();
+  const plays = state.plays[clip.id] || 0;
+  const all = clip.questions.every(function (q) { return Object.prototype.hasOwnProperty.call(state.answers, q.id); });
+  const btn = document.getElementById("next"), note = document.getElementById("footnote");
+  if (btn) btn.disabled = !(plays > 0 && all);
+  if (note) note.textContent = plays === 0 ? "Escucha el audio al menos una vez para continuar." : all ? "" : "Responde todas las preguntas de este audio.";
+}
+
+function viewBreak() {
+  const done = curLevel();
+  const next = LEVELS[state.levelIdx + 1];
+  const info = BANK.levels[next] || {};
+  app.append(
+    meter(state.levelIdx, "break"),
+    el("section", { class: "panel breakcard" }, [
+      el("span", { class: "eyebrow", text: "Bloque " + done + " terminado" }),
+      el("h2", { text: "Siguiente: " + next }),
+      el("p", { text: BLOCK_INFO[next] }),
+      el("p", { class: "mono small muted", text: "Audios de " + info.minSec + "–" + info.maxSec + " s · ≈ " + info.wpm + " palabras por minuto" }),
+      el("p", { class: "muted small", text: "Puedes descansar un momento: el progreso queda guardado en este navegador." }),
+      el("div", { class: "row" }, [el("button", { class: "btn", id: "continue", onclick: continueLevel, text: "Empezar " + next })]),
+    ])
+  );
+}
+
+/* ------------------------------------------------------------------ resultado */
+function rulerSvg(r) {
+  const W = 460, H = 92, x0 = 24, x1 = W - 24, t0 = 0.3, t1 = 7.2;
+  const X = function (t) { return x0 + (Math.max(t0, Math.min(t1, t)) - t0) / (t1 - t0) * (x1 - x0); };
+  const cuts = [];
+  for (let k = 1; k <= 6; k++) cuts.push(k + IRT.delta);
+  let s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Tu posición en la escala MCER: ' + esc(r.code) + '">';
+  // banda del nivel estimado
+  const bandLo = r.k === 0 ? t0 : r.k + IRT.delta, bandHi = r.k === 6 ? t1 : r.k + 1 + IRT.delta;
+  s += '<rect class="band" x="' + X(bandLo) + '" y="22" width="' + (X(bandHi) - X(bandLo)) + '" height="30" rx="6"/>';
+  s += '<line class="axis" x1="' + x0 + '" y1="37" x2="' + x1 + '" y2="37"/>';
+  cuts.forEach(function (c) { s += '<line class="tick" x1="' + X(c) + '" y1="26" x2="' + X(c) + '" y2="48"/>'; });
+  // etiquetas centradas en cada tramo
+  const edges = [t0].concat(cuts, [t1]);
+  NAMES.forEach(function (n, i) {
+    const mid = (X(edges[i]) + X(edges[i + 1])) / 2;
+    s += '<text class="lab' + (i === r.k ? " cur" : "") + '" x="' + mid + '" y="72" text-anchor="middle">' + n + "</text>";
+  });
+  // estimación con margen de ±1 desviación típica
+  s += '<rect class="err" x="' + X(r.theta - r.sd) + '" y="31" width="' + Math.max(4, X(r.theta + r.sd) - X(r.theta - r.sd)) + '" height="12" rx="6"/>';
+  s += '<circle class="dot" cx="' + X(r.theta) + '" cy="37" r="9"/>';
+  s += '<text class="lab cur" x="' + Math.max(40, Math.min(W - 40, X(r.theta))) + '" y="12" text-anchor="middle">tú</text>';
+  return s + "</svg>";
+}
+function highlight(text, keys) {
+  let html = esc(text);
+  keys.forEach(function (k) {
+    const ek = esc(k);
+    const i = html.indexOf(ek);
+    if (i >= 0) html = html.slice(0, i) + "<mark>" + ek + "</mark>" + html.slice(i + ek.length);
+  });
+  return html;
+}
+function summaryText(r) {
+  const lines = ["Test de listening A1–C2 — " + fmtDate(state.finishedAt),
+    "Nivel estimado: " + r.code + " (" + r.sub + ")",
+    "Probabilidades: " + r.probs.map(function (p, i) { return p >= 0.03 ? NAMES[i] + " " + pct(p) : null; }).filter(Boolean).join(" · "),
+    "Aciertos por bloque: " + LEVELS.filter(function (l) { return r.perLevel[l].n; }).map(function (l) { return l + " " + r.perLevel[l].c + "/" + r.perLevel[l].n; }).join(" · "),
+    "Escala continua: " + r.theta.toFixed(2) + " ± " + r.sd.toFixed(2)];
+  return lines.join("\n");
+}
+function viewDone() {
+  const r = results();
+  const top = r.probs.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return x.p >= 0.03; });
+  const conf = r.probs[r.k];
+  const twoPlays = Object.keys(state.plays).filter(function (k) { return k !== "sound-check" && state.plays[k] >= 2; }).length;
+  const heard = Object.keys(state.plays).filter(function (k) { return k !== "sound-check" && state.plays[k] >= 1; }).length;
+  const levelsDone = LEVELS.filter(function (l) { return r.perLevel[l].n; });
+
+  const hero = el("section", { class: "stack-lg" }, [
+    el("div", { class: "hero" }, [
+      el("div", { class: "levelcode", text: r.code }),
+      el("div", { class: "stack" }, [
+        el("span", { class: "eyebrow", text: "Tu nivel de listening" }),
+        el("h1", { style: "font-size:var(--step-3)", text: LABEL[r.k] }),
+        el("div", { class: "row" }, [el("span", { class: "chip top", text: r.sub }), el("span", { text: r.detail })]),
+      ]),
+    ]),
+    el("div", { class: "panel stack" }, [
+      el("div", { class: "ruler", html: rulerSvg(r) }),
+      el("div", { class: "chips" }, top.map(function (x) { return el("span", { class: "chip" + (x.i === r.k ? " top" : ""), text: NAMES[x.i] + " " + pct(x.p) }); })),
+      el("p", { class: "small muted", text: (r.border ? "Resultado en frontera: " : "Seguridad del resultado: ") + "con tus respuestas, la probabilidad de que tu nivel sea " + NAMES[r.k] + " es del " + pct(conf) + ". Margen de la estimación: ±" + r.sd.toFixed(1).replace(".", ",") + " niveles." }),
+    ]),
+    el("p", { class: "muted small", text: state.stopReason || "" }),
+  ]);
+
+  const levelTable = el("div", { class: "tablewrap" }, [el("table", null, [
+    el("thead", null, [el("tr", null, [el("th", { text: "Bloque" }), el("th", { text: "Aciertos" }), el("th", { text: "" })])]),
+    el("tbody", null, LEVELS.map(function (l) {
+      const pl = r.perLevel[l];
+      if (!pl.n) return el("tr", null, [el("td", { class: "mono", text: l }), el("td", { class: "muted", text: "—" }), el("td", { class: "muted small", text: "No evaluado: el test se detuvo antes" })]);
+      return el("tr", null, [el("td", { class: "mono", text: l }), el("td", { class: "mono", text: pl.c + " / " + pl.n }),
+        el("td", null, [el("div", { class: "bar" }, [el("div", { style: "width:" + (pl.c / pl.n * 100) + "%" })])])]);
+    })),
+  ])]);
+
+  const skillRows = Object.keys(SKILLS).map(function (s) {
+    const x = r.skills[s];
+    if (!x.n) return null;
+    let v;
+    if (x.n < 3) v = el("span", { class: "verdict mid", text: "Pocas preguntas" });
+    else if (x.c - x.exp >= 0.9) v = el("span", { class: "verdict up", text: "Punto fuerte" });
+    else if (x.c - x.exp <= -0.9) v = el("span", { class: "verdict down", text: "A reforzar" });
+    else v = el("span", { class: "verdict mid", text: "En tu línea" });
+    return el("tr", null, [
+      el("td", null, [el("div", { text: SKILLS[s][0] }), el("div", { class: "small muted", text: SKILLS[s][1] })]),
+      el("td", { style: "white-space:nowrap" }, [el("div", { class: "mono", text: x.c + " / " + x.n }),
+        el("div", { class: "mono small muted", text: "esperado " + x.exp.toFixed(1).replace(".", ",") })]),
+      el("td", null, [v]),
+    ]);
+  }).filter(Boolean);
+
+  const nextTips = NEXT[r.k];
+  const plan = el("section", { class: "stack" }, [
+    el("h2", { text: r.k === 6 ? "Qué significa y cómo mantenerlo" : "Qué significa y cómo llegar a " + NAMES[Math.min(6, r.k + 1)] }),
+    el("p", { text: CAN[r.k] }),
+    r.k < 6 ? el("p", { class: "muted", text: "En " + NAMES[r.k + 1] + ": " + CAN[r.k + 1].charAt(0).toLowerCase() + CAN[r.k + 1].slice(1) }) : null,
+    el("ul", { class: "tips" }, nextTips.map(function (t) { return el("li", { text: t }); })),
+  ]);
+
+  const review = el("section", { class: "stack" }, [
+    el("h2", { text: "Revisa cada audio" }),
+    el("p", { class: "muted small", text: "Ahora puedes escucharlos sin límite. En amarillo, la frase que da la respuesta." }),
+  ].concat(levelsDone.map(function (l) {
+    return el("div", { class: "stack" }, [el("h3", { class: "mono", text: l })].concat(BY_LEVEL[l].map(function (clip) {
+      const ok = clip.questions.filter(function (q) { return state.answers[q.id] === q.ans; }).length;
+      const total = clip.questions.length;
+      const det = el("details", { class: "rev" }, [
+        el("summary", null, [el("span", { class: "t", text: clip.context }), el("span", { class: "score " + (ok === total ? "all" : "some"), text: ok + "/" + total })]),
+      ]);
+      if (ok < total) det.open = true;
+      const keys = clip.questions.map(function (q) { return q.key; });
+      const body = el("div", { class: "revbody" }, [
+        el("audio", { controls: true, preload: "none", src: audioUrl(clip.id) }),
+        el("div", { class: "transcript" }, clip.turns.map(function (t) {
+          return el("p", { html: (t.spk ? "<b>" + esc(t.spk) + "</b>" : "") + highlight(t.text, keys) });
+        })),
+      ]);
+      clip.questions.forEach(function (q) {
+        const ch = state.answers[q.id];
+        const right = ch === q.ans;
+        body.append(el("div", { class: "stack", style: "gap:8px" }, [
+          el("p", { style: "font-weight:700", text: q.q }),
+          right ? el("div", { class: "ans ok" }, [el("span", { text: "✓" }), el("span", { text: q.opts[q.ans] })])
+                : el("div", { class: "stack", style: "gap:4px" }, [
+                    el("div", { class: "ans ko" }, [el("span", { text: "✗" }), el("span", { text: ch === -1 ? "No lo sé" : ch === undefined ? "Sin responder" : q.opts[ch] })]),
+                    el("div", { class: "ans ok" }, [el("span", { text: "✓" }), el("span", { text: q.opts[q.ans] })]),
+                  ]),
+          el("p", { class: "why", text: q.why }),
+        ]));
+      });
+      det.append(body);
+      return det;
+    })));
+  })));
+
+  const how = el("details", { class: "how panel" }, [
+    el("summary", { text: "Cómo se calcula tu nivel" }),
+    el("div", { class: "stack small" }, [
+      el("p", { text: "Cada pregunta está escrita para un nivel concreto del Marco Común Europeo (MCER) y el ritmo del audio sube con el nivel: unas " + BANK.levels.A1.wpm + " palabras por minuto en A1 y unas " + BANK.levels.C2.wpm + " en C2." }),
+      el("p", { text: "Tus respuestas se analizan con un modelo de Teoría de Respuesta al Ítem: tiene en cuenta el nivel de cada pregunta y que, con cuatro opciones, se acierta una de cada cuatro por azar. Con todo el patrón de aciertos y fallos calcula qué nivel lo explica mejor y con qué probabilidad. Por eso un acierto suelto en C1 pesa poco y fallar casi todo un bloque pesa mucho." }),
+      el("p", { text: "El test se detiene cuando aciertas 2 de 6 o menos en un bloque, o la mitad o menos en dos bloques seguidos: a partir de ahí, seguir solo añadiría azar." }),
+      el("p", { text: "Es una estimación orientativa, no un certificado. Las voces son sintéticas y no hay ruido de fondo ni personas que se interrumpan: en situaciones reales, sobre todo en niveles altos, puede costarte algo más." }),
+    ]),
+  ]);
+
+  const actions = el("section", { class: "stack" }, [
+    el("div", { class: "row" }, [
+      el("button", { class: "btn ghost", id: "copy", onclick: function () { copySummary(r); }, text: "Copiar resumen" }),
+      el("button", { class: "btn quiet", id: "again", onclick: function () { ui.confirmReset = true; render(); }, text: "Repetir el test" }),
+    ]),
+    ui.copied ? el("p", { class: "small muted", id: "copied", text: ui.copied }) : null,
+    el("pre", { id: "summary-text", hidden: true, class: "small mono", style: "white-space:pre-wrap", text: summaryText(r) }),
+    ui.confirmReset ? el("div", { class: "confirm" }, [
+      el("span", { text: "Se borrarán las respuestas de este intento en este navegador. Si repites pronto, recordarás los audios y el resultado saldrá inflado." }),
+      el("button", { class: "btn danger", id: "confirm-reset", onclick: function () { try { localStorage.removeItem(STORE_KEY); } catch (e) { /* nada */ } state = freshState(); ui.confirmReset = false; render(true); }, text: "Sí, empezar de nuevo" }),
+      el("button", { class: "btn quiet", id: "cancel-reset", onclick: function () { ui.confirmReset = false; render(); }, text: "Cancelar" }),
+    ]) : null,
+    el("p", { class: "small muted", id: "save-status" }),
+    historyBlock(),
+  ]);
+
+  app.append(
+    hero,
+    el("section", { class: "stack" }, [el("h2", { text: "Aciertos por bloque" }), levelTable]),
+    skillRows.length ? el("section", { class: "stack" }, [
+      el("h2", { text: "Tu perfil de comprensión" }),
+      el("p", { class: "muted small", text: "Comparado con lo esperable para tu nivel: el modelo calcula cuántos aciertos tendría alguien con tu misma puntuación global en esas mismas preguntas. Son indicios, porque hay pocas preguntas de cada tipo." }),
+      el("div", { class: "tablewrap" }, [el("table", null, [el("tbody", null, skillRows)])]),
+      heard ? el("p", { class: "small muted", text: "Usaste la segunda escucha en " + twoPlays + " de " + heard + " audios." + (twoPlays / heard > 0.6 ? " Si la necesitas casi siempre, tu comprensión aún es frágil a velocidad real: practica escuchar una sola vez." : "") }) : null,
+    ]) : null,
+    plan,
+    review,
+    how,
+    actions
+  );
+  updateSave();
+}
+function copySummary(r) {
+  const text = summaryText(r);
+  const done = function () { ui.copied = "Resumen copiado."; const c = document.getElementById("copy"); if (c) c.textContent = "Copiado"; };
+  const fallback = function () {
+    const pre = document.getElementById("summary-text");
+    if (!pre) return;
+    pre.hidden = false;
+    try { const range = document.createRange(); range.selectNodeContents(pre); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range); } catch (e) { /* nada */ }
+    const c = document.getElementById("copy"); if (c) c.textContent = "Selecciona y copia el texto";
+  };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}
+function updateSave() {
+  const n = document.getElementById("save-status");
+  if (!n) return;
+  if (!db || !uid) { n.textContent = "Este resultado queda guardado en este navegador."; return; }
+  const who = owner ? "" : " La persona propietaria de este test también puede verlo.";
+  n.textContent = ui.saveStatus === "saved" || state.savedId ? "Resultado guardado en tu cuenta." + who
+    : ui.saveStatus === "saving" ? "Guardando el resultado…"
+    : ui.saveStatus === "failed" ? "No se pudo guardar en tu cuenta; queda guardado en este navegador."
+    : "";
+}
+
+/* ------------------------------------------------------------------ arranque */
+function boot(data) {
+  const s = (data && data.state) || restore();
+  if (s && s.v === 1) state = s;
+  if (state.phase === "test" && !curClip()) state.phase = "intro";
+  render();
+}
+try { if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(function () { return { state: state }; }); } catch (e) { /* nada */ }
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot);
+else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
+})();
+</script>
+</body></html>
