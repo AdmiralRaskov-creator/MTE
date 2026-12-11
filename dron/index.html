@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dron de palitos</title>
+<meta name="claude:search" content="Visor 3D interactivo de un microcuadricóptero casero hecho con palitos de helado, motores sin núcleo, una placa ESP32-S2 y un sensor MPU-6050. Se gira y acerca el modelo, se separan las piezas, se toca cada componente para ver su ficha técnica y se prueban los mandos viendo cómo cambia cada motor. Incluye calculadora de peso y autonomía, esquemas de conexión, pasos de armado, carga del firmware ESP-Drone y reglas de seguridad; parecido a un visor CAD o a un manual de montaje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13110f);--ink:light-dark(#1a1612,#f3eee7);--mute:light-dark(#5f5850,#b2a99f);--line:light-dark(#e6dfd6,#342e28);--soft:light-dark(#f6f1ea,#1e1a17);--stage:light-dark(#efe8de,#1b1714);--acc:#ff5a1f;--acct:light-dark(#c2410c,#ff8f63);--cw:light-dark(#1f63d6,#6fa9ff);--ccw:light-dark(#b5177a,#ff6fc5);--rear:light-dark(#2b2724,#ddd5cb);--code:#17130f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acct);text-underline-offset:2px}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(36px,5.2vw,52px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.2vw,36px);max-width:28ch;margin-bottom:10px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:.55em 0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}
+code{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.small,.note{font-size:14.5px;color:var(--mute)}
+.lede2{font-size:17.5px;max-width:68ch}
+.cw{color:var(--cw);font-weight:600}.ccw{color:var(--ccw);font-weight:600}
+/* cabecera */
+.top{padding-bottom:20px}
+.hd{display:grid;gap:18px 48px;grid-template-columns:minmax(0,1fr);align-items:end}
+@media(min-width:900px){.hd{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.lede{font-size:18px;max-width:58ch;margin:.7em 0 0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.figs div{border-top:3px solid var(--ink);padding-top:6px}
+.figs dt{font-size:13.5px;color:var(--mute)}
+.figs dd{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav.scroll{display:flex;gap:4px;padding:6px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav.scroll a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500}
+nav.scroll a:hover{background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:30}}
+/* visor */
+.viewer{padding-top:22px}
+.vw{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1000px){.vw{grid-template-columns:minmax(0,1fr) minmax(320px,390px);align-items:start}.vmain{grid-area:1/1}.parts{grid-area:2/1}.sheet,.pilot{grid-area:1/2/3/3;height:clamp(360px,64vh,680px);overflow-y:auto}.piloting .sheet{display:none}}
+.stage{position:relative;height:clamp(360px,64vh,680px);background:var(--stage);border-radius:18px;overflow:hidden}
+#c{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#c:active{cursor:grabbing}
+.msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute);pointer-events:none}
+.views{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.views button{pointer-events:auto}
+.pill,.views button,.chips button,.bars button{min-height:44px;padding:6px 15px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:500}
+.views button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#lines{position:absolute;inset:0;width:100%;height:100%}
+#lines line{stroke:var(--ink);stroke-width:1.2;opacity:.55}
+#lines circle{fill:var(--acc)}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;min-height:30px;padding:3px 10px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--bg) 90%,transparent);font-size:13.5px;font-weight:500;white-space:nowrap;color:var(--ink)}
+.tag[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a1612}
+.tag.dim{opacity:.5}
+#selchip{position:absolute;left:10px;bottom:10px;min-height:44px;padding:6px 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500}
+@media(min-width:1000px){#selchip{display:none}}
+.hint{margin:10px 2px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.sw{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 15px 6px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;user-select:none;background:var(--bg)}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{flex:none;width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--bg);transition:transform .15s}
+.sw input:checked+i{background:var(--acc)}
+.sw input:checked+i::after{transform:translateX(14px)}
+.sw input:focus-visible+i{outline:3px solid var(--acc);outline-offset:2px}
+.exw{display:flex;align-items:center;gap:12px;flex:1 1 260px;min-height:44px;padding:0 6px;font-weight:500}.exw span{white-space:nowrap;flex:none}
+input[type=range]{accent-color:var(--acc);width:100%;min-height:32px;margin:0}
+input[type=range]:disabled{opacity:.4}
+.pilot{padding:18px 20px;border-radius:18px;background:var(--soft);display:grid;gap:12px 28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px) and (max-width:999px){.pilot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pilot[hidden]{display:none}
+.sl{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;min-height:44px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.mb{display:grid;grid-template-columns:2.4em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:6px 0;font-weight:600}
+.mb .tr{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.mb .tr i{display:block;height:100%;width:0}
+.mb.cw .tr i{background:var(--cw)}.mb.ccw .tr i{background:var(--ccw)}
+.mb b{text-align:right;font-variant-numeric:tabular-nums}
+.parts{display:grid;gap:14px 26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.parts h3{font-size:14.5px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.sheet{background:var(--soft);border-radius:18px;padding:20px 22px}
+.sheet article[hidden]{display:none}
+.sheet .grp{font-size:14px;color:var(--mute);margin:0 0 4px}
+.sheet h2{font-size:27px;max-width:none}
+.sheet dl{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr);gap:7px 14px;margin:14px 0;font-size:15.5px}
+.sheet dt{color:var(--mute)}
+.sheet dd{margin:0}
+.warn{background:color-mix(in srgb,var(--acc) 13%,transparent);padding:10px 13px;border-radius:10px}
+.kid{background:var(--bg);padding:10px 13px;border-radius:10px}
+.src{font-size:14px;color:var(--mute)}
+.sw2{display:inline-block;width:.9em;height:.9em;border-radius:2px;vertical-align:-1px;margin-right:2px;border:1px solid var(--line)}
+/* secciones */
+.sec{border-top:1px solid var(--line)}
+.two{display:grid;gap:28px 48px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bars{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px}
+.bars li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15.5px}
+.bars button{min-height:36px;padding:2px 12px;text-align:left;border-color:transparent;background:none;justify-self:start}
+.bars button:hover{border-color:var(--line)}
+.bars .b{height:14px;border-radius:4px;background:var(--line);overflow:hidden}
+.bars .b i{display:block;height:100%;width:var(--w);background:var(--ink)}
+.bars li.hi .b i{background:var(--acc)}
+.bars li>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bars li{grid-template-columns:minmax(0,1fr) 3.4em}.bars .b{grid-column:1/-1;order:3;margin:0 0 6px 12px}}
+.calc{background:var(--soft);border-radius:18px;padding:20px 22px}
+.in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:10px}
+.f{display:grid;gap:4px;font-size:14.5px;color:var(--mute)}
+.f input{font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin:18px 0 6px}
+.out dt{font-size:13.5px;color:var(--mute)}
+.out dd{margin:0;font-size:27px;font-weight:700;font-variant-numeric:tabular-nums}.out dd.sub{font-size:14px;font-weight:400;color:var(--mute)}
+.verdict{font-weight:600;font-size:17px}
+.verdict.mid,.verdict.bad{color:var(--acct)}
+.dia{margin:18px 0 0;background:var(--soft);border-radius:18px;padding:14px}
+.dia svg{display:block;width:100%;height:auto;margin-inline:auto}
+.dia figcaption{font-size:14px;color:var(--mute);margin:8px 4px 0}
+.d1{min-width:680px;max-width:880px}.d2{min-width:560px;max-width:640px}
+svg text{font:500 15px Rubik,system-ui,sans-serif;fill:var(--ink)}
+svg .mu{fill:var(--mute)}
+svg .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+svg .rz{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+svg .pw{stroke:var(--acc);stroke-width:3;fill:none}
+svg .gl{stroke:var(--ink);stroke-width:2.2;fill:none}
+svg .sg{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+svg .ln{stroke:var(--ink);stroke-width:1.8;fill:none}
+svg .th{stroke:var(--ink);stroke-width:3.5;fill:none}
+svg .fi{fill:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin-top:22px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td:nth-child(2){font-weight:600;white-space:nowrap}
+.buy{display:grid;gap:22px 48px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:900px){.buy{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.buy ul{margin:6px 0 0;padding-left:1.1em}
+.buy li{margin:3px 0}
+ol.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--soft);border-radius:16px;padding:16px 18px}
+ol.steps li::before{content:counter(s);display:block;font-weight:800;font-size:28px;line-height:1;color:var(--acct);margin-bottom:6px}
+ol.steps h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who{font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--ink)}
+.who.e{background:var(--acc);border-color:var(--acc);color:#1a1612}
+.who.j{background:var(--bg)}
+.prog{display:grid;gap:16px;padding-left:1.3em;margin:20px 0 0;max-width:880px}
+.prog li::marker{font-weight:700;color:var(--acct)}
+.code{margin:8px 0;border-radius:12px;overflow:hidden;background:var(--code)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 14px;color:#cfc6bb;font-size:13.5px}
+.copy{min-height:36px;padding:4px 14px;border:1px solid #4a4038;border-radius:999px;background:#2a231d;color:#f3eee7}
+.code pre{margin:0;padding:6px 16px 14px;color:#f3eee7;font-size:14.5px;line-height:1.6}
+.why{margin-top:26px;max-width:880px;background:var(--soft);border-radius:18px;padding:18px 22px}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:18px}
+.rules div{background:var(--soft);border-radius:16px;padding:16px 18px}
+.refs{display:grid;gap:22px 48px;grid-template-columns:minmax(0,1fr);margin-top:14px}
+@media(min-width:900px){.refs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.refs ol,.refs ul{padding-left:1.2em;margin:6px 0 0;font-size:15px}
+.refs li{margin:6px 0}
+footer{border-top:1px solid var(--line)}
+footer p{font-size:14.5px;color:var(--mute);max-width:90ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>{const stackMO=new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}});stackMO.observe(document,{childList:true,subtree:true})}</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap hd">
+    <div>
+      <h1>Dron de palitos</h1>
+      <p class="lede">Un cuadricóptero casero hecho con palitos de helado, cuatro motores sin núcleo y una placa ESP32-S2 que lo mantiene nivelado. Gíralo, sepáralo en piezas y toca cualquier componente para ver su ficha.</p>
+    </div>
+    <dl class="figs">
+      <div><dt>Peso</dt><dd id="f-w">63 g</dd></div>
+      <div><dt>Empuje máximo</dt><dd id="f-t">160 g</dd></div>
+      <div><dt>Empuje / peso</dt><dd id="f-r">2,5</dd></div>
+      <div><dt>Vuelo</dt><dd id="f-a">6–8 min</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#visor">Modelo 3D</a><a href="#peso">Peso y autonomía</a><a href="#conexiones">Conexiones</a><a href="#armado">Armado</a><a href="#programar">Programar</a><a href="#seguridad">Seguridad</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section class="band viewer" id="visor">
+  <div class="wrap">
+    <div class="vw" id="vw">
+      <div class="vmain">
+        <div class="stage" id="stage">
+          <canvas id="c" aria-label="Modelo 3D del dron. Arrastra para girarlo."></canvas>
+          <div id="tags"><svg id="lines" aria-hidden="true"></svg></div>
+          <div class="msg" id="msg">Cargando el modelo 3D…</div>
+          <div class="views" role="group" aria-label="Vistas">
+            <button type="button" data-view="iso" aria-pressed="true">3/4</button><button type="button" data-view="top" aria-pressed="false">Arriba</button><button type="button" data-view="front" aria-pressed="false">Frente</button><button type="button" data-view="side" aria-pressed="false">Lado</button>
+          </div>
+          <button type="button" id="selchip" hidden>Ficha de <span></span> ↓</button>
+        </div>
+        <p class="hint small">Arrastra para girar, pellizca o usa la rueda para acercarte y toca una pieza para ver su ficha. Con dos dedos, o con el botón derecho, se desplaza la vista.</p>
+        <div class="opts" role="group" aria-label="Opciones del modelo">
+          <label class="sw"><input type="checkbox" id="t-spin" checked><i></i><span>Hélices girando</span></label>
+          <label class="sw"><input type="checkbox" id="t-dir" checked><i></i><span>Sentido de giro</span></label>
+          <label class="sw"><input type="checkbox" id="t-guard" checked><i></i><span>Protectores</span></label>
+          <label class="sw"><input type="checkbox" id="t-tags" checked><i></i><span>Etiquetas</span></label>
+          <label class="sw"><input type="checkbox" id="t-pilot"><i></i><span>Probar mandos</span></label>
+          <label class="exw" for="ex"><span>Separar piezas</span><input type="range" id="ex" min="0" max="100" value="0"></label>
+        </div>
+      </div>
+      <div class="pilot" id="pilot" hidden>
+          <div>
+            <h3>Probar mandos</h3>
+            <p class="small">Mueve las palancas y mira cómo el controlador reparte cada orden entre los cuatro motores. Es la misma mezcla que usa el firmware.</p>
+            <label class="sl" for="p-t"><span>Acelerador</span><input type="range" id="p-t" min="0" max="100" value="0"><output id="p-t-v">0 %</output></label>
+            <label class="sl" for="p-p"><span>Cabeceo</span><input type="range" id="p-p" min="-100" max="100" value="0"><output id="p-p-v">0</output></label>
+            <label class="sl" for="p-r"><span>Alabeo</span><input type="range" id="p-r" min="-100" max="100" value="0"><output id="p-r-v">0</output></label>
+            <label class="sl" for="p-y"><span>Guiñada</span><input type="range" id="p-y" min="-100" max="100" value="0"><output id="p-y-v">0</output></label>
+            <p class="row"><button type="button" class="pill" id="p-hover">Flotar</button><button type="button" class="pill" id="p-center">Centrar palancas</button></p>
+          </div>
+          <div>
+            <div class="mb ccw" id="mb-m1"><span>M1</span><span class="tr"><i></i></span><b>0 %</b></div>
+            <div class="mb cw" id="mb-m2"><span>M2</span><span class="tr"><i></i></span><b>0 %</b></div>
+            <div class="mb ccw" id="mb-m3"><span>M3</span><span class="tr"><i></i></span><b>0 %</b></div>
+            <div class="mb cw" id="mb-m4"><span>M4</span><span class="tr"><i></i></span><b>0 %</b></div>
+            <p id="p-st" aria-live="polite">Sube el acelerador para despegar.</p>
+            <p class="small">El cabeceo inclina la nariz (positivo, hacia adelante), el alabeo inclina de lado (positivo, hacia la derecha) y la guiñada lo hace girar sobre sí mismo (positivo, en sentido horario). Cada palanca suma o resta hasta un 25 % a cada motor según su posición y su sentido de giro. Las barras usan los colores de las flechas de giro del modelo: fucsia para los antihorarios y azul para los horarios.</p>
+          </div>
+        </div>
+        <div class="parts">
+          <div><h3>Vista general</h3><p class="chips"><button type="button" data-sel="drone" aria-pressed="true">Dron completo</button></p></div>
+          <div><h3>Estructura</h3><p class="chips"><button type="button" data-sel="marco">Marco</button><button type="button" data-sel="pads">Pastillas</button><button type="button" data-sel="feet">Patas</button><button type="button" data-sel="guards">Protectores</button><button type="button" data-sel="straps">Gomas</button></p></div>
+          <div><h3>Propulsión</h3><p class="chips"><button type="button" data-sel="m1">M1</button><button type="button" data-sel="m2">M2</button><button type="button" data-sel="m3">M3</button><button type="button" data-sel="m4">M4</button><button type="button" data-sel="props">Hélices</button></p></div>
+          <div><h3>Electrónica</h3><p class="chips"><button type="button" data-sel="s2">ESP32-S2</button><button type="button" data-sel="mpu">MPU-6050</button><button type="button" data-sel="perf">Placa</button><button type="button" data-sel="mosfet">MOSFET</button><button type="button" data-sel="diodes">Diodos</button><button type="button" data-sel="res">Resistencias</button><button type="button" data-sel="cap">Condensador</button><button type="button" data-sel="leds">LEDs</button><button type="button" data-sel="wires">Cables</button></p></div>
+          <div><h3>Energía</h3><p class="chips"><button type="button" data-sel="battery">Batería</button></p></div>
+        </div>
+
+      <aside class="sheet" id="sheet" aria-live="polite" aria-label="Ficha de la pieza">
+        <article data-part="drone">
+          <p class="grp">Vista general</p>
+          <h2>Dron completo</h2>
+          <p>Un cuadricóptero en X: cuatro motores en las puntas de una cruz de madera, dos girando en un sentido y dos en el contrario para que sus giros se compensen y el cuerpo no rote sobre sí mismo. El ESP32-S2 lee el sensor de movimiento y reajusta la potencia de cada motor 500 veces por segundo.</p>
+          <dl>
+            <dt>Entre motores opuestos</dt><dd>124 mm</dd>
+            <dt>Entre motores vecinos</dt><dd>88 mm</dd>
+            <dt>Ancho con protectores</dt><dd>162 mm</dd>
+            <dt>Alto</dt><dd>35 mm</dd>
+            <dt>Cerebro</dt><dd>ESP32-S2 en una placa LOLIN S2 Mini</dd>
+            <dt>Sensor</dt><dd>MPU-6050: giroscopio y acelerómetro</dd>
+            <dt>Control</dt><dd>App ESP-Drone en el celular, por Wi-Fi</dd>
+            <dt>Firmware</dt><dd>ESP-Drone de Espressif, licencia GPL-3.0</dd>
+          </dl>
+          <p class="kid"><b>Con tu hermana.</b> Empiecen dibujando juntos una flecha de «frente» en la placa: todas las piezas se orientan desde ahí.</p>
+          <p class="src">Ritmo de control en <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/interface/stabilizer_types.h#L270-L271">stabilizer_types.h, líneas 270–271</a>; licencia en <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/LICENSE">LICENSE</a>. Medidas del modelo: diseño propio.</p>
+        </article>
+
+        <article data-part="marco" hidden>
+          <p class="grp">Estructura</p>
+          <h2>Marco de palitos</h2>
+          <p>Dos vigas cruzadas en ángulo recto. Cada viga son dos palitos de helado pegados de plano con cola blanca. Pegados se comportan como una sola pieza de 4 mm, y la rigidez a la flexión crece con el cubo del espesor: la viga doble es unas ocho veces más rígida que un palito suelto.</p>
+          <dl>
+            <dt>Palitos</dt><dd>4, de 114 × 10 × 2 mm (tamaño habitual)</dd>
+            <dt>Cada viga</dt><dd>114 × 10 × 4 mm</dd>
+            <dt>Orden</dt><dd>Abajo la viga M2–M4; encima la viga M1–M3</dd>
+            <dt>Pegamento</dt><dd>Cola blanca, una hora de secado con pinzas</dd>
+            <dt>Peso</dt><dd>≈6 g con la cola</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Como una viga va encima de la otra, las puntas de la viga de abajo llevan una calza de 4 mm bajo la pastilla del motor. Así los cuatro motores quedan a la misma altura.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella reparte la cola con un palillo y aprieta con pinzas de ropa. Durante la hora de secado pueden decorar los palitos con marcador.</p>
+          <p class="src">Medidas y cálculo de rigidez con I = b·h³/12: estimación propia.</p>
+        </article>
+
+        <article data-part="pads" hidden>
+          <p class="grp">Estructura</p>
+          <h2>Pastillas portamotor</h2>
+          <p>Cuatro placas de madera con un agujero del diámetro del motor. Van pegadas sobre las puntas de las vigas y sostienen cada motor 5 mm más allá del final del palito, de modo que el motor baja libre junto a la punta.</p>
+          <dl>
+            <dt>Material</dt><dd>Dos capas de bajalenguas (18 mm de ancho) o contrachapado de 3 mm</dd>
+            <dt>Tamaño</dt><dd>26 × 18 × 3,2 mm</dd>
+            <dt>Agujero</dt><dd>8,5 mm, a 62 mm del centro del dron</dd>
+            <dt>Solapa sobre la viga</dt><dd>13 mm</dd>
+            <dt>Calzas</dt><dd>13 × 10 × 4 mm bajo las pastillas de M2 y M4</dd>
+            <dt>Peso</dt><dd>≈3 g las cuatro, con calzas</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Abre el agujero con una broca de 8 mm y agrándalo con lija enrollada hasta que el motor entre apretado; si queda flojo, una vuelta de cinta de papel. Fija el motor con una gota de silicona caliente, porque el pegamento instantáneo puede colarse dentro y trabarlo.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella prueba el ajuste: el motor tiene que entrar con un empujón firme y no girar dentro del agujero.</p>
+          <p class="src">Diámetro del motor: <a href="https://thepihut.com/products/4pcs-coreless-micro-motor-8-5-20mm">The Pi Hut, motor de 8,5 × 20 mm</a>. Medidas de la pastilla: diseño propio.</p>
+        </article>
+
+        <article data-part="m1" hidden>
+          <p class="grp">Propulsión</p>
+          <h2>Motor M1</h2>
+          <p>Motor de corriente continua sin núcleo (<i>coreless</i>): el imán queda quieto en el centro y lo que gira es una campana de alambre de cobre sin hierro. Como pesa tan poco, acelera y frena en milésimas de segundo, justo lo que necesita un dron para corregirse.</p>
+          <dl>
+            <dt>Posición</dt><dd>Adelante a la derecha</dd>
+            <dt>Gira</dt><dd><span class="ccw">antihorario</span>, visto desde arriba</dd>
+            <dt>Hélice</dt><dd>Tipo B</dd>
+            <dt>Lo controla</dt><dd>GPIO 5 → MOSFET Q1</dd>
+            <dt>Tamaño</dt><dd>Ø 8,5 × 20 mm, eje de 1 mm</dd>
+            <dt>Tensión</dt><dd>3,7 V, una celda LiPo</dd>
+            <dt>Velocidad</dt><dd>46 000 rpm a 3,7 V, según el vendedor</dd>
+            <dt>Corriente</dt><dd>0,7 A según el vendedor; ≈2,8 A a fondo con hélice de 65 mm (estimación propia)</dd>
+            <dt>Empuje a fondo</dt><dd>≈40 g con hélice de 65 mm</dd>
+            <dt>Peso</dt><dd>≈5 g</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> El sentido de giro lo decide la polaridad: si gira al revés, intercambia sus dos cables. Al encender, el firmware hace girar cada motor 50 ms al 20 % en orden M1, M2, M3, M4; si el primero en moverse no es este, hay cables cruzados.</p>
+          <p class="kid"><b>Con tu hermana.</b> Sin hélices, ella pega una banderita de cinta en el eje y comprueba que gire como la flecha del modelo.</p>
+          <p class="src">GPIO 5: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild#L307-L314">Kconfig.projbuild, líneas 307–314</a>. Sentido: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/_static/motors_direction.png">motors_direction.png</a>. Prueba de arranque: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/motors/motors.c#L157-L178">motors.c, 157–178</a> y <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/motors/include/motors.h#L74-L76">motors.h, 74–76</a>. Motor: <a href="https://thepihut.com/products/4pcs-coreless-micro-motor-8-5-20mm">The Pi Hut</a>. Empuje: <a href="https://robu.in/?p=46494">reseña de un comprador en robu.in</a>, fuente débil.</p>
+        </article>
+
+        <article data-part="m2" hidden>
+          <p class="grp">Propulsión</p>
+          <h2>Motor M2</h2>
+          <p>El mismo motor que M1, detrás de él en el lado derecho. Gira al revés que M1, de modo que sus reacciones se compensan.</p>
+          <dl>
+            <dt>Posición</dt><dd>Atrás a la derecha</dd>
+            <dt>Gira</dt><dd><span class="cw">horario</span>, visto desde arriba</dd>
+            <dt>Hélice</dt><dd>Tipo A</dd>
+            <dt>Lo controla</dt><dd>GPIO 6 → MOSFET Q2</dd>
+            <dt>Cables</dt><dd>Habitualmente rojo y azul en los horarios; compruébalo, no todos los vendedores siguen ese código</dd>
+            <dt>Calza</dt><dd>Sí, va en la viga de abajo</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Para girar en sentido horario, el firmware acelera los dos motores antihorarios (M1 y M3) y frena los horarios (M2 y M4). La reacción de las hélices sobre el aire hace girar el cuerpo.</p>
+          <p class="kid"><b>Con tu hermana.</b> Que ella compare las cuatro banderitas: los motores de una misma diagonal giran igual.</p>
+          <p class="src">GPIO 6: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild#L318-L325">Kconfig.projbuild, 318–325</a>. Mezcla de guiñada: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/src/power_distribution_stock.c#L88-L94">power_distribution_stock.c, 88–94</a>, con el signo invertido en <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/src/controller_pid.c#L116">controller_pid.c, 116</a>. Código de colores: convención habitual, no norma.</p>
+        </article>
+
+        <article data-part="m3" hidden>
+          <p class="grp">Propulsión</p>
+          <h2>Motor M3</h2>
+          <p>Diagonal opuesta a M1 y con su mismo sentido de giro. M1 y M3 forman un par; M2 y M4, el otro.</p>
+          <dl>
+            <dt>Posición</dt><dd>Atrás a la izquierda</dd>
+            <dt>Gira</dt><dd><span class="ccw">antihorario</span>, visto desde arriba</dd>
+            <dt>Hélice</dt><dd>Tipo B</dd>
+            <dt>Lo controla</dt><dd>GPIO 3 → MOSFET Q3</dd>
+            <dt>Cables</dt><dd>Habitualmente blanco y negro en los antihorarios</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Para inclinarse hacia adelante, el firmware acelera los traseros (M2 y M3) y frena los delanteros (M1 y M4); para irse a la derecha, acelera los de la izquierda (M3 y M4) y frena los de la derecha.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella puede comprobarlo en «Probar mandos»: mueve el cabeceo y mira qué barras suben.</p>
+          <p class="src">GPIO 3: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild#L329-L336">Kconfig.projbuild, 329–336</a>. Mezcla: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/src/power_distribution_stock.c#L88-L94">power_distribution_stock.c, 88–94</a>.</p>
+        </article>
+
+        <article data-part="m4" hidden>
+          <p class="grp">Propulsión</p>
+          <h2>Motor M4</h2>
+          <p>El delantero izquierdo cierra la cruz. Con hélice naranja, como M1, marca el frente del dron cuando está en el aire.</p>
+          <dl>
+            <dt>Posición</dt><dd>Adelante a la izquierda</dd>
+            <dt>Gira</dt><dd><span class="cw">horario</span>, visto desde arriba</dd>
+            <dt>Hélice</dt><dd>Tipo A</dd>
+            <dt>Lo controla</dt><dd>GPIO 4 → MOSFET Q4</dd>
+            <dt>Calza</dt><dd>Sí, va en la viga de abajo</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> La numeración sigue el sentido horario visto desde arriba, empezando adelante a la derecha. Cambiar dos motores de sitio hace que el dron corrija al revés.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella pinta un número en cada brazo, del 1 al 4, siguiendo las agujas del reloj.</p>
+          <p class="src">GPIO 4: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild#L340-L347">Kconfig.projbuild, 340–347</a>. Disposición: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/_static/espdrone_s2_v1_2_diretion2.png">espdrone_s2_v1_2_diretion2.png</a>.</p>
+        </article>
+
+        <article data-part="props" hidden>
+          <p class="grp">Propulsión</p>
+          <h2>Hélices</h2>
+          <p>Cada pala va inclinada con el borde de ataque más alto, como el ala de un avión, y empuja el aire hacia abajo. Por eso hay dos tipos: las A están hechas para girar en sentido horario y las B en antihorario.</p>
+          <dl>
+            <dt>Diámetro</dt><dd>65 mm, dos palas</dd>
+            <dt>Agujero</dt><dd>Para eje de 1 mm, a presión</dd>
+            <dt>Tipo A, horarias</dt><dd>M2 y M4</dd>
+            <dt>Tipo B, antihorarias</dt><dd>M1 y M3</dd>
+            <dt>Colores</dt><dd>Naranjas adelante y oscuras atrás, para ver hacia dónde mira el dron</dd>
+            <dt>Peso</dt><dd>≈0,6 g cada una</dd>
+            <dt>Kit oficial</dt><dd>46 mm, o 55 mm como opción, con motores 716 o 720; aquí van de 65 mm porque los motores 8520 se venden con ellas y el marco de madera pesa más</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Una hélice en el motor equivocado empuja hacia abajo y el dron se da vuelta apenas despega. Es el error más común del primer vuelo.</p>
+          <p class="kid"><b>Con tu hermana.</b> Antes de cada vuelo, con la batería desconectada, ella revisa que cada hélice coincida con la flecha de su motor.</p>
+          <p class="src">Kit oficial: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/en/rst/hardware.rst?plain=1#L77-L80">hardware.rst, líneas 77–80</a>. Sentido por posición: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/_static/motors_direction.png">motors_direction.png</a>.</p>
+        </article>
+
+        <article data-part="guards" hidden>
+          <p class="grp">Estructura</p>
+          <h2>Protectores</h2>
+          <p>Un aro de plástico alrededor de cada hélice. Evita que una pala toque un dedo, una pared o el pelo, y salva las hélices en los choques.</p>
+          <dl>
+            <dt>Aro</dt><dd>Tira de 5 mm de alto cortada de una botella de PET</dd>
+            <dt>Diámetro</dt><dd>74 mm, con 4,5 mm de holgura alrededor de la hélice</dd>
+            <dt>Soportes</dt><dd>Dos trozos de brocheta de bambú por aro, pegados a los lados de la pastilla</dd>
+            <dt>Peso</dt><dd>≈0,6 g cada uno</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Ayudan, pero la regla sigue siendo la misma: nadie acerca las manos a un dron con la batería conectada, y el pelo largo va recogido.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella corta las tiras con tijera de punta redonda y marca dónde va cada soporte.</p>
+          <p class="src">Diseño y pesos: estimación propia.</p>
+        </article>
+
+        <article data-part="feet" hidden>
+          <p class="grp">Estructura</p>
+          <h2>Patas</h2>
+          <p>Cuatro cilindros de goma EVA bajo los brazos. Levantan el dron para que la batería no toque el suelo y amortiguan los aterrizajes.</p>
+          <dl>
+            <dt>Material</dt><dd>Goma EVA (foami) de 2 mm, enrollada y pegada</dd>
+            <dt>Tamaño</dt><dd>Ø 8 mm; 15 mm de alto bajo la viga de abajo y 19 mm bajo la de arriba</dd>
+            <dt>Distancia al centro</dt><dd>46 mm</dd>
+            <dt>Altura libre</dt><dd>7 mm bajo la batería</dd>
+            <dt>Peso</dt><dd>≈0,2 g cada una</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Las cuatro deben tocar el suelo a la vez; si el dron cojea, despega torcido.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella enrolla las tiras y el adulto las pega con silicona caliente.</p>
+          <p class="src">Diseño: estimación propia.</p>
+        </article>
+
+        <article data-part="straps" hidden>
+          <p class="grp">Estructura</p>
+          <h2>Gomas de la batería</h2>
+          <p>Dos gomas elásticas abrazan la batería contra la viga de abajo. La batería se cambia en segundos y, en un choque, se suelta en vez de romper el marco.</p>
+          <dl>
+            <dt>Tipo</dt><dd>Gomas de oficina finas, en doble vuelta</dd>
+            <dt>Posición</dt><dd>A 12 mm a cada lado del centro</dd>
+            <dt>Peso</dt><dd>≈0,5 g las dos</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> La batería debe quedar centrada: si se corre, se corre el centro de gravedad y el dron tira hacia ese lado.</p>
+          <p class="kid"><b>Con tu hermana.</b> Poner y sacar la batería desconectada es tarea de ella; conectarla, del adulto.</p>
+          <p class="src">Diseño: estimación propia.</p>
+        </article>
+
+        <article data-part="perf" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>Placa perforada</h2>
+          <p>La placa de potencia: una lámina de fenólico con agujeros cada 2,54 mm donde se sueldan los cuatro canales de motor, el condensador, el divisor de batería y los LEDs. Encima va el S2 Mini sobre sus tiras de pines.</p>
+          <dl>
+            <dt>Tamaño</dt><dd>46 × 40 × 1,6 mm (18 × 15 agujeros)</dd>
+            <dt>Paso</dt><dd>2,54 mm</dd>
+            <dt>Fijación</dt><dd>Silicona caliente sobre la viga de arriba</dd>
+            <dt>Peso</dt><dd>≈3,4 g en fenólico; la de fibra de vidrio pesa más</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Sus esquinas quedan bajo el borde de las hélices, 8 mm más abajo. Nada soldado en las esquinas puede sobresalir más de 3 mm.</p>
+          <p class="kid"><b>Con tu hermana.</b> Con el esquema impreso al lado, ella marca con plumón dónde va cada pieza.</p>
+          <p class="src">Distribución: diseño propio; ver la sección de conexiones.</p>
+        </article>
+
+        <article data-part="mosfet" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>Transistores MOSFET</h2>
+          <p>Un MOSFET es un interruptor sin partes móviles: la tensión en su compuerta (G) deja pasar o corta la corriente entre el drenador (D) y la fuente (S). Un pin del ESP32 da unas decenas de miliamperios; cada MOSFET maneja los casi 3 A de su motor. El ESP32 lo abre y lo cierra 15 000 veces por segundo, y la fracción del tiempo que pasa abierto fija la velocidad. Esa técnica se llama PWM, modulación por ancho de pulso.</p>
+          <dl>
+            <dt>Modelo</dt><dd>IRLML6344, el del dron oficial, o AO3400A</dd>
+            <dt>Encapsulado</dt><dd>SOT-23, sobre un adaptador a pines de 2,54 mm</dd>
+            <dt>Tensión máxima</dt><dd>30 V</dd>
+            <dt>Resistencia encendido</dt><dd>≤37 mΩ con 2,5 V en la compuerta (IRLML6344); ≤48 mΩ (AO3400A)</dd>
+            <dt>Umbral</dt><dd>0,5–1,1 V (IRLML6344); 0,65–1,45 V (AO3400A)</dd>
+            <dt>Corriente</dt><dd>5 A (IRLML6344); 5,7 A (AO3400A)</dd>
+            <dt>Montaje</dt><dd>Lado bajo, entre el motor y GND</dd>
+            <dt>PWM</dt><dd>15 kHz, 8 bits (256 niveles)</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Tiene que ser de nivel lógico, es decir, conducir del todo con los 3,3 V del ESP32. Un MOSFET común como el IRF540 apenas se abre con 3,3 V y se calienta.</p>
+          <p class="kid"><b>Con tu hermana.</b> Soldar un SOT-23 es trabajo del adulto, con lupa y pinza. Ella puede sostener la lupa y leer en voz alta el esquema.</p>
+          <p class="src"><a href="https://www.infineon.com/dgdl/Infineon-IRLML6344-DataSheet-v01_01-EN.pdf">Hoja de datos IRLML6344</a>; <a href="https://www.aosmd.com/res/datasheets/AO3400A.pdf">hoja de datos AO3400A</a>; Q4–Q7 en la <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/hardware/ESP32_S2_Drone_V1_2/Bom/BOM(0.2)_ESP32-S2-Drone_V1.2_20200512.xlsx">lista de materiales oficial V0.2</a>; 15 kHz en <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/motors/motors.c#L110">motors.c, línea 110</a>; 8 bits en <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/motors/include/motors.h#L39">motors.h, línea 39</a>.</p>
+        </article>
+
+        <article data-part="diodes" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>Diodos de rueda libre</h2>
+          <p>El bobinado del motor se comporta como una bobina: cuando el MOSFET corta, la corriente quiere seguir circulando y la tensión se dispara. El diodo, en paralelo con el motor, le da un camino de vuelta y protege al transistor, y eso ocurre 15 000 veces por segundo.</p>
+          <dl>
+            <dt>Modelo</dt><dd>1N5819, Schottky</dd>
+            <dt>Tensión inversa</dt><dd>40 V</dd>
+            <dt>Corriente</dt><dd>1 A de media; 25 A de pico</dd>
+            <dt>Conexión</dt><dd>La raya (cátodo) al + de la batería; el otro extremo, al drenador</dd>
+            <dt>Peso</dt><dd>≈0,35 g cada uno</dd>
+            <dt>Dron oficial</dt><dd>1N4148WT, de montaje superficial</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Al revés, el diodo hace un cortocircuito en cuanto el MOSFET conduce. La raya siempre mira al cable rojo.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella busca la raya gris de cada diodo y la señala antes de soldar.</p>
+          <p class="src"><a href="https://www.st.com/en/diodes-and-rectifiers/1n5819.html">STMicroelectronics, 1N5819</a>; D1, D2, D4 y D5 en la <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/hardware/ESP32_S2_Drone_V1_2/Bom/BOM(0.2)_ESP32-S2-Drone_V1.2_20200512.xlsx">lista de materiales oficial</a>.</p>
+        </article>
+
+        <article data-part="res" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>Resistencias</h2>
+          <p>Trece resistencias de tres valores. Las de 100 Ω frenan el pico de corriente que pide cada compuerta al conmutar. Las de 10 kΩ junto a cada MOSFET lo mantienen apagado mientras el ESP32 arranca, y otras dos de 10 kΩ parten a la mitad la tensión de la batería para que el ESP32 pueda medirla. Las de 330 Ω limitan la corriente de los LEDs.</p>
+          <dl>
+            <dt>100 Ω × 4</dt><dd><span class="sw2" style="background:#7a4a24"></span><span class="sw2" style="background:#1a1a1a"></span><span class="sw2" style="background:#7a4a24"></span><span class="sw2" style="background:#c9a43a"></span> marrón, negro, marrón, dorado</dd>
+            <dt>10 kΩ × 6</dt><dd><span class="sw2" style="background:#7a4a24"></span><span class="sw2" style="background:#1a1a1a"></span><span class="sw2" style="background:#f0781a"></span><span class="sw2" style="background:#c9a43a"></span> marrón, negro, naranja, dorado</dd>
+            <dt>330 Ω × 3</dt><dd><span class="sw2" style="background:#f0781a"></span><span class="sw2" style="background:#f0781a"></span><span class="sw2" style="background:#7a4a24"></span><span class="sw2" style="background:#c9a43a"></span> naranja, naranja, marrón, dorado</dd>
+            <dt>Potencia</dt><dd>1/8 W</dd>
+            <dt>Peso</dt><dd>≈0,1 g cada una</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Sin la de 10 kΩ, la compuerta queda al aire durante el arranque y un motor puede dar un tirón inesperado.</p>
+          <p class="kid"><b>Con tu hermana.</b> El código de colores es perfecto para ella: que separe las trece por valor antes de empezar.</p>
+          <p class="src">Valores: diseño propio. Código de colores: norma IEC 60062.</p>
+        </article>
+
+        <article data-part="cap" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>Condensador</h2>
+          <p>Un electrolítico de 470 µF entre el + y el − a la entrada de la placa. Cuando los motores aceleran de golpe, la batería y sus cables tardan en entregar la corriente y la tensión se hunde un instante; el condensador cubre ese bache, como un depósito de agua pequeño junto a la ducha, y evita que el ESP32 se reinicie en el aire.</p>
+          <dl>
+            <dt>Capacidad</dt><dd>470 µF</dd>
+            <dt>Tensión</dt><dd>6,3 V o más</dd>
+            <dt>Tamaño</dt><dd>Ø 6,3 × 8 mm, acostado</dd>
+            <dt>Polaridad</dt><dd>La franja con signos − va al negativo</dd>
+            <dt>Peso</dt><dd>≈0,6 g</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Un electrolítico conectado al revés se calienta, se hincha y puede reventar.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella encuentra la franja del − y la señala antes de que el adulto suelde.</p>
+          <p class="src">Valor: elección propia.</p>
+        </article>
+
+        <article data-part="leds" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>LEDs</h2>
+          <p>Tres LEDs de 3 mm en el borde trasero, en los mismos pines que el dron oficial. El firmware los usa para mostrar su estado.</p>
+          <dl>
+            <dt>Azul</dt><dd>GPIO 7</dd>
+            <dt>Verde</dt><dd>GPIO 9</dd>
+            <dt>Rojo</dt><dd>GPIO 8</dd>
+            <dt>Conexión</dt><dd>Pin → 330 Ω → LED → GND; se encienden con el pin en alto</dd>
+            <dt>Peso</dt><dd>≈0,2 g cada uno</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Son opcionales: el dron vuela sin ellos. La pata larga del LED es el +.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella decide hacia dónde apuntan y dobla las patas con una pinza.</p>
+          <p class="src">Pines: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild#L259-L288">Kconfig.projbuild, 259–288</a>. Polaridad: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/led/include/led.h#L27-L36">led.h, 27–36</a>.</p>
+        </article>
+
+        <article data-part="s2" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>ESP32-S2 (LOLIN S2 Mini)</h2>
+          <p>El cerebro: un microcontrolador de un núcleo a 240 MHz con Wi-Fi. Crea su propia red, recibe las órdenes del celular, lee el sensor y calcula la potencia de cada motor.</p>
+          <dl>
+            <dt>Chip</dt><dd>ESP32-S2FN4R2, con 4 MB de flash y 2 MB de PSRAM</dd>
+            <dt>Procesador</dt><dd>Xtensa LX7 de un núcleo, 240 MHz</dd>
+            <dt>Tamaño</dt><dd>34,3 × 25,4 mm</dd>
+            <dt>Peso</dt><dd>2,4 g</dd>
+            <dt>Regulador</dt><dd>ME6211C33, 3,3 V</dd>
+            <dt>Alimentación</dt><dd>Pin VBUS, desde la batería</dd>
+            <dt>Red Wi-Fi</dt><dd>ESP-DRONE_ seguido de los 12 dígitos de su MAC; clave 12345678</dd>
+            <dt>Ritmo</dt><dd>Bucle principal a 1000 Hz y control de actitud a 500 Hz</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Nunca conectes el USB con la batería puesta: el pin VBUS es el mismo por el que entran los 5 V del USB, y las dos fuentes chocarían.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella puede elegir el nombre de la red del dron: se cambia en menuconfig y admite hasta 16 caracteres.</p>
+          <p class="src">Medidas, peso y chip: <a href="https://wemos-docs.readthedocs.io/en/latest/s2/s2_mini.html">documentación de Wemos</a>; regulador: <a href="https://www.sudo.is/docs/esphome/boards/esp32s2mini/">sudo.is</a>; un núcleo a 240 MHz: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/sdkconfig.defaults.esp32s2">sdkconfig.defaults.esp32s2</a>; nombre de la red: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/wifi/wifi_esp32.c#L280">wifi_esp32.c, línea 280</a> y <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild#L54-L64">Kconfig.projbuild, 54–64</a>; ritmos: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/interface/stabilizer_types.h#L270-L271">stabilizer_types.h, 270–271</a>.</p>
+        </article>
+
+        <article data-part="mpu" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>Sensor MPU-6050 (módulo GY-521)</h2>
+          <p>El oído interno del dron. Su giroscopio mide a qué velocidad gira en cada eje y su acelerómetro, hacia dónde tira la gravedad. Combinando los dos, el firmware sabe en cada instante si el dron está inclinado y cuánto.</p>
+          <dl>
+            <dt>Giroscopio</dt><dd>De ±250 a ±2000 °/s; el firmware usa ±2000</dd>
+            <dt>Acelerómetro</dt><dd>De ±2 a ±16 g; el firmware usa ±16</dd>
+            <dt>Muestreo</dt><dd>Giroscopio hasta 8 kHz</dd>
+            <dt>Comunicación</dt><dd>I²C hasta 400 kHz: SDA a GPIO 11, SCL a GPIO 10</dd>
+            <dt>Interrupción</dt><dd>INT a GPIO 12</dd>
+            <dt>Alimentación</dt><dd>VCC del módulo al 3V3 del S2 Mini; el chip admite 2,375–3,46 V</dd>
+            <dt>Orientación</dt><dd>Chip arriba, flecha X hacia la izquierda, flecha Y hacia atrás</dd>
+            <dt>Montaje</dt><dd>Espuma doble faz de 2 mm, en el centro</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Si el sensor queda girado, el dron corrige al revés y se da vuelta al despegar. La orientación es una deducción mía a partir de cómo el firmware traduce los ejes del chip, así que compruébala sin hélices: con el acelerador un poco arriba, inclina el dron con la mano y los motores del lado que baja deben acelerar.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella pega la espuma y alinea las flechas impresas con la cruz dibujada en la placa.</p>
+          <p class="src">Rangos: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/hardware/datasheet/mpu6050/PS-MPU-6000A-00v3.4.pdf">hoja de datos PS-MPU-6000A-00 rev. 3.4</a>, §3.1, p. 7; I²C, §5.1, p. 10; tensión, §6.3, p. 14; muestreo, §6.6, p. 17. Ejes: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/hal/src/sensors_mpu6050_hm5883L_ms5611.c#L340-L392">sensors_mpu6050_hm5883L_ms5611.c, 340–392</a>. Pines: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild#L136-L156">Kconfig.projbuild, 136–156</a> y <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild#L224-L231">224–231</a>.</p>
+        </article>
+
+        <article data-part="battery" hidden>
+          <p class="grp">Energía</p>
+          <h2>Batería LiPo 1S</h2>
+          <p>Una celda de polímero de litio: 3,7 V nominales y 4,2 V llena. Guarda mucha energía en 13 g, por eso se trata con respeto.</p>
+          <dl>
+            <dt>Capacidad</dt><dd>500 mAh</dd>
+            <dt>Descarga</dt><dd>25C o más, es decir, 12,5 A</dd>
+            <dt>Tamaño</dt><dd>≈45 × 25 × 8 mm</dd>
+            <dt>Peso</dt><dd>≈13 g</dd>
+            <dt>Conector</dt><dd>BT2.0 o XT30; el JST PH aguanta 2 A y se queda corto</dd>
+            <dt>Tensión mínima</dt><dd>3,0 V según UPenn y 3,2 V según NPS; aterriza antes de 3,3 V</dd>
+            <dt>Almacenaje</dt><dd>A 3,8–3,9 V</dd>
+            <dt>Carga</dt><dd>Cargador para LiPo de una celda, a 1C (0,5 A) o menos</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> Se carga sobre una superficie que no arda y con un adulto presente. Una batería hinchada, golpeada o caliente se retira y se lleva a un punto de reciclaje.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella lleva la libreta de vuelos: fecha, minutos y tensión al aterrizar.</p>
+          <p class="src">Tensiones: <a href="https://ehrs.upenn.edu/sites/default/files/2023-09/Lithium%20Battery%20Safety%20Program%202023.pdf">UPenn EHRS, Lithium Battery Safety Program (2023)</a> y <a href="https://calhoun.nps.edu/bitstream/handle/10945/43305/NPS-LithiumBatterySOP%201.4_July2014.pdf">NPS, Lithium Battery SOP v1.4</a>. Conector: <a href="https://www.mouser.com/datasheet/2/813/ePH-2487508.pdf">catálogo JST PH</a>. 25C, margen de 3,3 V y carga a 1C: cálculo y práctica habitual, no de esas fuentes.</p>
+        </article>
+
+        <article data-part="wires" hidden>
+          <p class="grp">Electrónica</p>
+          <h2>Cables y conector</h2>
+          <p>Cables gruesos para la potencia y cables finos para las señales. La corriente de los motores pasa por los gruesos; los finos solo llevan datos de unos pocos miliamperios.</p>
+          <dl>
+            <dt>Batería a placa</dt><dd>Silicona AWG 22, unos 5 cm</dd>
+            <dt>Motores</dt><dd>Sus propios cables, recortados a medida</dd>
+            <dt>Sensor</dt><dd>5 cables finos AWG 30 de 4 cm: VCC, GND, SCL, SDA e INT</dd>
+            <dt>Conector</dt><dd>El que traiga la batería, BT2.0 o XT30</dd>
+            <dt>Peso</dt><dd>≈2,8 g con pines y conector</dd>
+          </dl>
+          <p class="warn"><b>Ojo.</b> El rojo y el negro de la batería nunca deben tocarse: un cortocircuito en una LiPo derrite cables en segundos.</p>
+          <p class="kid"><b>Con tu hermana.</b> Ella pasa el termorretráctil por cada cable antes de que el adulto suelde; es fácil de olvidar.</p>
+          <p class="src">Calibres y pesos: estimación propia.</p>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="peso">
+  <div class="wrap">
+    <h2>La batería y los motores son más de la mitad del peso</h2>
+    <p class="lede2">Para despegar, el empuje de los cuatro motores tiene que superar el peso; para corregirse y subir con soltura, conviene que sea al menos el doble. Esa proporción, la relación empuje/peso, es la cifra que más importa al diseñar un dron.</p>
+    <div class="two">
+      <div>
+        <h3>Peso estimado por pieza</h3>
+        <ul class="bars">
+          <li class="hi"><button type="button" data-sel="m1" data-go>Motores (4)</button><span class="b"><i style="--w:100%"></i></span><span>20 g</span></li>
+          <li class="hi"><button type="button" data-sel="battery" data-go>Batería</button><span class="b"><i style="--w:65%"></i></span><span>13 g</span></li>
+          <li><button type="button" data-sel="marco" data-go>Marco</button><span class="b"><i style="--w:30%"></i></span><span>6 g</span></li>
+          <li><button type="button" data-sel="perf" data-go>Placa perforada</button><span class="b"><i style="--w:17%"></i></span><span>3,4 g</span></li>
+          <li><button type="button" data-sel="pads" data-go>Pastillas y calzas</button><span class="b"><i style="--w:15%"></i></span><span>3 g</span></li>
+          <li><button type="button" data-sel="wires" data-go>Cables y conector</button><span class="b"><i style="--w:14%"></i></span><span>2,8 g</span></li>
+          <li><button type="button" data-sel="props" data-go>Hélices (4)</button><span class="b"><i style="--w:12%"></i></span><span>2,4 g</span></li>
+          <li><button type="button" data-sel="s2" data-go>S2 Mini</button><span class="b"><i style="--w:12%"></i></span><span>2,4 g</span></li>
+          <li><button type="button" data-sel="guards" data-go>Protectores (4)</button><span class="b"><i style="--w:12%"></i></span><span>2,4 g</span></li>
+          <li><button type="button" data-sel="mpu" data-go>GY-521 y espuma</button><span class="b"><i style="--w:10%"></i></span><span>2 g</span></li>
+          <li><button type="button" data-sel="diodes" data-go>Diodos (4)</button><span class="b"><i style="--w:7%"></i></span><span>1,4 g</span></li>
+          <li><button type="button" data-sel="res" data-go>Resistencias (10)</button><span class="b"><i style="--w:5%"></i></span><span>1 g</span></li>
+          <li><button type="button" data-sel="leds" data-go>LEDs y sus 3 resistencias</button><span class="b"><i style="--w:4.5%"></i></span><span>0,9 g</span></li>
+          <li><button type="button" data-sel="feet" data-go>Patas (4)</button><span class="b"><i style="--w:4%"></i></span><span>0,8 g</span></li>
+          <li><button type="button" data-sel="cap" data-go>Condensador</button><span class="b"><i style="--w:3%"></i></span><span>0,6 g</span></li>
+          <li><button type="button" data-sel="straps" data-go>Gomas</button><span class="b"><i style="--w:2.5%"></i></span><span>0,5 g</span></li>
+          <li><button type="button" data-sel="mosfet" data-go>MOSFET (4)</button><span class="b"><i style="--w:2%"></i></span><span>0,4 g</span></li>
+        </ul>
+        <p class="note">Pesos estimados con fichas de vendedores y densidades de los materiales. Pesa tus piezas en una balanza de cocina y corrige la calculadora.</p>
+      </div>
+      <div class="calc">
+        <h3>Calculadora de vuelo</h3>
+        <div class="in">
+          <label class="f" for="k-t">Empuje por motor a fondo (g)<input id="k-t" type="number" inputmode="decimal" min="0" step="1" value="40"></label>
+          <label class="f" for="k-i">Corriente por motor a fondo (A)<input id="k-i" type="number" inputmode="decimal" min="0" step="0.1" value="2.8"></label>
+          <label class="f" for="k-c">Capacidad de la batería (mAh)<input id="k-c" type="number" inputmode="numeric" min="0" step="50" value="500"></label>
+          <label class="f" for="k-x">Peso extra (g)<input id="k-x" type="number" inputmode="decimal" min="0" step="0.5" value="0"></label>
+        </div>
+        <p class="row"><label class="sw"><input type="checkbox" id="k-g" checked><i></i><span>Protectores (2,4 g)</span></label><label class="sw"><input type="checkbox" id="k-l" checked><i></i><span>LEDs (0,9 g)</span></label></p>
+        <dl class="out">
+          <div><dt>Peso total</dt><dd id="o-w">63,0 g</dd></div>
+          <div><dt>Empuje / peso</dt><dd id="o-r">2,5</dd></div>
+          <div><dt>Acelerador para flotar</dt><dd id="o-d">63 %</dd></div>
+          <div><dt>Corriente al flotar</dt><dd id="o-i">2,9 A</dd></div>
+          <div><dt>Vuelo estimado</dt><dd id="o-a">6–8 min</dd></div>
+          <div><dt>Pico de corriente</dt><dd id="o-p">11,4 A</dd><dd class="sub" id="o-c">pide una batería de 23C o más</dd></div>
+        </dl>
+        <p class="verdict ok" id="o-v">Vuela con margen para corregirse y subir.</p>
+        <p class="note">Cómo calcula. El empuje de una hélice crece con el cuadrado de sus vueltas, y en un motor de escobillas las vueltas siguen al PWM; por eso, para flotar basta la raíz cuadrada de la fracción de empuje necesaria. La corriente al flotar sale de la teoría de cantidad de movimiento (la potencia crece con el empuje elevado a 1,5) más 0,15 A de la electrónica, y la autonomía usa el 80 % de la capacidad, mostrada entre el 70 % y el 100 % de ese valor. Son estimaciones propias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="conexiones">
+  <div class="wrap">
+    <h2>Cuatro interruptores que el ESP32 abre y cierra 15 000 veces por segundo</h2>
+    <p class="lede2">La batería alimenta a la vez los motores y el S2 Mini. Cada motor tiene su propio canal: un MOSFET que lo conecta a tierra cuando el ESP32 se lo ordena, un diodo que absorbe el golpe de tensión al cortar y dos resistencias para la compuerta.</p>
+    <figure class="dia">
+      <div class="scroll">
+        <svg class="d1" viewBox="0 0 760 420" role="img" aria-label="Diagrama de bloques: la batería alimenta al S2 Mini por VBUS y a los cuatro motores; cada motor pasa por su MOSFET a tierra; el S2 Mini controla los MOSFET por los GPIO 5, 6, 3 y 4, lee el GY-521 por I2C y mide la batería por el GPIO 2 a través de un divisor.">
+          <path class="gl" d="M610 70 V400"/>
+          <path class="pw" d="M70 160 V34 H745 V240"/>
+          <path class="pw" d="M150 34 V188 M240 34 V92 M340 34 V66 M745 90 H717 M745 140 H717 M745 190 H717 M745 240 H717"/>
+          <path class="gl" d="M70 240 V400 H610 M150 200 V400 M240 228 V400 M310 255 H295 V400 M340 346 V400"/>
+          <path class="ln" d="M240 136 V184 M640 90 H683 M640 140 H683 M640 190 H683 M640 240 H683"/>
+          <path class="th" d="M136 188 H164 M136 200 H164"/>
+          <path class="sg" d="M240 160 H310 M460 90 H530 M460 140 H530 M460 190 H530 M460 240 H530 M385 270 V300"/>
+          <rect class="bx" x="20" y="160" width="100" height="80" rx="10"/>
+          <rect class="rz" x="231" y="92" width="18" height="44" rx="3"/>
+          <rect class="rz" x="231" y="184" width="18" height="44" rx="3"/>
+          <rect class="bx" x="310" y="66" width="150" height="204" rx="12"/>
+          <rect class="bx" x="320" y="300" width="160" height="46" rx="10"/>
+          <rect class="bx" x="530" y="70" width="110" height="40" rx="8"/>
+          <rect class="bx" x="530" y="120" width="110" height="40" rx="8"/>
+          <rect class="bx" x="530" y="170" width="110" height="40" rx="8"/>
+          <rect class="bx" x="530" y="220" width="110" height="40" rx="8"/>
+          <circle class="bx" cx="700" cy="90" r="17"/><circle class="bx" cx="700" cy="140" r="17"/><circle class="bx" cx="700" cy="190" r="17"/><circle class="bx" cx="700" cy="240" r="17"/>
+          <text x="90" y="26">+ batería, de 3,0 a 4,2 V</text>
+          <text x="430" y="392">GND común</text>
+          <text x="70" y="196" text-anchor="middle">Batería</text>
+          <text x="70" y="219" text-anchor="middle" class="mu">LiPo 1S</text>
+          <text x="170" y="199">470 µF</text>
+          <text x="256" y="119">10 kΩ</text>
+          <text x="256" y="211">10 kΩ</text>
+          <text x="252" y="180">GPIO 2</text>
+          <text x="348" y="58">VBUS</text>
+          <text x="385" y="160" text-anchor="middle">S2 Mini</text>
+          <text x="385" y="184" text-anchor="middle" class="mu">ESP32-S2</text>
+          <text x="400" y="319" text-anchor="middle">GY-521</text>
+          <text x="400" y="338" text-anchor="middle" class="mu">MPU-6050</text>
+          <text x="393" y="291">I²C</text>
+          <text x="464" y="84">GPIO 5</text><text x="464" y="134">GPIO 6</text><text x="464" y="184">GPIO 3</text><text x="464" y="234">GPIO 4</text>
+          <text x="570" y="95" text-anchor="middle">Q1</text><text x="570" y="145" text-anchor="middle">Q2</text><text x="570" y="195" text-anchor="middle">Q3</text><text x="570" y="245" text-anchor="middle">Q4</text>
+          <text x="700" y="95" text-anchor="middle">M1</text><text x="700" y="145" text-anchor="middle">M2</text><text x="700" y="195" text-anchor="middle">M3</text><text x="700" y="245" text-anchor="middle">M4</text>
+          <text x="618" y="300" class="mu">fuentes a GND</text>
+        </svg>
+      </div>
+      <figcaption>Bloques y conexiones principales. Naranja, positivo de la batería; trazo continuo, tierra; trazo discontinuo, señales del ESP32.</figcaption>
+    </figure>
+    <div class="two">
+      <figure class="dia">
+        <div class="scroll">
+          <svg class="d2" viewBox="0 0 560 330" role="img" aria-label="Esquema de un canal de motor: el pin GPIO pasa por una resistencia de 100 ohmios a la compuerta del MOSFET, con una de 10 kiloohmios a tierra; el motor va del positivo de la batería al drenador, con un diodo 1N5819 en paralelo y la raya hacia el positivo; la fuente va a tierra.">
+            <path class="pw" d="M40 40 H520 M320 40 V88 M450 40 V96"/>
+            <path class="ln" d="M320 136 V180 M450 122 V180 H320 M312 206 H320 V180 M312 244 H320 V300 M312 225 H320 M125 225 H190 M246 225 H300 M272 225 V244 M272 284 V300"/>
+            <path class="gl" d="M250 300 H345 M281 306 H309 M286 312 H304 M291 318 H299"/>
+            <path class="th" d="M436 96 H464 M312 200 V250 M300 206 V244"/>
+            <polygon class="fi" points="450,96 436,122 464,122"/>
+            <polygon class="fi" points="312,225 320,221 320,229"/>
+            <circle class="bx" cx="320" cy="112" r="24"/>
+            <rect class="rz" x="190" y="216" width="56" height="18" rx="3"/>
+            <rect class="rz" x="263" y="244" width="18" height="40" rx="3"/>
+            <text x="40" y="28">+ batería</text>
+            <text x="320" y="118" text-anchor="middle">M1</text>
+            <text x="474" y="104">1N5819</text>
+            <text x="474" y="126" class="mu">raya al +</text>
+            <text x="30" y="230">GPIO 5</text>
+            <text x="218" y="208" text-anchor="middle">100 Ω</text>
+            <text x="256" y="270" text-anchor="end">10 kΩ</text>
+            <text x="328" y="198">D</text><text x="328" y="262">S</text><text x="292" y="216" text-anchor="end">G</text>
+            <text x="340" y="232">IRLML6344 o AO3400A</text>
+            <text x="352" y="305">GND</text>
+          </svg>
+        </div>
+        <figcaption>Un canal de motor; se repite cuatro veces.</figcaption>
+      </figure>
+      <div>
+        <h3>Cómo funciona un canal</h3>
+        <p>Cuando el ESP32 pone su pin en 3,3 V, la compuerta del MOSFET se carga a través de la resistencia de 100 Ω y el transistor conecta el negativo del motor a tierra: el motor gira. Cuando el pin vuelve a 0 V, el MOSFET corta y la corriente que llevaba el bobinado sigue un instante por el diodo. La resistencia de 10 kΩ descarga la compuerta y la mantiene apagada mientras el ESP32 arranca.</p>
+        <p>Como el pin cambia 15 000 veces por segundo, el motor no alcanza a notar los cortes y solo siente el promedio, igual que una canilla que se abre y se cierra muy rápido: con el pin encendido el 60 % del tiempo, el motor recibe más o menos el 60 % de la tensión.</p>
+      </div>
+    </div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Función</th><th>Pin del S2 Mini</th><th>Va a</th><th>Nota</th></tr></thead>
+        <tbody>
+          <tr><td>Motor M1, adelante a la derecha</td><td>GPIO 5</td><td>100 Ω a la compuerta de Q1</td><td><span class="ccw">antihorario</span></td></tr>
+          <tr><td>Motor M2, atrás a la derecha</td><td>GPIO 6</td><td>100 Ω a la compuerta de Q2</td><td><span class="cw">horario</span></td></tr>
+          <tr><td>Motor M3, atrás a la izquierda</td><td>GPIO 3</td><td>100 Ω a la compuerta de Q3</td><td><span class="ccw">antihorario</span></td></tr>
+          <tr><td>Motor M4, adelante a la izquierda</td><td>GPIO 4</td><td>100 Ω a la compuerta de Q4</td><td><span class="cw">horario</span></td></tr>
+          <tr><td>Datos del sensor (SDA)</td><td>GPIO 11</td><td>SDA del GY-521</td><td>I²C</td></tr>
+          <tr><td>Reloj del sensor (SCL)</td><td>GPIO 10</td><td>SCL del GY-521</td><td>I²C</td></tr>
+          <tr><td>Aviso del sensor</td><td>GPIO 12</td><td>INT del GY-521</td><td></td></tr>
+          <tr><td>Tensión de la batería</td><td>GPIO 2</td><td>Punto medio del divisor de 10 kΩ + 10 kΩ</td><td>Lee la mitad</td></tr>
+          <tr><td>LED azul</td><td>GPIO 7</td><td>330 Ω, LED y GND</td><td>Opcional</td></tr>
+          <tr><td>LED verde</td><td>GPIO 9</td><td>330 Ω, LED y GND</td><td>Opcional</td></tr>
+          <tr><td>LED rojo</td><td>GPIO 8</td><td>330 Ω, LED y GND</td><td>Opcional</td></tr>
+          <tr><td>Alimentación</td><td>VBUS</td><td>+ de la batería, después del conector</td><td>Nunca con el USB puesto</td></tr>
+          <tr><td>3,3 V</td><td>3V3</td><td>VCC del GY-521</td><td></td></tr>
+          <tr><td>Tierra</td><td>GND</td><td>− de la batería, fuentes de Q1 a Q4 y GND del GY-521</td><td>Un solo punto común</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Pines por defecto del firmware para el hardware «esp-drone with ESP32-S2/ESP32-S3 onboard», todos cambiables en menuconfig. Fuentes en la última sección.</p>
+  </div>
+</section>
+
+<section class="band sec" id="armado">
+  <div class="wrap">
+    <h2>Doce pasos, y ella participa en siete</h2>
+    <div class="buy">
+      <div>
+        <h3>Para comprar</h3>
+        <ul>
+          <li>Juego de 4 motores 8520 con hélices de 65 mm: 2 horarios y 2 antihorarios</li>
+          <li>Placa LOLIN S2 Mini y módulo GY-521</li>
+          <li>4 MOSFET IRLML6344 o AO3400A con adaptadores SOT-23, y un par de repuesto</li>
+          <li>4 diodos 1N5819, un condensador de 470 µF y 6,3 V, y LEDs de 3 mm azul, verde y rojo</li>
+          <li>Resistencias de 1/8 W: 4 de 100 Ω, 6 de 10 kΩ y 3 de 330 Ω</li>
+          <li>Placa perforada de fenólico y tiras de pines de 2,54 mm</li>
+          <li>2 baterías LiPo 1S de 500 mAh y 25C con conector BT2.0 o XT30, el conector a juego y un cargador para una celda</li>
+          <li>Cable de silicona AWG 22, cable fino AWG 30 y termorretráctil</li>
+          <li>Palitos de helado, bajalenguas, goma EVA, una botella de PET, brochetas, gomas elásticas, espuma doble faz, cola blanca y barras de silicona</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Herramientas</h3>
+        <ul>
+          <li>Soldador de punta fina, estaño y malla para desoldar</li>
+          <li>Multímetro con modo de continuidad</li>
+          <li>Lupa, pinzas y alicate de corte</li>
+          <li>Taladro o broca de 8 mm, lija y cúter, de uso del adulto</li>
+          <li>Pistola de silicona caliente y pinzas de ropa</li>
+          <li>Balanza de cocina</li>
+        </ul>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><h3>Pesar y ordenar <span class="who j">Juntos</span></h3><p>Pesen cada pieza y anoten el total en la calculadora. Separen las resistencias por valor.</p></li>
+      <li><h3>Vigas <span class="who e">Ella</span></h3><p>Pegar los palitos de a dos, de plano, con cola blanca; apretar con pinzas de ropa y dejar secar una hora.</p></li>
+      <li><h3>Cruz <span class="who j">Juntos</span></h3><p>Dibujar una cruz a 90° en un papel con una escuadra. La viga M2–M4 va abajo y la M1–M3 encima, pegada en el centro. Marcar la flecha de frente.</p></li>
+      <li><h3>Pastillas <span class="who a">Adulto</span></h3><p>Cortar cuatro piezas de 26 × 18 mm de bajalenguas doble y perforarlas a 8,5 mm. Pegarlas sobre las puntas con el agujero a 62 mm del centro; las de M2 y M4 llevan debajo la calza de 4 mm.</p></li>
+      <li><h3>Motores <span class="who j">Juntos</span></h3><p>Meter cada motor desde abajo, con el eje hacia arriba, hasta que asome 3 mm sobre la pastilla: los horarios en M2 y M4, los antihorarios en M1 y M3. Fijarlos con una gota de silicona.</p></li>
+      <li><h3>Patas y gomas <span class="who e">Ella</span></h3><p>Enrollar cuatro tiras de goma EVA para las patas y pasar dos gomas elásticas por la viga de abajo para sujetar la batería.</p></li>
+      <li><h3>Placa de potencia <span class="who a">Adulto</span></h3><p>Cortar la placa perforada a 46 × 40 mm y soldar los cuatro canales (MOSFET, diodo con la raya al +, 100 Ω y 10 kΩ), el condensador, el divisor de batería y, si quieren, los LEDs.</p></li>
+      <li><h3>Cerebro y sensor <span class="who a">Adulto</span></h3><p>Soldar el S2 Mini sobre tiras de pines y pegar el GY-521 encima con espuma doble faz: chip arriba, X a la izquierda, Y hacia atrás. Soldar sus cinco cables.</p></li>
+      <li><h3>Revisión sin batería <span class="who a">Adulto</span></h3><p>Con el multímetro en continuidad, comprobar que el + y el − de la batería no están en corto y que cada motor llega a su MOSFET.</p></li>
+      <li><h3>Programa <span class="who a">Adulto</span></h3><p>Grabar el firmware por USB, sin batería, como se explica en la sección siguiente.</p></li>
+      <li><h3>Prueba sin hélices <span class="who j">Juntos</span></h3><p>Conectar la batería con el dron quieto y nivelado, porque el firmware mide el reposo del giroscopio al arrancar. Mirar el tirón de M1 a M4, conectar el celular, subir un poco el acelerador y comprobar cada giro con las banderitas. Al inclinar el dron con la mano, los motores del lado que baja deben acelerar.</p></li>
+      <li><h3>Primer vuelo <span class="who j">Juntos</span></h3><p>Hélices A en M2 y M4, B en M1 y M3. En un lugar despejado, subir el acelerador con suavidad hasta que despegue; si tira hacia un lado, aterrizar y revisar antes de compensar con los ajustes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sec" id="programar">
+  <div class="wrap">
+    <h2>El firmware se graba por USB y no hace falta escribir código</h2>
+    <p class="lede2">ESP-Drone es el programa libre de Espressif, derivado del de los drones Crazyflie. Sus pines por defecto para el ESP32-S2 coinciden con el cableado de esta página, así que basta con compilarlo y grabarlo.</p>
+    <ol class="prog">
+      <li><h3>Instala ESP-IDF v5.0</h3><p>Es el entorno de Espressif para compilar. Sigue la <a href="https://docs.espressif.com/projects/esp-idf/en/release-v5.0/esp32s2/get-started/index.html">guía oficial de la rama release/v5.0</a>; en Windows hay un instalador. Los comandos siguientes se escriben en la terminal de ESP-IDF.</p></li>
+      <li><h3>Descarga la versión probada</h3>
+        <div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy" data-for="c1">Copiar</button></div><pre id="c1"><code>git clone https://github.com/espressif/esp-drone.git
+cd esp-drone
+git checkout db0f6562e4f67cccee3acac4dff39c9aaea4e5fa</code></pre></div></li>
+      <li><h3>Elige el chip</h3>
+        <div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy" data-for="c2">Copiar</button></div><pre id="c2"><code>idf.py set-target esp32s2</code></pre></div>
+        <p>Con eso quedan elegidos por defecto el hardware «esp-drone with ESP32-S2/ESP32-S3 onboard» y el motor 720. Para cambiar el nombre de la red o algún pin, abre <code>idf.py menuconfig</code> y entra en ESPDrone Config.</p></li>
+      <li><h3>Pon el S2 Mini en modo de descarga</h3><p>Conéctalo por USB, sin batería. Mantén apretado el botón 0, pulsa y suelta RST, y suelta el 0. Aparecerá un puerto nuevo, como COM5 en Windows o /dev/ttyACM0 en Linux.</p></li>
+      <li><h3>Compila y graba</h3>
+        <div class="code"><div class="ch"><span>Terminal</span><button type="button" class="copy" data-for="c3">Copiar</button></div><pre id="c3"><code>idf.py -p PUERTO flash</code></pre></div>
+        <p>Cambia PUERTO por el tuyo. Al terminar, pulsa RST para que arranque el programa.</p></li>
+      <li><h3>Conecta el celular</h3><p>Desconecta el USB y conecta la batería. Busca la red ESP-DRONE_ seguida de doce letras y números, con la clave 12345678, y abre la app ESP-Drone (<a href="https://github.com/EspressifApps/ESP-Drone-Android">Android</a>, con código QR en la <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/en/rst/gettingstarted.rst">guía de inicio</a>; <a href="https://github.com/EspressifApps/ESP-Drone-iOS">iOS</a>, en la App Store). Si al flotar deriva hacia un lado, el cliente de PC cfclient tiene ajustes Roll Trim y Pitch Trim para compensar un sensor que no quedó del todo nivelado.</p></li>
+    </ol>
+    <div class="why">
+      <h3>Por qué esa versión y no la última</h3>
+      <p>En agosto de 2026 empezó una reescritura para ESP-IDF 6.1, integrada en octubre. En esa versión los motores arrancan bloqueados (<code>armed = false</code>, <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/components/core/crazyflie/modules/src/system.c#L78-L79">system.c, líneas 78–79</a>) y solo se desbloquean con el parámetro <code>system.forceArm</code> (<a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/components/core/crazyflie/modules/src/system.c#L368">línea 368</a>); no está comprobado que la app actual lo envíe. Además, su propio informe de pruebas deja pendiente la validación de vuelo porque el MPU-6050 no respondía (<a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/docs/hardware-validation-esp32s2-2026-08-10.md">hardware-validation-esp32s2-2026-08-10.md</a>, §4). El commit db0f656, del 4 de junio de 2026, es el último anterior a ese cambio y su <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/README.md?plain=1#L12">README, línea 12</a>, pide ESP-IDF v5.0.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="seguridad">
+  <div class="wrap">
+    <h2>Lo peligroso son las hélices y la batería</h2>
+    <div class="rules">
+      <div><h3>Hélices</h3><p>Todas las pruebas de motores se hacen sin hélices. Con hélices puestas, el dron se conecta apoyado en el suelo y nadie se queda a menos de dos metros al acelerar; gafas para quien mire de cerca y el pelo recogido.</p></div>
+      <div><h3>Batería</h3><p>Se carga con un cargador para una celda, sobre una superficie que no arda y con un adulto presente. Se aterriza antes de 3,3 V y se guarda a 3,8–3,9 V. Si se hincha, se golpea o se calienta, se retira.</p></div>
+      <div><h3>USB y batería</h3><p>Nunca a la vez. Para programar, la batería afuera; para volar, el USB desconectado.</p></div>
+      <div><h3>Taller</h3><p>El soldador, el cúter, el taladro y la silicona caliente los usa el adulto. Se suelda con la ventana abierta y después todos se lavan las manos.</p></div>
+      <div><h3>Primer vuelo</h3><p>En un interior amplio y despejado o afuera sin viento, lejos de personas, animales, autos y cables, y a poca altura. Si algo sale mal, acelerador a cero: es mejor que caiga desde poca altura a que siga volando sin control.</p></div>
+      <div><h3>Normas</h3><p>Las reglas para drones cambian de un país a otro. Antes de volar al aire libre, revisa la norma de la autoridad de aviación civil del tuyo; en ningún caso se vuela cerca de aeropuertos ni sobre personas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="fuentes">
+  <div class="wrap">
+    <h2>De dónde sale cada dato</h2>
+    <div class="refs">
+      <div>
+        <h3>Firmware ESP-Drone, commit db0f656</h3>
+        <ol>
+          <li>Pines y opciones por defecto: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/main/Kconfig.projbuild">main/Kconfig.projbuild</a>, líneas 3–6 (hardware), 54–64 (red Wi-Fi), 136–156 (I²C), 224–242 (interrupción y batería), 259–288 (LEDs), 294–298 (motor 720) y 307–347 (motores).</li>
+          <li>Mezcla de motores en X: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/src/power_distribution_stock.c#L88-L94">power_distribution_stock.c</a>, líneas 88–94; guiñada invertida: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/src/controller_pid.c#L116">controller_pid.c</a>, línea 116.</li>
+          <li>PWM de 15 kHz: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/motors/motors.c#L110">motors.c</a>, línea 110; 8 bits: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/motors/include/motors.h#L39">motors.h</a>, línea 39. Prueba de arranque: motors.c, líneas 157–178, y motors.h, líneas 74–76; se llama desde <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/src/stabilizer.c#L218">stabilizer.c</a>, línea 218, y <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/src/system.c#L221">system.c</a>, línea 221.</li>
+          <li>Bucle de 1000 Hz y actitud a 500 Hz: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/modules/interface/stabilizer_types.h#L270-L271">stabilizer_types.h</a>, líneas 270–271.</li>
+          <li>Ejes del MPU-6050 respecto del dron: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/core/crazyflie/hal/src/sensors_mpu6050_hm5883L_ms5611.c#L340-L392">sensors_mpu6050_hm5883L_ms5611.c</a>, líneas 340–392.</li>
+          <li>LEDs activos en alto: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/led/include/led.h#L27-L36">led.h</a>, líneas 27–36. Nombre de la red: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/components/drivers/general/wifi/wifi_esp32.c#L280">wifi_esp32.c</a>, línea 280.</li>
+          <li>Un núcleo a 240 MHz: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/sdkconfig.defaults.esp32s2">sdkconfig.defaults.esp32s2</a>, líneas 1–3. ESP-IDF v5.0: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/README.md?plain=1#L12">README.md</a>, línea 12.</li>
+          <li>Sentido de giro por posición: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/_static/motors_direction.png">motors_direction.png</a> y <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/_static/espdrone_s2_v1_2_diretion2.png">espdrone_s2_v1_2_diretion2.png</a>.</li>
+          <li>Kit oficial, con motores 716 o 720 y hélices de 46 o 55 mm: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/en/rst/hardware.rst?plain=1#L77-L88">hardware.rst</a>, líneas 77–80 y 88. Lista de materiales V0.2 de la placa oficial, con Q4–Q7 IRLML6344TRPbF y D1, D2, D4 y D5 1N4148WT: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/hardware/ESP32_S2_Drone_V1_2/Bom/BOM(0.2)_ESP32-S2-Drone_V1.2_20200512.xlsx">BOM(0.2)_ESP32-S2-Drone_V1.2_20200512.xlsx</a>.</li>
+          <li>Roll Trim y Pitch Trim en cfclient: <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/docs/en/rst/gettingstarted.rst?plain=1#L300-L301">gettingstarted.rst</a>, líneas 300–301.</li>
+          <li>Versión nueva, commit 9d5a4f8: motores bloqueados por defecto en <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/components/core/crazyflie/modules/src/system.c#L78-L79">system.c</a>, líneas 78–79 y 329–338, y desbloqueo con forceArm en la línea 368; validación de vuelo pendiente en <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/docs/hardware-validation-esp32s2-2026-08-10.md">hardware-validation-esp32s2-2026-08-10.md</a>, §4.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Hojas de datos</h3>
+        <ol>
+          <li>InvenSense, <a href="https://github.com/espressif/esp-drone/blob/db0f6562e4f67cccee3acac4dff39c9aaea4e5fa/hardware/datasheet/mpu6050/PS-MPU-6000A-00v3.4.pdf">MPU-6000 and MPU-6050 Product Specification, PS-MPU-6000A-00 rev. 3.4</a>: §3.1, p. 7 (rangos); §5.1, p. 10 (I²C a 400 kHz); §6.3, p. 14 (VDD de 2,375 a 3,46 V); §6.6, p. 17 (muestreo hasta 8 kHz).</li>
+          <li>Infineon, <a href="https://www.infineon.com/dgdl/Infineon-IRLML6344-DataSheet-v01_01-EN.pdf">IRLML6344TRPbF</a>: 30 V; 29 mΩ como máximo a 4,5 V y 37 mΩ a 2,5 V; umbral de 0,5 a 1,1 V; 5 A.</li>
+          <li>Alpha and Omega Semiconductor, <a href="https://www.aosmd.com/res/datasheets/AO3400A.pdf">AO3400A</a>: 30 V; 5,7 A; menos de 32 mΩ a 4,5 V y de 48 mΩ a 2,5 V; umbral de 0,65 a 1,45 V.</li>
+          <li>STMicroelectronics, <a href="https://www.st.com/en/diodes-and-rectifiers/1n5819.html">1N5819</a>: 40 V, 1 A y 25 A de pico.</li>
+          <li>JST, <a href="https://www.mouser.com/datasheet/2/813/ePH-2487508.pdf">catálogo de la serie PH</a>: 2 A con cable AWG 24.</li>
+        </ol>
+        <h3 style="margin-top:18px">Placas, motores y baterías</h3>
+        <ol>
+          <li>Wemos, <a href="https://wemos-docs.readthedocs.io/en/latest/s2/s2_mini.html">documentación del S2 Mini</a>: 34,3 × 25,4 mm, 2,4 g, ESP32-S2FN4R2.</li>
+          <li>sudo.is, <a href="https://www.sudo.is/docs/esphome/boards/esp32s2mini/">notas de ESPHome sobre el S2 Mini</a>: regulador ME6211C33.</li>
+          <li>The Pi Hut, <a href="https://thepihut.com/products/4pcs-coreless-micro-motor-8-5-20mm">motor sin núcleo de 8,5 × 20 mm de DFRobot</a>: 3,7 V, 700 mA, 46 000 rpm y eje de 1 × 5 mm.</li>
+          <li>robu.in, <a href="https://robu.in/?p=46494">motor 8520 con hélice de 65 mm</a>: unos 40 g de empuje por motor según la reseña de un comprador; fuente débil.</li>
+          <li>University of Pennsylvania EHRS, <a href="https://ehrs.upenn.edu/sites/default/files/2023-09/Lithium%20Battery%20Safety%20Program%202023.pdf">Lithium Battery Safety Program</a> (2023): 4,2 V llena y 3,0 V como mínimo por celda.</li>
+          <li>Naval Postgraduate School, <a href="https://calhoun.nps.edu/bitstream/handle/10945/43305/NPS-LithiumBatterySOP%201.4_July2014.pdf">Lithium Battery SOP v1.4</a> (2014): almacenar a 3,8–3,9 V y no bajar de 3,2 V.</li>
+        </ol>
+        <h3 style="margin-top:18px">Estimaciones y deducciones propias</h3>
+        <ul>
+          <li>Presupuesto de peso, a partir de densidades y fichas de vendedores; motores de unos 5 g.</li>
+          <li>Corriente de ≈2,8 A por motor a fondo, corriente al flotar por teoría de cantidad de movimiento y autonomía con el 80 % de la capacidad.</li>
+          <li>Orientación del GY-521, deducida del código de ejes del firmware.</li>
+          <li>Geometría del marco, pastillas, protectores y patas; valores de resistencias y condensador.</li>
+          <li>Regla de empuje/peso de al menos 2, código de colores de los cables de motor y carga a 1C: práctica habitual, no norma.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Modelo 3D, presupuesto de peso y cálculos hechos para este proyecto; donde dice «estimación propia» no hay una medición detrás. El firmware ESP-Drone y la app pertenecen a Espressif y se distribuyen con sus propias licencias.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ls={get(k,d){try{const v=localStorage.getItem('dron-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('dron-'+k,JSON.stringify(v))}catch(e){}}};
+const fmt=(n,d=0)=>Number(n).toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* Copiar */
+for(const b of $$('.copy'))b.addEventListener('click',async()=>{const t=D.getElementById(b.dataset.for).textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}b.textContent=ok?'Copiado':'Selecciónalo y cópialo a mano';setTimeout(()=>{b.textContent='Copiar'},1800)});
+
+/* Calculadora */
+const K={t:$('#k-t'),i:$('#k-i'),c:$('#k-c'),x:$('#k-x'),g:$('#k-g'),l:$('#k-l')};
+const BASE=59.7;
+const calc={W:63,T:160,tpm:40};
+const saved=ls.get('calc',null);
+if(saved)for(const k in K){if(saved[k]!=null){if(K[k].type==='checkbox')K[k].checked=!!saved[k];else K[k].value=saved[k]}}
+const num=el=>{const v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)&&v>=0?v:0};
+const put=(id,v)=>{const e=D.getElementById(id);if(e)e.textContent=v};
+function runCalc(){
+  const tpm=num(K.t),im=num(K.i),cap=num(K.c),ex=num(K.x);
+  const W=BASE+(K.g.checked?2.4:0)+(K.l.checked?.9:0)+ex,T=4*tpm;
+  calc.W=W;calc.T=T;calc.tpm=tpm;
+  const r=W>0?T/W:0,hf=T>0?W/T:Infinity,flies=hf<1;
+  const I=4*im*Math.pow(Math.min(hf,1),1.5)+.15;
+  const tmax=flies&&I>0?.8*cap/1000/I*60:0,tmin=.7*tmax;
+  const pk=4*im+.15,cm=cap>0?pk/(cap/1000):0;
+  put('o-w',fmt(W,1)+' g');put('o-r',fmt(r,1));put('o-d',flies?fmt(Math.sqrt(hf)*100)+' %':'más del 100 %');
+  put('o-i',flies?fmt(I,1)+' A':'—');put('o-a',flies?fmt(tmin)+'–'+fmt(tmax)+' min':'no despega');put('o-p',fmt(pk,1)+' A');put('o-c','pide una batería de '+fmt(Math.ceil(cm))+'C o más');
+  let s,c;
+  if(r>=2){s='Vuela con margen para corregirse y subir.';c='ok'}
+  else if(r>=1.5){s='Vuela, pero justo: le costará subir y corregirse con corrientes de aire.';c='mid'}
+  else if(r>1.05){s='Apenas se levanta: quita peso o usa motores con más empuje.';c='bad'}
+  else{s='No despega: el empuje no supera el peso.';c='bad'}
+  const v=$('#o-v');v.textContent=s;v.className='verdict '+c;
+  put('f-w',fmt(W)+' g');put('f-t',fmt(T)+' g');put('f-r',fmt(r,1));put('f-a',flies?fmt(tmin)+'–'+fmt(tmax)+' min':'—');
+  ls.set('calc',{t:K.t.value,i:K.i.value,c:K.c.value,x:K.x.value,g:K.g.checked,l:K.l.checked});
+}
+for(const k in K)K[k].addEventListener('input',runCalc);
+runCalc();
+
+/* Fichas y selección */
+const arts=new Map($$('#sheet article').map(a=>[a.dataset.part,a]));
+const selchip=$('#selchip'),sheet=$('#sheet');
+let sel='drone',v3=null;
+function select(id){
+  if(!arts.has(id))id='drone';
+  sel=id;
+  for(const [k,a] of arts)a.hidden=k!==id;
+  for(const b of $$('.chips [data-sel],.tag'))b.setAttribute('aria-pressed',String(b.dataset.sel===id));
+  selchip.hidden=id==='drone';
+  selchip.querySelector('span').textContent=arts.get(id).querySelector('h2').textContent;
+  sheet.scrollTop=0;
+  if(v3)v3.select(id);
+}
+D.addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(!b)return;if(v3)v3.stopPilot();select(b.dataset.sel);if(b.hasAttribute('data-go'))$('#visor').scrollIntoView({behavior:RM?'auto':'smooth'})});
+selchip.addEventListener('click',()=>sheet.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}));
+
+/* Visor 3D */
+function init3d(){
+  const T=THREE,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),V2=(x,y)=>new T.Vector2(x,y);
+  const stage=$('#stage'),cv=$('#c'),tagsEl=$('#tags'),linesEl=$('#lines'),exEl=$('#ex');
+  let dirty=1,onScreen=true,ex=0,alt=0,vy=0,fly=null,first=true,st='',accCol='#c2410c';
+  const ren=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene();
+  const cam=new T.PerspectiveCamera(32,1,2,5000);
+  const ctl=new T.OrbitControls(cam,cv);
+  Object.assign(ctl,{enableDamping:true,dampingFactor:.09,minDistance:40,maxDistance:1200,rotateSpeed:.85,zoomSpeed:.9});
+  ctl.target.set(0,4,0);
+
+  scene.add(new T.HemisphereLight(0xfffaf3,0x6d655c,.85));
+  const sun=new T.DirectionalLight(0xffffff,.75);sun.position.set(-150,320,170);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-180,right:180,top:180,bottom:-180,near:50,far:900});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.0005;sun.shadow.radius=3;scene.add(sun);
+  const fill=new T.DirectionalLight(0xffffff,.35);fill.position.set(200,90,-160);scene.add(fill);
+
+  const GY=-15;
+  const shadowMat=new T.ShadowMaterial({opacity:.2});
+  const ground=new T.Mesh(new T.PlaneGeometry(1400,1400),shadowMat);ground.rotation.x=-Math.PI/2;ground.position.y=GY;ground.receiveShadow=true;scene.add(ground);
+  const grid=new T.GridHelper(600,60),gridMat=new T.LineBasicMaterial({color:0,transparent:true,opacity:.1});grid.material=gridMat;grid.position.y=GY+.05;scene.add(grid);
+
+  /* Texturas dibujadas */
+  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const texs=[];
+  function tex(w,h,draw){const c=D.createElement('canvas');c.width=w;c.height=h;const t=new T.CanvasTexture(c);t.anisotropy=4;t.userData.draw=()=>{draw(c.getContext('2d'),w,h);t.needsUpdate=true};t.userData.draw();texs.push(t);return t}
+  const woodT=tex(512,64,(g,w,h)=>{seed=11;g.fillStyle='#ecd2a2';g.fillRect(0,0,w,h);for(let i=0;i<30;i++){const y=rnd()*h,a=.05+rnd()*.13,f=30+rnd()*50;g.strokeStyle='rgba(138,90,40,'+a+')';g.lineWidth=.5+rnd()*1.5;g.beginPath();for(let x=0;x<=w;x+=8){const yy=y+Math.sin(x/f+i)*2;x?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()}});
+  woodT.wrapS=woodT.wrapT=T.RepeatWrapping;
+  const perfT=tex(460,400,(g,w,h)=>{g.fillStyle='#c89a5c';g.fillRect(0,0,w,h);g.fillStyle='#5a3a1c';for(let x=17.6;x<w;x+=25.4)for(let y=10;y<h;y+=25.4){g.beginPath();g.arc(x,y,4.3,0,7);g.fill()}});
+  const s2T=tex(254,343,(g,w,h)=>{g.fillStyle='#22508f';g.fillRect(0,0,w,h);for(const x of [13,38.4,w-38.4,w-13])for(let i=0;i<8;i++){const y=78+i*25.4;g.fillStyle='#e0bf55';g.beginPath();g.arc(x,y,7.5,0,7);g.fill();g.fillStyle='#101010';g.beginPath();g.arc(x,y,3.4,0,7);g.fill()}g.strokeStyle='#d8b64e';g.lineWidth=5;g.beginPath();g.moveTo(40,h-66);for(let i=0;i<9;i++){const x=40+i*20;g.lineTo(x,h-18);g.lineTo(x+10,h-18);g.lineTo(x+10,h-66);g.lineTo(x+20,h-66)}g.stroke();g.fillStyle='#fff';g.font='600 24px Rubik, sans-serif';g.textAlign='center';g.fillText('S2 mini',w/2,h-86)});
+  const gyT=tex(210,160,(g,w,h)=>{g.fillStyle='#1f59bd';g.fillRect(0,0,w,h);const x0=w/2-3.5*25.4;for(let i=0;i<8;i++){const x=x0+i*25.4;g.fillStyle='#e0bf55';g.beginPath();g.arc(x,16,8,0,7);g.fill();g.fillStyle='#0b0b0b';g.beginPath();g.arc(x,16,3.6,0,7);g.fill()}g.fillStyle='#fff';g.textAlign='center';g.font='600 11px sans-serif';['VCC','GND','SCL','SDA','XDA','XCL','AD0','INT'].forEach((t,i)=>g.fillText(t,x0+i*25.4,40));g.strokeStyle='#fff';g.lineWidth=3.5;const ar=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();const a=Math.atan2(y2-y1,x2-x1);g.beginPath();g.moveTo(x2+Math.cos(a)*9,y2+Math.sin(a)*9);g.lineTo(x2+Math.cos(a+2.4)*9,y2+Math.sin(a+2.4)*9);g.lineTo(x2+Math.cos(a-2.4)*9,y2+Math.sin(a-2.4)*9);g.closePath();g.fill()};ar(182,72,142,72);ar(182,72,182,112);g.font='700 18px Rubik, sans-serif';g.fillText('X',123,78);g.fillText('Y',182,140);g.textAlign='left';g.fillText('GY-521',12,150)});
+  const batT=tex(450,250,(g,w,h)=>{g.fillStyle='#d3d8de';g.fillRect(0,0,w,h);g.fillStyle='#1c1c1e';g.fillRect(0,0,w,84);g.fillStyle='#ff5a1f';g.fillRect(0,84,w,12);g.fillStyle='#fff';g.font='700 46px Rubik, sans-serif';g.fillText('LiPo 1S',24,58);g.fillStyle='#1c1c1e';g.font='600 36px Rubik, sans-serif';g.fillText('3,7 V · 500 mAh',24,156);g.fillText('25C',24,210)});
+  const capT=tex(64,16,(g,w,h)=>{g.fillStyle='#1f2f57';g.fillRect(0,0,w,h);g.fillStyle='#c9ced6';g.fillRect(28,0,8,h)});
+  const frT=tex(512,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle=accCol;g.beginPath();g.moveTo(w/2,8);g.lineTo(w/2+70,92);g.lineTo(w/2+26,92);g.lineTo(w/2+26,150);g.lineTo(w/2-26,150);g.lineTo(w/2-26,92);g.lineTo(w/2-70,92);g.closePath();g.fill();g.font='700 70px Rubik, sans-serif';g.textAlign='center';g.fillText('Frente',w/2,236)});
+  const fr=new T.Mesh(new T.PlaneGeometry(64,32),new T.MeshBasicMaterial({map:frT,transparent:true,depthWrite:false}));fr.rotation.x=-Math.PI/2;fr.position.set(0,GY+.15,-120);scene.add(fr);
+
+  /* Materiales */
+  const S=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o||{}));
+  const mWood=S(0xffffff,{map:woodT,roughness:.85}),mPad=S(0xe6cfaa,{map:woodT,roughness:.85});
+  const mMetal=S(0xc4c8ce,{metalness:.75,roughness:.32}),mSteel=S(0xe3e5e8,{metalness:.9,roughness:.22});
+  const mDark=S(0x2b2825,{roughness:.55}),mBlack=S(0x151515,{roughness:.4});
+  const mPropF=S(0xff5a1f,{roughness:.45,side:T.DoubleSide}),mPropB=S(0x2b2724,{roughness:.45,side:T.DoubleSide});
+  const mGuard=S(0xeaf2f7,{roughness:.2,transparent:true,opacity:.5,side:T.DoubleSide,depthWrite:false});
+  const mBamboo=S(0xd6bd86,{roughness:.8}),mEva=S(0xffcd2e,{roughness:1}),mRubber=S(0xd5452e,{roughness:.7});
+  const mPcb=S(0x1d1d1d,{roughness:.5}),mFoam=S(0xf1f0ea,{roughness:1}),mBand=S(0xbfc3c8,{roughness:.5});
+  const mPerfTop=S(0xffffff,{map:perfT,roughness:.75}),mPerfSide=S(0xb88a52,{roughness:.8});
+  const mS2Top=S(0xffffff,{map:s2T,roughness:.5}),mS2Side=S(0x1d4680,{roughness:.5});
+  const mGyTop=S(0xffffff,{map:gyT,roughness:.5}),mGySide=S(0x1b4fa8,{roughness:.5});
+  const mBatTop=S(0xffffff,{map:batT,roughness:.45}),mBatSide=S(0xc9cfd6,{roughness:.4,metalness:.2}),mBatEnd=S(0xe7e3d7,{roughness:.7});
+  const mCap=S(0xffffff,{map:capT,roughness:.45});
+
+  /* Utilidades */
+  const root=new T.Group();root.rotation.order='YXZ';scene.add(root);
+  const P={};
+  function reg(o,id,e){o.userData.part=id;o.userData.base=o.position.clone();o.userData.ex=e||V();(P[id]||(P[id]=[])).push(o);root.add(o);return o}
+  function mesh(g,m){const x=new T.Mesh(g,m);x.castShadow=true;x.receiveShadow=true;return x}
+  function rod(a,b,r,m){const d=b.clone().sub(a),x=mesh(new T.CylinderGeometry(r,r,d.length(),8),m);x.position.copy(a).add(b).multiplyScalar(.5);x.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return x}
+  function uvs(g,sx,sy){const a=g.attributes.uv;for(let i=0;i<a.count;i++)a.setXY(i,a.getX(i)*sx,a.getY(i)*sy);a.needsUpdate=true;return g}
+  const box=(w,h,d,m)=>mesh(new T.BoxGeometry(w,h,d),m);
+
+  /* Marco */
+  const stad=(L,W)=>{const s=new T.Shape(),r=W/2,h=L/2-r;s.moveTo(-h,-r);s.lineTo(h,-r);s.absarc(h,0,r,-Math.PI/2,Math.PI/2,false);s.lineTo(-h,r);s.absarc(-h,0,r,Math.PI/2,Math.PI*1.5,false);return s};
+  const stickG=uvs(new T.ExtrudeGeometry(stad(114,10),{depth:2,bevelEnabled:false,curveSegments:10}).rotateX(-Math.PI/2),1/114,1/10);
+  const frame=new T.Group();
+  [[-Math.PI/4,0],[Math.PI/4,4]].forEach(([a,y0])=>{const b=new T.Group();b.rotation.y=a;for(const k of [0,1]){const s=mesh(stickG,mWood);s.position.y=y0+k*2;b.add(s)}frame.add(b)});
+  reg(frame,'marco');
+
+  /* Motores, pastillas, hélices, protectores y patas */
+  const R=62,DG=R/Math.SQRT2;
+  const MOT=[{id:'m1',x:DG,z:-DG,dir:1,up:1,front:1,w:[0xf2f2f2,0x1b1b1b]},{id:'m2',x:DG,z:DG,dir:-1,up:0,front:0,w:[0xd93a2b,0x2b62c9]},{id:'m3',x:-DG,z:DG,dir:1,up:1,front:0,w:[0xf2f2f2,0x1b1b1b]},{id:'m4',x:-DG,z:-DG,dir:-1,up:0,front:1,w:[0xd93a2b,0x2b62c9]}];
+  const padS=new T.Shape();padS.moveTo(-13,-9);padS.lineTo(13,-9);padS.lineTo(13,9);padS.lineTo(-13,9);padS.closePath();
+  const hole=new T.Path();hole.absarc(5,0,4.25,0,Math.PI*2,true);padS.holes.push(hole);
+  const padG=uvs(new T.ExtrudeGeometry(padS,{depth:3.2,bevelEnabled:false,curveSegments:24}).rotateX(-Math.PI/2),1/26,1/18);
+  const calzaG=new T.BoxGeometry(13,4,10);
+  const canG=new T.CylinderGeometry(4.25,4.25,20,28),endG=new T.CylinderGeometry(4.3,4.3,1.4,28),bossG=new T.CylinderGeometry(1.7,1.7,1,16),shaftG=new T.CylinderGeometry(.5,.5,6,8);
+  const bs=new T.Shape();bs.moveTo(2,-2.3);bs.splineThru([V2(9,-3.9),V2(18,-4.3),V2(26,-3.6),V2(31.3,-2.1),V2(32.5,0)]);bs.splineThru([V2(31.4,1.9),V2(26,2.7),V2(18,3),V2(9,2.6),V2(2,2.1)]);bs.closePath();
+  const bladeG=new T.ExtrudeGeometry(bs,{depth:.7,bevelEnabled:false,curveSegments:40});bladeG.rotateX(-Math.PI/2);bladeG.translate(0,-.35,0);bladeG.rotateX(.25);
+  const bladeG2=bladeG.clone().rotateY(Math.PI);
+  const hubG=new T.CylinderGeometry(2.6,2.6,4,18),discG=new T.CircleGeometry(32.5,56).rotateX(-Math.PI/2);
+  const torG=new T.TorusGeometry(20,.7,8,64,Math.PI*1.6).rotateX(-Math.PI/2),coneG=new T.ConeGeometry(2.2,5.5,14);
+  const PHI=Math.PI*1.6,tip=V(20*Math.cos(PHI),0,-20*Math.sin(PHI)),tan=V(-Math.sin(PHI),0,-Math.cos(PHI)).normalize();
+  const ringG=new T.CylinderGeometry(37,37,5,80,1,true);
+  const arrowMats={cw:new T.MeshBasicMaterial({color:0x1f63d6,side:T.DoubleSide}),ccw:new T.MeshBasicMaterial({color:0xb5177a,side:T.DoubleSide})};
+  const arrows=[];
+  for(const m of MOT){
+    const ux=m.x/R,uz=m.z/R,th=Math.atan2(-m.z,m.x);m.u=V(ux,0,uz);m.p=V(-uz,0,ux);m.duty=0;
+    const pad=new T.Group();pad.position.set(ux*57,8,uz*57);pad.rotation.y=th;pad.add(mesh(padG,mPad));
+    if(!m.up){const c=mesh(calzaG,mPad);c.position.set(-6.5,-2,0);pad.add(c)}
+    reg(pad,'pads',V(ux*10,8,uz*10));
+    const mo=new T.Group();mo.position.set(m.x,0,m.z);
+    const can=mesh(canG,mMetal);can.position.y=4;const en=mesh(endG,mDark);en.position.y=-5.3;const bo=mesh(bossG,mMetal);bo.position.y=14.5;const sh=mesh(shaftG,mSteel);sh.position.y=17;mo.add(can,en,bo,sh);
+    reg(mo,m.id,V(ux*30,-6,uz*30));
+    const pg=new T.Group();pg.position.set(m.x,17.8,m.z);
+    const sp=new T.Group(),inn=new T.Group();if(m.dir<0)inn.scale.z=-1;sp.add(inn);pg.add(sp);
+    const pm=m.front?mPropF:mPropB,hub=mesh(hubG,pm),b1=mesh(bladeG,pm),b2=mesh(bladeG2,pm);inn.add(hub,b1,b2);
+    if(!m.front)for(const x of [hub,b1,b2])x.userData.rear=1;
+    const disc=new T.Mesh(discG,new T.MeshBasicMaterial({color:m.front?0xff5a1f:0x2b2724,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}));disc.userData.nohl=1;disc.raycast=()=>{};disc.visible=false;pg.add(disc);
+    const ag=new T.Group();ag.position.y=6.7;if(m.dir<0)ag.scale.z=-1;
+    const am=(m.dir>0?arrowMats.ccw:arrowMats.cw).clone(),tor=new T.Mesh(torG,am),cone=new T.Mesh(coneG,am);m.am=am;
+    cone.quaternion.setFromUnitVectors(V(0,1,0),tan);cone.position.copy(tip).addScaledVector(tan,2.7);
+    for(const x of [tor,cone]){x.userData.nohl=1;x.raycast=()=>{}}
+    ag.add(tor,cone);pg.add(ag);arrows.push(ag);
+    m.sp=sp;m.disc=disc;
+    reg(pg,'props',V(ux*30,42,uz*30));
+    const gd=new T.Group();gd.position.set(m.x,0,m.z);
+    const ring=mesh(ringG,mGuard);ring.position.y=17.5;ring.castShadow=false;gd.add(ring);
+    for(const s of [1,-1])gd.add(rod(V(m.p.x*9*s,10,m.p.z*9*s),V(m.p.x*36.4*s,15.4,m.p.z*36.4*s),.8,mBamboo));
+    reg(gd,'guards',V(ux*46,24,uz*46));
+    const bot=m.up?4:0,fh=bot-GY,ft=mesh(new T.CylinderGeometry(4,4,fh,20),mEva);ft.position.set(ux*46,GY+fh/2,uz*46);reg(ft,'feet',V(ux*6,-24,uz*6));
+  }
+
+  /* Batería y gomas */
+  const bat=new T.Group();bat.rotation.y=-Math.PI/4;bat.position.y=-4;
+  const bb=new T.Mesh(new T.BoxGeometry(41.5,8,25),[mBatSide,mBatSide,mBatTop,mBatTop,mBatSide,mBatSide]);bb.castShadow=bb.receiveShadow=true;bb.position.x=1.75;bat.add(bb);
+  const be=box(3.5,7.6,24.4,mBatEnd);be.position.x=-20.75;bat.add(be);
+  reg(bat,'battery',V(0,-46,0));
+  const straps=new T.Group();straps.rotation.y=-Math.PI/4;
+  for(const lx of [-12,12]){const c=new T.CatmullRomCurve3([[13.1,-8.6],[13.1,-.2],[5.7,4.6],[-5.7,4.6],[-13.1,-.2],[-13.1,-8.6]].map(([z,y])=>V(lx,y,z)),true,'catmullrom',.12);straps.add(mesh(new T.TubeGeometry(c,90,.6,6,true),mRubber))}
+  reg(straps,'straps',V(0,-30,0));
+
+  /* Placa y componentes */
+  const perf=new T.Group();const pb=new T.Mesh(new T.BoxGeometry(46,1.6,40),[mPerfSide,mPerfSide,mPerfTop,mPerfSide,mPerfSide,mPerfSide]);pb.castShadow=pb.receiveShadow=true;pb.position.y=8.8;perf.add(pb);
+  reg(perf,'perf',V(0,26,0));
+  const RC={k:'#1a1a1a',n:'#7a4a24',o:'#f0781a',d:'#c9a43a'},resMats={};
+  const resMat=code=>resMats[code]||(resMats[code]=S(0xffffff,{map:tex(16,64,(g,w,h)=>{g.fillStyle='#e6cd9c';g.fillRect(0,0,w,h);[...code].forEach((c,i)=>{g.fillStyle=RC[c];g.fillRect(0,i<3?10+i*11:48,w,7)})}),roughness:.55}));
+  const resBodyG=new T.CylinderGeometry(.9,.9,3.4,14),leadG=new T.CylinderGeometry(.25,.25,1,6);
+  function resistor(x,z,code,stand){const g=new T.Group();const b=mesh(resBodyG,resMat(code));g.add(b);
+    if(stand){b.position.y=1.9;const l=mesh(leadG,mSteel);l.scale.y=4.4;l.position.set(1.1,2.2,0);g.add(l)}
+    else{b.rotation.x=Math.PI/2;b.position.y=1.1;const l=mesh(leadG,mSteel);l.scale.y=7.6;l.rotation.x=Math.PI/2;l.position.y=1.1;g.add(l);for(const s of [-1,1]){const d=mesh(leadG,mSteel);d.scale.y=1.2;d.position.set(0,.5,s*3.8);g.add(d)}}
+    g.position.set(x,9.6,z);return g}
+  function diode(x,z,s){const g=new T.Group();const b=mesh(new T.CylinderGeometry(1.35,1.35,5.2,16),mBlack);b.rotation.x=Math.PI/2;g.add(b);const bd=mesh(new T.CylinderGeometry(1.37,1.37,.9,16),mBand);bd.rotation.x=Math.PI/2;bd.position.z=-1.9*s;g.add(bd);const l=mesh(leadG,mSteel);l.scale.y=10;l.rotation.x=Math.PI/2;g.add(l);for(const k of [-1,1]){const d=mesh(leadG,mSteel);d.scale.y=1.6;d.position.set(0,-.9,k*5);g.add(d)}g.position.set(x,9.6+1.45,z);return g}
+  const CH=[[1,-1],[1,1],[-1,1],[-1,-1]];
+  const mos=new T.Group(),dio=new T.Group(),res=new T.Group();
+  const adG=new T.BoxGeometry(6,.8,7),sotG=new T.BoxGeometry(2.9,1,1.3),pinG=new T.BoxGeometry(.4,.5,.9);
+  for(const [sx,sz] of CH){
+    const ad=mesh(adG,mPcb);ad.position.set(sx*18,10,sz*16.4);mos.add(ad);
+    const so=mesh(sotG,mBlack);so.position.set(sx*18,10.9,sz*16.4);mos.add(so);
+    for(const [dx,dz] of [[-.95,1],[.95,1],[0,-1]]){const p=mesh(pinG,mSteel);p.position.set(sx*18+dx,10.6,sz*16.4+dz*.95);mos.add(p)}
+    dio.add(diode(sx*21.4,sz*8.6,sz));
+    res.add(resistor(sx*15.4,sz*8.6,'nknd'));res.add(resistor(sx*18.4,sz*8.6,'nkod'));
+  }
+  for(const z of [-1.4,1.4]){const r=resistor(-18,z,'nkod');r.rotation.y=Math.PI/2;res.add(r)}
+  for(const x of [-9,-6,-3])res.add(resistor(x,18.8,'oond',true));
+  reg(mos,'mosfet',V(0,40,0));reg(dio,'diodes',V(0,40,0));reg(res,'res',V(0,40,0));
+  const capG=new T.Group();const cb=mesh(new T.CylinderGeometry(3.15,3.15,8,24),mCap);cb.rotation.x=Math.PI/2;capG.add(cb);const ct=mesh(new T.CylinderGeometry(3,3,.4,24),mMetal);ct.rotation.x=Math.PI/2;ct.position.z=4.1;capG.add(ct);
+  for(const s of [-1.2,1.2]){const l=mesh(leadG,mSteel);l.scale.y=3.6;l.position.set(s,-1.4,-4.6);capG.add(l)}
+  capG.position.set(18.5,12.75,0);reg(capG,'cap',V(0,40,0));
+  const ledG=new T.Group();
+  for(const [x,c] of [[3,0x2f6fff],[7,0x22c55e],[11,0xff3b30]]){const m=S(c,{emissive:c,emissiveIntensity:.55,roughness:.25,transparent:true,opacity:.92});const b=mesh(new T.CylinderGeometry(1.5,1.5,4,16),m);b.rotation.x=Math.PI/2;b.position.set(x,11.2,22);const d=mesh(new T.SphereGeometry(1.5,16,8,0,Math.PI*2,0,Math.PI/2),m);d.rotation.x=Math.PI/2;d.position.set(x,11.2,24);const f=mesh(new T.CylinderGeometry(1.75,1.75,.8,16),m);f.rotation.x=Math.PI/2;f.position.set(x,11.2,20.3);ledG.add(b,d,f);for(const s of [-.7,.7])ledG.add(rod(V(x+s,11.2,20),V(x+s,9.6,19),.22,mSteel))}
+  reg(ledG,'leds',V(0,40,8));
+
+  /* S2 Mini y GY-521 */
+  const s2=new T.Group();
+  for(const sx of [-1,1]){const h=box(2.5,2.5,20.3,mBlack);h.position.set(sx*11.4,10.85,-.45);s2.add(h)}
+  const s2p=new T.Mesh(new T.BoxGeometry(25.4,1,34.3),[mS2Side,mS2Side,mS2Top,mS2Side,mS2Side,mS2Side]);s2p.castShadow=s2p.receiveShadow=true;s2p.position.y=12.6;s2.add(s2p);
+  const chip=box(7,.9,7,mBlack);chip.position.set(0,13.55,-6);s2.add(chip);
+  const usb=box(8.9,3.2,7.4,mSteel);usb.position.set(0,14.7,-14.3);s2.add(usb);
+  for(const sx of [-1,1]){const bt=box(3.6,1.4,2.6,mSteel);bt.position.set(sx*8.6,13.8,-10.4);const ac=box(1.6,.6,1.2,mDark);ac.position.set(sx*8.6,14.8,-10.4);s2.add(bt,ac)}
+  reg(s2,'s2',V(0,64,0));
+  const gy=new T.Group();gy.position.z=5;
+  const fo=box(15,2,11,mFoam);fo.position.y=14.1;gy.add(fo);
+  const gp=new T.Mesh(new T.BoxGeometry(21,1.6,16),[mGySide,mGySide,mGyTop,mGySide,mGySide,mGySide]);gp.castShadow=gp.receiveShadow=true;gp.position.y=15.9;gy.add(gp);
+  const mc=box(4,.9,4,mBlack);mc.position.set(-2,17.15,1);const ld=box(2.9,1,1.6,mBlack);ld.position.set(-7,17.2,4.5);gy.add(mc,ld);
+  reg(gy,'mpu',V(0,90,0));
+
+  /* Cables */
+  const wires=new T.Group(),wm={};
+  const wmat=c=>wm[c]||(wm[c]=S(c,{roughness:.5}));
+  function wire(pts,c,r){const x=mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),Math.max(24,pts.length*12),r||.45,6,false),wmat(c));x.castShadow=false;wires.add(x)}
+  MOT.forEach(m=>{const at=(r,y,o)=>V(m.u.x*r+m.p.x*o,y,m.u.z*r+m.p.z*o);m.w.forEach((c,k)=>{const o=k?-.7:.7;wire([at(62,-5.8,o),at(58,-4.6,o*1.6),at(50,0,6+o),at(40,2.5,6.4+o),at(31,6,8+o),at(27.5,10.3,7+o),at(23,10.5,5+o)],c,.42)})});
+  const bw=(x,y,z)=>V(x,y,z).applyAxisAngle(V(0,1,0),-Math.PI/4).add(V(0,-4,0));
+  for(const [c,s] of [[0xd93a2b,1],[0x1b1b1b,-1]])wire([bw(-22.5,1.5,s*2.5),bw(-29,1.5,s*2.5),V(-27+s,0,-12),V(-25.5+s,6,-4),V(-24,10.3,-3.3+s*.2),V(-21+s*1.2,10.5,-3.3)],c,.6);
+  const con=box(5,4,8,mDark);con.position.set(-24.6,.9,-17.2);con.rotation.y=.55;wires.add(con);
+  const gx=i=>-8.89+i*2.54;
+  [[0,0xd93a2b],[1,0x1b1b1b],[2,0xf2c230],[3,0x2b62c9],[7,0xeeeeee]].forEach(([i,c],j)=>wire([V(gx(i),17.1,-1.4),V(gx(i)*.7-3,19.2,-3.5),V(-8,16,-6+j*1.2),V(-8.86,13.3,-9.35+j*2.54)],c,.3));
+  reg(wires,'wires');
+
+  /* Materiales propios por pieza, para resaltar */
+  const mats=o=>Array.isArray(o.material)?o.material:[o.material];
+  const meshes=[];
+  root.traverse(o=>{if(!o.isMesh||o.userData.nohl)return;let p=o;while(p&&!p.userData.part)p=p.parent;o.userData.pid=p?p.userData.part:'';o.userData.cs=o.castShadow;o.material=Array.isArray(o.material)?o.material.map(x=>x.clone()):o.material.clone();for(const x of mats(o))x.userData.o={op:x.opacity,tr:x.transparent,dw:x.depthWrite,em:x.emissive?x.emissive.getHex():0,ei:x.emissiveIntensity};meshes.push(o)});
+  const rearMats=meshes.filter(o=>o.userData.rear).map(o=>o.material);
+  function paint(id){
+    for(const o of meshes){const mine=o.userData.pid===id,all=id==='drone';
+      for(const x of mats(o)){const s=x.userData.o;
+        if(all||mine){x.opacity=s.op;x.transparent=s.tr;x.depthWrite=s.dw}else{x.opacity=s.op*.12;x.transparent=true;x.depthWrite=false}
+        if(x.emissive){if(mine&&!all&&!s.em){x.emissive.setHex(0xff5a1f);x.emissiveIntensity=.3}else{x.emissive.setHex(s.em);x.emissiveIntensity=s.ei}}
+        x.needsUpdate=true}
+      o.castShadow=o.userData.cs&&(all||mine)}
+    for(const m of MOT){const on=id==='drone'||id==='props'||id===m.id;m.am.transparent=!on;m.am.opacity=on?1:.12;m.am.depthWrite=on;m.am.needsUpdate=true}
+    dirty=1}
+  const visibleChain=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};
+
+  /* Cámara */
+  function fitDist(r){const v=cam.fov*Math.PI/360,h=Math.atan(Math.tan(v)*cam.aspect);return r/Math.sin(Math.min(v,h))}
+  function flyTo(t,dist,dir){const off=cam.position.clone().sub(ctl.target);const a={t:ctl.target.clone(),dir:off.clone().normalize(),dist:off.length()};const b={t:t.clone(),dir:(dir||a.dir).clone().normalize(),dist};if(a.dir.dot(b.dir)<-.95)a.dir.add(V(.2,.3,0)).normalize();if(RM){ctl.target.copy(b.t);cam.position.copy(b.t).addScaledVector(b.dir,b.dist);ctl.update();dirty=1;return}fly={a,b,t0:performance.now(),d:700}}
+  const VW={iso:V(.62,.6,1),top:V(0,1,.03),front:V(0,.14,-1),side:V(1,.14,0)};
+  const center=()=>V(0,4+.7*root.position.y,0);
+  function view(k){for(const b of $$('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===k));flyTo(center(),fitDist(90),VW[k])}
+  for(const b of $$('[data-view]'))b.addEventListener('click',()=>view(b.dataset.view));
+  ctl.addEventListener('start',()=>{fly=null;for(const b of $$('[data-view]'))b.setAttribute('aria-pressed','false')});
+  const bx3=new T.Box3(),tb=new T.Box3();
+  function focus(id){if(id==='drone'){flyTo(center(),fitDist(90));return}const objs=P[id];if(!objs)return;bx3.makeEmpty();for(const o of objs)if(visibleChain(o)){tb.setFromObject(o);bx3.union(tb)}if(bx3.isEmpty())return;const c=bx3.getCenter(V()),r=Math.max(bx3.getSize(V()).length()/2,9),k=1.15+.55*Math.max(0,Math.min(1,(40-r)/30));flyTo(c,Math.max(fitDist(r)*k,100))}
+
+  /* Separar piezas */
+  function applyEx(){for(const id in P)for(const o of P[id])o.position.copy(o.userData.base).addScaledVector(o.userData.ex,ex);P.wires[0].visible=ex<.02;dirty=1}
+  exEl.addEventListener('input',()=>{ex=exEl.value/100;applyEx()});
+
+  /* Interruptores */
+  const tg={spin:$('#t-spin'),dir:$('#t-dir'),guard:$('#t-guard'),tags:$('#t-tags'),pilot:$('#t-pilot')};
+  const tsv=ls.get('toggles',null);
+  if(tsv)for(const k of ['spin','dir','guard','tags'])if(tsv[k]!=null)tg[k].checked=!!tsv[k];
+  if(RM&&!(tsv&&tsv.spin!=null))tg.spin.checked=false;
+  function follow(dy){dy*=.7;ctl.target.y+=dy;cam.position.y+=dy}
+  function applyToggles(){
+    for(const a of arrows)a.visible=tg.dir.checked;
+    for(const g of P.guards)g.visible=tg.guard.checked;
+    tagsEl.hidden=!tg.tags.checked;
+    $('#pilot').hidden=!tg.pilot.checked;
+    exEl.disabled=tg.pilot.checked;
+    if(tg.pilot.checked&&ex){exEl.value=0;ex=0;applyEx()}
+    if(!tg.pilot.checked&&alt){follow(-alt);fly=null}
+    if(!tg.pilot.checked){alt=0;vy=0;root.position.y=0;root.rotation.set(0,0,0)}
+    D.getElementById('vw').classList.toggle('piloting',tg.pilot.checked);
+    ls.set('toggles',{spin:tg.spin.checked,dir:tg.dir.checked,guard:tg.guard.checked,tags:tg.tags.checked});
+    dirty=1}
+  for(const k in tg)tg[k].addEventListener('change',applyToggles);
+
+  /* Mandos */
+  const pl={t:$('#p-t'),p:$('#p-p'),r:$('#p-r'),y:$('#p-y')},stEl=$('#p-st');
+  const mbars=MOT.map(m=>({i:D.querySelector('#mb-'+m.id+' i'),b:D.querySelector('#mb-'+m.id+' b')}));
+  function mix(){const t=pl.t.value/100,p=pl.p.value/100,r=pl.r.value/100,y=pl.y.value/100,k=.25;
+    const d=t<.02?[0,0,0,0]:[t-k*r-k*p+k*y,t-k*r+k*p-k*y,t+k*r+k*p+k*y,t+k*r-k*p-k*y].map(v=>Math.min(1,Math.max(0,v)));
+    MOT.forEach((m,i)=>{m.duty=d[i];mbars[i].i.style.width=(d[i]*100).toFixed(1)+'%';mbars[i].b.textContent=fmt(d[i]*100)+' %'});
+    put('p-t-v',pl.t.value+' %');for(const k2 of ['p','r','y']){const v=+pl[k2].value;put('p-'+k2+'-v',(v>0?'+':'')+v)}}
+  for(const el of Object.values(pl))el.addEventListener('input',mix);
+  $('#p-hover').addEventListener('click',()=>{pl.t.value=Math.round(Math.min(1,Math.sqrt(calc.W/Math.max(calc.T,1)))*100);mix()});
+  $('#p-center').addEventListener('click',()=>{pl.p.value=pl.r.value=pl.y.value=0;mix()});
+  function status(s){if(s!==st){st=s;stEl.textContent=s}}
+
+  /* Etiquetas */
+  const LB=[['m1','M1',P.m1[0],V(5,1,0)],['m2','M2',P.m2[0],V(5,1,0)],['m3','M3',P.m3[0],V(-5,1,0)],['m4','M4',P.m4[0],V(-5,1,0)],['s2','ESP32-S2',P.s2[0],V(9,13.2,-14)],['mpu','MPU-6050',P.mpu[0],V(7,16.8,7)],['battery','Batería',P.battery[0],V(22.5,0,0)],['props','Hélice',P.props[0],V(0,0,-30)],['guards','Protector',P.guards[2],V(-26.2,18,26.2)],['marco','Marco',P.marco[0],V(-28.3,8,28.3)],['perf','Placa',P.perf[0],V(-21,9.6,-17)],['cap','Condensador',P.cap[0],V(0,3.2,0)],['feet','Pata',P.feet[1],V(0,-3,0)],['pads','Pastilla',P.pads[3],V(-7,3.2,5)],['mosfet','MOSFET',P.mosfet[0],V(18,11.4,16.4)],['diodes','Diodo',P.diodes[0],V(21.4,12.8,-8.6)],['leds','LEDs',P.leds[0],V(7,12.7,24)],['res','Resistencias',P.res[0],V(-18,11,0)],['straps','Goma',P.straps[0],V(12,-8.6,0)],['wires','Cables',P.wires[0],V(-27,0,-12)]].map(([id,txt,obj,off])=>{const el=D.createElement('button');el.type='button';el.className='tag';el.dataset.sel=id;el.setAttribute('aria-pressed','false');el.textContent=txt;tagsEl.append(el);return{id,obj,off,el,w:0}});
+  const pv=V();
+  function placeTags(){
+    const w=stage.clientWidth,h=stage.clientHeight,placed=[];let svg='';
+    const order=LB.filter(L=>L.id===sel).concat(LB.filter(L=>L.id!==sel));
+    for(const L of order){
+      if(!visibleChain(L.obj)){L.el.hidden=true;continue}
+      pv.copy(L.off);L.obj.localToWorld(pv);pv.project(cam);
+      if(pv.z>1||Math.abs(pv.x)>1.02||Math.abs(pv.y)>1.02){L.el.hidden=true;continue}
+      const sx=(pv.x+1)/2*w,sy=(1-pv.y)/2*h;
+      if(!L.w){L.el.hidden=false;L.w=L.el.offsetWidth||80}
+      const lw=L.w,lh=30;let lx=sx+16,ly=sy-40;
+      if(lx+lw>w-6)lx=sx-16-lw;if(ly<52)ly=sy+12;
+      const r=[lx,ly,lx+lw,ly+lh];
+      if(lx<4||r[3]>h-4||placed.some(q=>r[0]<q[2]+4&&r[2]>q[0]-4&&r[1]<q[3]+3&&r[3]>q[1]-3)){L.el.hidden=true;continue}
+      placed.push(r);L.el.hidden=false;L.el.style.transform='translate('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px)';
+      L.el.classList.toggle('dim',sel!=='drone'&&L.id!==sel);
+      const ex2=lx<sx?lx+lw:lx,ey=ly+lh/2;
+      svg+='<line x1="'+sx.toFixed(1)+'" y1="'+sy.toFixed(1)+'" x2="'+ex2.toFixed(1)+'" y2="'+ey.toFixed(1)+'"/><circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="3"/>';
+    }
+    linesEl.innerHTML=svg}
+
+  /* Selección con el puntero */
+  const ray=new T.Raycaster(),ndc=new T.Vector2();let pd=null;
+  cv.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,t:performance.now()}});
+  cv.addEventListener('pointerup',e=>{if(!pd)return;if(tg.pilot.checked){pd=null;return}const mv=Math.hypot(e.clientX-pd.x,e.clientY-pd.y),dt=performance.now()-pd.t;pd=null;if(mv>6||dt>700)return;const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const hits=ray.intersectObjects(meshes.filter(visibleChain),false);if(!hits.length){select('drone');return}if(sel!=='drone'&&hits.some(x=>x.object.userData.pid===sel))return;select(hits[0].object.userData.pid||'drone')});
+
+  /* Tema */
+  const probe=D.createElement('i');probe.style.display='none';stage.append(probe);
+  const cssCol=v=>{probe.style.color='var('+v+')';return getComputedStyle(probe).color};
+  function theme(){const bg=new T.Color(cssCol('--bg')),dark=bg.r+bg.g+bg.b<1.5;gridMat.color.set(cssCol('--ink'));gridMat.opacity=dark?.14:.09;shadowMat.opacity=dark?.38:.2;const rear=new T.Color(cssCol('--rear'));for(const m of rearMats)for(const x of (Array.isArray(m)?m:[m]))x.color.copy(rear);for(const m of MOT)if(!m.front)m.disc.material.color.copy(rear);const cw=cssCol('--cw'),ccw=cssCol('--ccw');for(const m of MOT)m.am.color.set(m.dir>0?ccw:cw);accCol=cssCol('--acct');frT.userData.draw();dirty=1}
+  const themeMO=new MutationObserver(theme);themeMO.observe(D.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
+  theme();
+
+  const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(first){first=false;cam.position.copy(center()).addScaledVector(VW.iso.clone().normalize(),fitDist(90));ctl.update()}dirty=1});
+  ro.observe(stage);
+  const io=new IntersectionObserver(es=>{onScreen=es[es.length-1].isIntersecting;dirty=1});io.observe(stage);
+  if(D.fonts)D.fonts.ready.then(()=>{for(const t of texs)t.userData.draw();for(const L of LB)L.w=0;dirty=1});
+
+  applyToggles();mix();
+
+  /* Bucle */
+  let last=performance.now();
+  function loop(now){
+    requestAnimationFrame(loop);
+    const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;
+    if(!onScreen||D.hidden||first)return;
+    let anim=false;
+    if(fly){const k=Math.min(1,(now-fly.t0)/fly.d),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;ctl.target.lerpVectors(fly.a.t,fly.b.t,e);const dir=fly.a.dir.clone().lerp(fly.b.dir,e).normalize();cam.position.copy(ctl.target).addScaledVector(dir,fly.a.dist+(fly.b.dist-fly.a.dist)*e);if(k>=1)fly=null;anim=true}
+    if(ctl.update())anim=true;
+    const pil=tg.pilot.checked,spin=tg.spin.checked;
+    for(const m of MOT){const w=pil?m.duty*28:(spin?11:0);if(w>0){m.sp.rotation.y+=m.dir*w*dt;anim=true}m.disc.visible=w>0;m.disc.material.opacity=Math.min(.2,w/110)}
+    if(pil){
+      const p=pl.p.value/100,r=pl.r.value/100,y=pl.y.value/100;
+      const tw=MOT.reduce((s,m)=>s+m.duty*m.duty,0)*calc.tpm,ratio=calc.W>0?tw/calc.W:0,air=alt>.5;
+      root.rotation.x+=((air?-p*.24:0)-root.rotation.x)*Math.min(1,dt*5);
+      root.rotation.z+=((air?-r*.24:0)-root.rotation.z)*Math.min(1,dt*5);
+      const lift=ratio*Math.cos(Math.hypot(root.rotation.x,root.rotation.z));
+      vy+=(lift-1)*1400*dt;vy*=1-Math.min(1,2.4*dt);alt+=vy*dt;
+      if(alt<0){alt=0;if(vy<0)vy=0}if(alt>60){alt=60;if(vy>0)vy=0}
+      if(!fly)follow(alt-root.position.y);root.position.y=alt;if(air)root.rotation.y-=y*1.6*dt;
+      const head='Empuje de '+fmt(tw)+' g para '+fmt(calc.W)+' g de peso: ';
+      status(head+(!air&&ratio<1?'se queda en el suelo.':alt>=60?'sube hasta el techo del modelo.':Math.abs(vy)<6?'flota.':vy>0?'sube.':'baja.'));
+      anim=true}
+    if(anim||dirty){ren.render(scene,cam);if(tg.tags.checked)placeTags();dirty=0;msg.hidden=true}
+  }
+  requestAnimationFrame(loop);
+
+  return{stopPilot(){if(tg.pilot.checked){tg.pilot.checked=false;applyToggles()}},select(id){
+    if(id==='guards'&&!tg.guard.checked){tg.guard.checked=true;applyToggles()}
+    if(id==='wires'&&ex>0){exEl.value=0;ex=0;applyEx()}
+    paint(id);focus(id);dirty=1}};
+}
+
+const msg=$('#msg');
+if(!window.THREE||!THREE.OrbitControls){msg.textContent='No se pudo cargar el visor 3D. El resto de la página funciona igual.'}
+else{try{v3=init3d()}catch(e){console.error(e);msg.textContent='Este navegador no pudo abrir el visor 3D. El resto de la página funciona igual.'}}
+}
+</script>
+</body>
+</html>
